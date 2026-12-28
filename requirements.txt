@@ -1,0 +1,12 @@
+numpy==2.3.2
+opencv-python-headless>=4.12,<6
+scipy>=1.14,<2
+scikit-image>=0.25,<0.27
+torch==2.8.0
+torchvision==0.23.0
+torch-geometric==2.7.0
+transformers==4.55.4
+huggingface-hub==0.34.4
+tokenizers==0.21.4
+safetensors>=0.5
+

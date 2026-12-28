@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the paper and this software when using the implementation or numerical results."
+type: software
+title: "CrackPath"
+version: 1.0.0
+authors:
+  - family-names: Zhao
+    given-names: Qi
+    affiliation: Guidaojiaotong Polytechnic Institute
+repository-code: "https://github.com/kichao866/CrackPath"
+url: "https://github.com/kichao866/CrackPath"
+abstract: "Research code and measurements for How local edits change crack connectivity in low-resolution inspection images."
+keywords:
+  - crack segmentation
+  - infrastructure inspection
+  - graph neural networks
+  - image restoration
+

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crackpath"
+version = "1.0.0"
+description = "Local edit selection and connectivity review for low-resolution crack inspection"
+authors = [{name = "Qi Zhao"}]
+readme = "README.md"
+requires-python = ">=3.11"
+dynamic = ["dependencies"]
+
+[tool.setuptools]
+packages = ["crackpath"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[project.scripts]
+crackpath = "crackpath.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/kichao866/CrackPath"
+

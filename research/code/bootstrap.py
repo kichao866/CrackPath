@@ -88,7 +88,7 @@ def whole_index(check=False):
         assert sorted(old,key=lambda x:x['id'])==sorted(rows,key=lambda x:x['id'])
     else:write_json(index/'whole.json',rows)
 def datasets(keep):
-    for n in ['DeepCrack','CrackForest-dataset','SZCrack','UAV-CrackX-Datasets']:repo(n)
+    for n in ['DeepCrack','CrackForest-dataset','SZCrack','s2ds-HEAD','UAV-CrackX-Datasets']:repo(n)
     for name,(url,expected) in sources['data'].items():
         p=Path(name)
         if p.name=='roads.zip' and Path('data/raw/CRACK500/test.txt').exists() and Path('data/raw/testdata').exists():continue
