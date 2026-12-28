@@ -1,0 +1,147 @@
+{
+  "purpose": "Out-of-sample follow-up on a different measurement process. Primary, transfer and acquisition outcomes are already known, including the observation of a tight nearest-matching bound. The new laser measurements have never been used for model training or setting an operating point. No test predictions or evaluation before the design, observations, methods and analysis scripts have been registered locally. Public metadata and 170 training-vector files from Georgia were consulted for format and bins. Do not train or recalibrate on either collection. Keep each sensor and scale separate. Not an externally registered protocol.",
+  "sources": {
+    "3DCrack": {
+      "url": "https://zenodo.org/records/23681508",
+      "doi": "10.21227/2etq-xh36",
+      "paper": "https://arxiv.org/abs/2508.10256",
+      "split": "Test",
+      "frames": 250,
+      "width": 512,
+      "height": 624,
+      "annotations": 197,
+      "md5": "62188344ebdb4a4fef2618de9471df50",
+      "sha256": "cf155a803d66b62871b301f3f1b2ae5bc194d81d02d5c0be6ea2099d2b5fcf3c",
+      "license": "CC BY 4.0 per record. Source images and original files excluded from release."
+    },
+    "IRCrack": {
+      "url": "https://huggingface.co/datasets/hf-gx/IRCrack",
+      "revision": "ae6a182a1cd5c168c095d43e2fbdb33734fcb064",
+      "split": "test",
+      "frames": 103,
+      "width": 472,
+      "height": 1000,
+      "views": [
+        "intensity",
+        "range"
+      ],
+      "license": "No licence assumed. Use only for internal, non-commercial research and evaluation as specified in dataset card. No image redistribution. Name GTCrack in the card."
+    }
+  },
+  "screen": "As in capture_data, use the unmodified pHash and local descriptor/registration rules against the earlier 14,930 images and each other, before inference. Within a paired view retain the sample as a unit. Group both views of an acquisition together, as well as registered overlapping scenes. If either view is excluded, remove the pair. If the two modalities of a frame are themselves identical, exclude it. Record exclusions and counts. No supplied road- or section-level grouping is assumed. Limit claims to these finite samples.",
+  "sensors": [
+    "3DCrack",
+    "IR-intensity",
+    "IR-range"
+  ],
+  "grids": [
+    "native",
+    "standard"
+  ],
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "pipeline": "Frozen primary SegFormer-B0 x4 and original Real-ESRGAN, original thresholds and CP2 edits. Images read with the usual colour loader. No feature sharing across sensors. Native is the primary analysis. Use sensor_scale.predict on native pixels as the input, 128 x 128 windows at stride 112 covering all borders, 512 outputs returned by area to tile grid and feathered before thresholding. Half-quota uses offline counterfactual selection with original gate within the frame, rounded up. The union control maximises the scores before projection, preserving the per-pixel superset. Standard uses the original resize to 512 then artificial x4 reduction with area filter, one tile, no half budget. This intentionally contrasts both sampling and processing scale. On both grids add binary OR after stitching, morphological closing (7 x 7 ellipse), and rooted.fill with unmodified cap 4096 on the final base mask, not on its individual tiles. In the standard arm, before-projection union and binary union coincide, so report one. Keep all image, path, tile and mask records. No density matching across grids or claim of equivalence between physical sampling and synthetic reduction.",
+  "methods": {
+    "native": [
+      "bicubic",
+      "real",
+      "union",
+      "crackpath50",
+      "crackpath",
+      "binary_union",
+      "closing",
+      "rooted"
+    ],
+    "standard": [
+      "bicubic",
+      "real",
+      "union",
+      "crackpath",
+      "closing",
+      "rooted"
+    ]
+  },
+  "directions": "Same directional comparisons as in the previous field study. Primary on native grids. Ask separately whether CrackPath at full quota increases pooled IoU, does not reduce mean connectivity and does not raise mean false linkage, versus (i) bicubic and (ii) union. No result counts as success if any endpoint is undefined. Show all sensors. For the nearest rule count newly broken routes and both kinds of negative changes after rooted fill. These must be zero, a code property. In addition ask whether a nonzero number was repaired, whether the repair count attains the necessary bound, and whether the alternative common-component rule produces any new false link. Keep vacuous attainment at zero distinct. The latter two are empirical, not required by construction.",
+  "routes": "A route on the reference skeleton is tested by the frozen scorer and by coherent_raster at the same pixel tolerances. Test for every initially missed positive with endpoints separated by at least three: does it already have the same nonzero nearest label at both endpoints, and are at least 70% of its samples covered after radius-four disc closing? This is only an upper bound for any edit that obeys the nearest condition and rules out wholly new small islands. Exclude endpoint separation below three from the bound and report it. Apply the same test to supplied vector branches in a separate inventory. Never infer negative pairs from these vectors. Repeated measurements on the same branch do not increase the independent sample count.",
+  "vectors": "Native 3DCrack only. Use the CVM branch records with their original coordinates [row, column], preserving repeated vertices. Use each supplied LineString with endpoint separation at least three pixels as a positive path. Test the same nearest-label and pooled-coverage conditions without a path cap or resampling and report all omissions. Stratify centreline support separately by each supplied width field (range-image and map estimates in mm). Exclude nonpositive placeholder widths and count them. Report foreground at the exact vertex and within the standard 5x5 ellipse. Keep every valid vertex occurrence. Compute paired CP vs base and CP vs union, and rooted vs base, for these branch and vertex rates. Widths are supplied proxies, not independent gauges. The primary endpoint for the vector test is the image-mean change in connection fraction, not the count of positive pixels or a physical width error.",
+  "widths": [
+    "(0,4]",
+    "(4,8]",
+    "(8,16]",
+    "(16,infinity)"
+  ],
+  "inference": "Report seed means, SD and t intervals with two df for all base contrasts. For image metrics group paired differences by registered scene after averaging complete seed triplets, then test using two-sided signs, exact to 16 groups else 19,999, seed 657901. Use Holm adjustment across contrasts and metrics within a sensor and grid, including all declared comparisons. Use Holm within a separate family for the three native vector contrasts (one branch connection and two vertex rates for four bins and two width sources). For IR pairs compare range minus intensity per method and the difference of CP vs bicubic changes between views, adjust together per grid. Paired seed estimates are conditional on observations. Report group weighting and unknown scene dependence. No inference across roads. No extrapolation of millimetres to other collections.",
+  "metrics": [
+    "iou",
+    "utility",
+    "connected",
+    "false_link",
+    "fp",
+    "fn"
+  ],
+  "common": [
+    [
+      "crackpath",
+      "bicubic"
+    ],
+    [
+      "crackpath",
+      "union"
+    ],
+    [
+      "crackpath",
+      "real"
+    ],
+    [
+      "rooted",
+      "bicubic"
+    ],
+    [
+      "closing",
+      "bicubic"
+    ],
+    [
+      "rooted",
+      "closing"
+    ],
+    [
+      "union",
+      "bicubic"
+    ]
+  ],
+  "native_extra": [
+    [
+      "binary_union",
+      "union"
+    ],
+    [
+      "crackpath",
+      "binary_union"
+    ],
+    [
+      "crackpath50",
+      "bicubic"
+    ],
+    [
+      "crackpath",
+      "crackpath50"
+    ]
+  ],
+  "vector_pairs": [
+    [
+      "crackpath",
+      "bicubic"
+    ],
+    [
+      "crackpath",
+      "union"
+    ],
+    [
+      "rooted",
+      "bicubic"
+    ]
+  ]
+}

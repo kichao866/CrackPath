@@ -1,0 +1,29 @@
+{
+  "study": "Generalization to narrow cracks using a controlled change to the training scale distribution",
+  "status": "Exploratory intervention specified after primary analysis and before accessing UK or YTU evaluation scores. No selection on test performance.",
+  "evidence": "For seed 3407 the median reference width in CRACK500 validation is 17.11 pixels compared with 3.84 pixels on CFD. The median path gaps are 2 and 12. Compare scale and recovery in an equal-step factorial.",
+  "inputs": "No new fitting sources. Only 2431 indexed source training crops may enter the mosaic bank, including filler cells. All validation, test and supplemental observations retain the registered 512 to 128 to 512 protocol.",
+  "exposure": "Each sample is an anchor once. Assign 1215 ordinary images, 608 mosaics with 2 by 2 cells and 608 mosaics with 4 by 4 cells via a fixed 202612 seed. Draw fillers without replacement within each mosaic, with no duplicate source group within a mosaic. Each tile is area resized, each binary target covers at least 25 percent of its target pixel. Compose before downsampling by 4. Train on bicubic or Real-ESRGAN reconstruction of exactly the same observations. All phases use the same augmentations as base fitting.",
+  "arm_order": [
+    "native_bi",
+    "multi_bi",
+    "multi_sr"
+  ],
+  "reference": "native_sr reuses the existing finetune checkpoint. Native refers here only to unmixed training, not to the observation or scoring grid. All four cells start at the corresponding frozen primary SegFormer-B0. Six epochs. Same initial LR multiplier of 1/3 in all cells. Validation micro IoU selects per-cell threshold and epoch. Same effective batch size and steps. This controls optimizer effort, not the number of subimages seen.",
+  "graph": "Evaluate native and multiscale paired specialists. Post threshold maps onto the pre threshold by monotone piecewise rescaling. Transfer original graph and policy, then refit two-layer GINE and pre-only policy using each branch pair's actual counterfactual labels. Reuse the fixed 18,12,6 protocol, search hyperparameters and rank coefficients. No search or arm dropping. Apply frozen width rule to both adapted graphs, and include the no-graph union. Keep original methods as references.",
+  "endpoints": "Report IoU, utility and topology plus standard metrics for the four segmentation arms and their paired restorations and edits. Include group paired factorial tests over scale, restoration and their interaction. At 50 percent compare the updated pre-rank to random on the full and expanded outputs. Report domain-level evidence for the two previous untouched addenda independently with no further tuning.",
+  "splits": [
+    "val",
+    "dev",
+    "test",
+    "external",
+    "confirmation"
+  ],
+  "seeds": [
+    3407,
+    42,
+    2026
+  ],
+  "optimizer": "AdamW, 512 input, 4 x accumulation 4, CUDA AMP BF16. For heads use the corresponding standard training routines.",
+  "caveat": "Loss of continuity at artificial seams is a possible confounder. Additional image frequency and scale variation are bundled. No region mixing is applied to any evaluation image."
+}

@@ -1,0 +1,143 @@
+{
+  "id": "cp2_frozen_4x",
+  "protocol": 2,
+  "splits": {
+    "source_training": [
+      "DeepCrack",
+      "CRACK500",
+      "S2DS"
+    ],
+    "model_selection": [
+      "CRACK500/val",
+      "S2DS/val",
+      "CFD"
+    ],
+    "id_test": [
+      "DeepCrack",
+      "CRACK500",
+      "S2DS"
+    ],
+    "external_test": [
+      "SZCrack",
+      "SegCODEBRIM",
+      "UAV-CrackX"
+    ],
+    "secondary_test": [
+      "PaveCrack1300"
+    ]
+  },
+  "selection": "Choose weights, search and ranking exclusively from source training, validation and CFD development. No learning from the six labelled test domains or the supplemental test data.",
+  "primary": {
+    "setting": "512x512 output from 128x128 RGB, SegFormer-B0, Real-ESRGAN x4v3",
+    "method": "crackpath",
+    "quota": 100,
+    "reference": "bicubic",
+    "pool": "ALL",
+    "metrics": [
+      "iou",
+      "connected",
+      "new_break",
+      "false_link",
+      "utility"
+    ],
+    "expected_direction": [
+      1,
+      1,
+      -1,
+      -1,
+      1
+    ],
+    "seed_summary": "unweighted mean across available images, then Student t over 42,3407,2026",
+    "pvalues": "Two-sided paired Wilcoxon (Pratt zeros) on group means after complete three-seed, within-image differencing. Holm within repair and scope over all reported contrasts and endpoints."
+  },
+  "budgets": {
+    "quotas": [
+      0,
+      25,
+      50,
+      75,
+      100
+    ],
+    "reference": "random",
+    "primary_quota": 50,
+    "method": "budget",
+    "score": "utility",
+    "matching": "same count per dataset, plus empirical time interpolation and estimated supported neural floating point operations"
+  },
+  "additional_endpoints": [
+    "dice",
+    "cldice",
+    "precision",
+    "recall",
+    "boundary_f1",
+    "apls",
+    "recovered",
+    "new_false",
+    "false_removed",
+    "longest_gap",
+    "length_error",
+    "relative_length_error",
+    "fp",
+    "fn",
+    "pixel and path micro ratios"
+  ],
+  "cluster_sensitivity": {
+    "bootstrap_draws": 10000,
+    "random_seed": 20263407,
+    "unit": "resample scene groups with replacement within dataset, common resamples and paired imagery for every contrast, weights fixed at the number of eligible images in each source stratum; supplementary equal-dataset mix",
+    "metrics": [
+      "iou",
+      "dice",
+      "cldice",
+      "apls",
+      "connected",
+      "new_break",
+      "false_link",
+      "utility"
+    ],
+    "comparators": [
+      "bicubic",
+      "real",
+      "learned_fusion",
+      "direct_lr",
+      "geometry",
+      "independent",
+      "pair"
+    ]
+  },
+  "stratification": {
+    "width_px": [
+      3,
+      10
+    ],
+    "length_px": [
+      250,
+      650
+    ],
+    "reference_gap_count": [
+      0,
+      2
+    ],
+    "background_edge_fraction": [
+      0.03,
+      0.12
+    ],
+    "empty_references": "separate except for background density"
+  },
+  "exploratory": [
+    "short endpoint link graph",
+    "post hoc endpoint filter using training-only marginal rewards",
+    "greater path sampling density",
+    "UAV-CrackX native 1x field of view",
+    "whole-image engineering and unpaired imagery",
+    "node, interaction and state diagnostics after frozen scoring"
+  ],
+  "safeguards": [
+    "no external data for model or threshold selection",
+    "no manual changes to test masks",
+    "cohort accounting for unlabelled observations",
+    "record model, source and index SHA256",
+    "all graph test interventions are retrospective diagnostics only",
+    "report null and harmful findings alongside improvements"
+  ]
+}

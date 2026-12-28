@@ -1,0 +1,40 @@
+{
+  "question": "How dependent are the four-state targets, rewards and graph interactions on the chosen reference? This is a retrospective diagnostic on training images. It does not measure generalisation or interobserver repeatability. The UNB annotators did not label our particular sets of anchors. No changes to training, calibration, methods or the primary comparison.",
+  "discovery": "Looked for other annotations of the same photographs after earlier results. File names, counts, dimensions, small image correlations and annotation syntax were checked before locking this protocol. The two sets of marks have not been compared at this stage.",
+  "dataset": {
+    "citation": "Tello-Gil C, Jabari S, Waugh L, Masry M, McGinn J. Crack Roboflow DTI UNB. University of New Brunswick Dataverse, v1.1 (2024).",
+    "doi": "10.25545/BHMCOU",
+    "url": "https://dataverse.lib.unb.ca/api/access/datafile/7378",
+    "bytes": 310897937,
+    "sha256": "7e7a3c308b4731a6e1f9c6786d71be79491a027dec145843a9260bbc16a4b187",
+    "md5": "da70b5a613a30ec1a5fb49ffcffb29c4",
+    "readme_sha256": "d05c83f8d243c428c0f06b87d1f877aac471f1e25a04b2b825874095394248a2",
+    "licence": "CC0-1.0 per Dataverse record. Upstream sources have their own conditions. Archive the joins, not the photographs or full annotations."
+  },
+  "pairing": "All files named c500_c_ in UNB (56 x 3 training views). Match to all 3368 official crops using only images. For every CRACK500 crop shape, cut the expected centered aspect-preserving rectangle from the 640 square. Choose the highest normalized 48 x 48 gray correlation over the three views, require >0.98 and margin over the next distinct source crop >0.05, full resolution unpadded luminance correlation >0.94 and mean border <1. No warping or content selection using masks. Only the single axis-aligned input retained. Omit four matches previously excluded from CrackPath training.",
+  "references": [
+    "original",
+    "round",
+    "floor"
+  ],
+  "raster": "For alternative references, combine all class 0 UNB polygons using OpenCV fillPoly, round-to-nearest-even times 640 by default, floor times 640 for sensitivity, clip to 0..639. Fill each polygon independently. Undo pad using the selected shape, undo scaling to native with nearest interpolation, then use the original nearest-neighbour processing at 512. Keep the same input photographs in all cases. Neither rasterization is privileged as correct.",
+  "arms": [
+    "full",
+    "seen",
+    "held"
+  ],
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "outcomes": "Primary descriptives are sign reversals for isolated single operations and isolated graph edge interactions (original vs nearest-even on held-out segmenter predictions, |value| > 1e-5 on both sides). Also report every 3 x 3 table including zero values, other regimes, contextual first and second differences at p=0.25, p=.25 adjusted linear coefficient, library combinations of size >=3, unedited-to-restored gain. Check sign thresholds 1e-4 and 1e-3. Measure changes to the best of all 2^n and library actions when scored on a different annotation, with ties resolved by smallest integer mask. Report exact regret and frequencies of harm, always including empty. Regenerate routes and four-state counts per reference. Never align route IDs across references. Keep both original and edited anchors in the raw logs. Compare original-round, original-floor and round-floor. Include pixel, skeleton and boundary agreement on reference pairs.",
+  "statistics": "Sum observations descriptively across seeds, report conditional flip fraction among two active values and fraction over all targets. Resample original scene groups jointly across all three seeds with replacement 20000 times, percentile 95 percent interval. Also show the three single-seed values. Do not infer population-wide rates, test method superiority or use actions or vertices as independent trials.",
+  "seed_for_bootstrap": 971130,
+  "replicates": 20000,
+  "tolerances": [
+    0.00001,
+    0.0001,
+    0.001
+  ]
+}

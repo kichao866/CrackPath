@@ -1,0 +1,65 @@
+{
+  "stage": "Exploratory, after the original outcomes, the nearest-label bound and the matched-workload study. All observations have been studied earlier. No new holdouts. No parameter fitting or target calibration. Distinct from the quota on calls to the image restorer.",
+  "question": "An inspector can mark at most k of 64 blocks per arriving frame. How much of a proposal can we retain for referral when an all-or-nothing policy must fall back to the initial mask? Check whether retaining proposed pixels helps or harms actual reference scores. All methods have already paid for full restoration.",
+  "images": "The 6,327 original nontraining and 852 additional standardised images per seed from the inspection archive. Keep all labels and paths for audit including 408 source validation and 118 CFD. Use 13 summary scopes: the six test sources, ID, OOD and ALL, PaveCrack1300 and the Hanoi train, validation and LSU test partitions. No tuning from the laser study.",
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "grid": [
+    8,
+    8
+  ],
+  "proposals": [
+    "crackpath",
+    "independent",
+    "union"
+  ],
+  "caps": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    64
+  ],
+  "rule": "Frozen prediction A, proposal M. Switch groups of whole 8-components of A OR M. Give each component two local masks (A or M). At each site use the row-major tie-broken 4-disc ranks. Join all components that could furnish the nearest nonzero label on any hybrid of these initial choices. Join all components that could supply 17-pixel support if no single component provides that support in both states. The resulting groups are zones. Do not optimise over individual pixels. Unchanged groups are ignored. A zone imposes the full inspection constraints for its pair differences and its lost support. A hybrid imposes the union of the constraints on its selected zones. A block can discharge obligations from several zones. The goal is maximum number of edit pixels retained, subject to at most k marked blocks (all pair changes and losses as in inspection_plan). Ties favour fewer blocks, then smaller unsigned selected-zone mask where bit zero is the earliest edited zone by raster order of first changed pixel, then smaller unsigned inspection mask. No monotone inclusion constraint across quotas.",
+  "comparators": "For each proposal compare the exact switch to vetoing the entire proposal if its minimum cover exceeds k. Compare the exact switch on CrackPath to the same rule on independent editing and union. For retention only, also compute greedy acceptance in descending changed pixels per minimum block of each zone, ties by first changed pixel, zero-cost zones first, keeping a zone if the union of the canonical per-zone covers fits. Also measure a knapsack ignoring shared blocks, charging the minimum number to each chosen zone in full. Neither lower bound has a claim on prediction quality.",
+  "validation": "Test exactness with independent pixel and assignment enumeration on small grids including ties, boundary cases and non-square images, and a different integer optimization on the empirical conflict records for binding caps. Replay predictions and rerasterise selected regions under both labels of the complete link rule. Check that every newly broken reference route intersects a marked block and that each new false link has a marked endpoint. Include no guard on existing errors, on links to marked sites, on a different matching rule, on human review time, or on continuity of physical cracks.",
+  "direction": "Primary descriptive check at k=2 for the six combined test data. Does switching parts of the CrackPath proposal retain strictly more proposed edit pixels than veto, raise mean J and U, not reduce mean C and not raise mean W? Compare J,U,C,W also against exact union and exact independent switching. Report all endpoints even if some directions fail. A claim is undefined and fails if any necessary metric is missing. No new selection on the evaluation data.",
+  "metrics": [
+    "iou",
+    "utility",
+    "connected",
+    "false_link",
+    "fp",
+    "fn",
+    "blocks",
+    "retained"
+  ],
+  "comparisons": [
+    [
+      "crackpath",
+      "veto_crackpath"
+    ],
+    [
+      "independent",
+      "veto_independent"
+    ],
+    [
+      "union",
+      "veto_union"
+    ],
+    [
+      "crackpath",
+      "union"
+    ],
+    [
+      "crackpath",
+      "independent"
+    ]
+  ],
+  "inference": "Seed means, sample SD, paired 95% t intervals with two df. For each source or scope compare the same images, average complete seed triplets, then average within registered scene group. Two-sided paired sign test on group means, exact through 16 groups, otherwise 19999 draws plus observation, shared signs within a scope with generator seed 261117. Use Holm over 5 contrasts x 8 metrics x 6 constrained caps per scope. The unrestricted 64 case and greedy and additive retention checks are descriptive. Secondary measures include frame referral, pixel retention fraction, recovered and broken routes, new and removed false links, CPU time and number of zones."
+}

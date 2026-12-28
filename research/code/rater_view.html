@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CrackPath · 标注敏感性</title>
+<style>
+:root{color-scheme:light;--paper:#f4f6f5;--ink:#172f3c;--soft:#47616d;--grey:#d4dedd;--jade:#00695e;--rust:#a44212;--slate:#0d2835;--accent:#ceeae5}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;line-height:1.32;background:white;color:var(--ink);border:1px solid #a9babb;padding:.45em .83em;border-radius:6px;cursor:pointer;font-weight:550;min-height:37px;transition:background .1s}
+button:hover{background:#e1f2ed;border-color:var(--jade)}
+button:focus-visible,summary:focus-visible{outline:3px solid #168995;outline-offset:3px}
+button[aria-pressed=true]{color:white;background:var(--slate);border-color:var(--slate)}
+.wrap{width:min(1140px,94%);margin:auto;padding:0 0 2rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 0 11px;border-bottom:1px solid var(--grey)}
+header b{font:700 15px Consolas,monospace;letter-spacing:.08em}
+.meta{display:flex;align-items:center;gap:10px}
+.meta svg{width:35px;height:30px}
+.meta span{padding-left:12px;color:var(--soft);border-left:1px solid #a0b0b2;font-size:14px}
+h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.015em;margin:.53em 0 .24em;line-height:1.25}
+h2{font-size:18px;line-height:1.36;margin:0}
+p{margin:0}
+.lead{color:var(--soft);max-width:94ch}
+.tools,.buttons,.seed,.options,.maphead,.caption,.key{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.tools{justify-content:space-between;padding:17px 0 14px}
+.tools,.options,header button,.saved{font-size:14px}
+.seed span{font-weight:650;margin-right:4px}
+.seed button{min-width:53px}
+main{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.25fr);gap:16px;align-items:start}
+.sheet{border:1px solid var(--grey);border-radius:13px;background:white}
+.maphead,.caption{padding:13px 16px;justify-content:space-between}
+.caption{font-size:13px;color:var(--soft);align-items:flex-start}
+#reset{font-size:13px}
+#map{display:block;width:100%;aspect-ratio:1/1;background:var(--slate);cursor:crosshair;touch-action:manipulation}
+.key{font-size:13px;gap:8px 14px;padding:12px 16px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:5px}
+.key .base{background:#deebef;border:1px solid #788f96}
+.key .inc{background:#058c79}
+.key .dec{background:#c46131}
+aside{min-width:0}
+.pad{padding:17px 19px}
+.pad+.pad{border-top:1px solid var(--grey)}
+.recall{background:#e9f5f2;border-left:4px solid var(--jade);padding:11px 14px;line-height:1.55;font-size:15px;margin:11px 0 0}
+.spec{display:flex;align-items:center;gap:5px 12px;justify-content:space-between;flex-wrap:wrap}
+.kit{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:13px 0}
+.kit button{font-size:14px;min-width:0;padding:7px 0;white-space:nowrap;min-height:43px;background:#f5f9f8}
+.kit button.add{color:var(--jade)}
+.kit button.del{color:var(--rust)}
+.kit button.add[aria-pressed=true]{background:var(--jade);color:white;border-color:var(--jade)}
+.kit button.del[aria-pressed=true]{background:var(--rust);color:white;border-color:var(--rust)}
+.kit .focus{outline:2px solid #3d6686;outline-offset:1px}
+.kit button:hover{box-shadow:0 0 0 2px #72b5ad}
+#bits{color:var(--soft);font-family:Consolas,monospace}
+#details,small,.quiet{font-size:14px;color:var(--soft)}
+#focus{font-size:14px;border-color:var(--jade);color:var(--jade);background:#f5fbf9}
+#focus:hover{background:var(--accent)}
+table{width:100%;margin:10px 0 9px;border-collapse:collapse;font-size:15px}
+td,th{font-weight:500;padding:9px 5px;text-align:right;border-bottom:1px solid var(--grey);line-height:1.3}
+td:first-child,th:first-child{padding-left:0;text-align:left}
+td:last-child,th:last-child{padding-right:0}
+thead th{color:var(--soft);font-size:13px;font-weight:500}
+tbody th{font-weight:600}
+td.em{font-weight:700}
+.good{color:var(--jade)}.bad{color:var(--rust)}
+.gauge{position:relative;width:100%;height:7px;background:#edf1f2;border-radius:3px;margin-top:6px}
+.gauge:before{content:"";position:absolute;left:50%;height:11px;top:-2px;border-left:1px solid var(--ink)}
+.gauge span{display:block;position:absolute;top:0;bottom:0;border-radius:2px;background:currentColor}
+#judgment{font-weight:650;font-size:14px}
+#regret{font-size:14px}
+#picture title{font-size:14px}
+#scope{font-size:14px;font-weight:600;padding:12px 17px;border-top:1px solid var(--grey)}
+details{margin-top:16px;padding:15px 19px}
+summary{cursor:pointer;font-weight:650}
+details p{font-size:15px;margin-top:10px;max-width:98ch}
+code,.code{font-family:Consolas,monospace;overflow-wrap:anywhere;color:var(--soft)}
+footer{font-size:13px;padding:15px 2px;overflow-wrap:anywhere;color:var(--soft)}
+@media(max-width:920px){main{grid-template-columns:minmax(280px, .79fr) minmax(0,1fr);gap:10px}.pad{padding:14px}.kit{gap:5px}td,th{font-size:14px;padding:9px 3px}thead th{font-size:12px}.key{gap:5px 10px}.sheet{border-radius:10px}}
+@media(max-width:750px){main{grid-template-columns:1fr}#map{width:min(100%,430px);margin:auto}.mapwrap{background:var(--slate)}.maphead{padding:10px 13px}.tools{gap:10px}.buttons{gap:5px}.buttons button{padding:7px 9px}.pad{padding:14px}.key,.caption{padding:10px 13px}header{padding:11px 0}.meta span{font-size:12px}.meta{gap:6px}.meta svg{width:28px}.meta b{font-size:14px}.meta span{padding-left:7px}.kit button{font-size:14px}.kit{gap:7px}td,th{font-size:15px}thead th{font-size:13px}.caption{font-size:12px}h2{font-size:17px}.lead{font-size:15px}}
+@media(max-width:450px){.wrap{width:94%}.tools{padding:12px 0}.buttons{display:grid;width:100%;grid-template-columns:1fr 1fr 1fr}.buttons button{padding:6px;font-size:13px;height:100%}.kit{gap:6px}.kit button{font-size:13px}th,td{font-size:13px;padding:9px 2px}thead th{font-size:11px}#lang{min-height:30px;font-size:13px;padding:4px 7px}.pad{padding:13px 11px}.recall{font-size:14px}.key{font-size:12px}#scope{font-size:13px}#details{font-size:13px}.quiet{font-size:13px}}
+@media print{body{background:white;font-size:12px}.wrap{width:100%;padding:0}main{grid-template-columns:42% 56%;gap:2%}#lang,button#focus{display:none}.kit button{font-size:10px}*{print-color-adjust:exact}h1{font-size:23px}.pad{padding:10px}.lead,.quiet,.recall,td,th,#details,#scope{font-size:11px}header{padding:4px 0}thead th{font-size:10px}.sheet{break-inside:avoid}}
+</style>
+<body><div class="wrap">
+<header><div class="meta"><svg viewBox="0 0 40 32" fill="none" stroke="#00695e" stroke-width="3" stroke-linecap="round"><path d="M5 26L16 16L23 17L34 5M16 16L12 6"/><g fill="#f4f6f5"><circle cx="5" cy="26" r="3"/><circle cx="12" cy="6" r="3"/><circle cx="16" cy="16" r="3"/><circle cx="34" cy="5" r="3"/></g></svg>
+<b>CrackPath</b><span data-cn="标注敏感性" data-en="Reference sensitivity"></span></div><button id="lang">English</button></header>
+<h1 data-cn="同一处删除，为何收益会变号？" data-en="Why does removing one region reverse the gain?"></h1>
+<p class="lead" data-cn="这个训练裁块在三个种子上都出现了收益反转。同时对照三套参考，保留或删除右下方的争议区域，查看重叠分数和路径接通如何变化。" data-en="On this training crop, the same decision changed sign under different references at all three seeds. Keep or delete the disputed region at lower right and compare overlap and routing."></p>
+<div class="tools"><div class="seed" id="seeds"><span data-cn="训练种子" data-en="Training seed"></span></div>
+<div class="buttons"><button id="orig" data-cn="按原标注选" data-en="Original optimum"></button><button id="rob" data-cn="兼顾三种口径" data-en="Shared choice"></button><button id="empty" data-cn="不做编辑" data-en="No edits"></button></div></div>
+<main>
+<section class="sheet" id="picture">
+<div class="maphead"><h2 data-cn="预测掩码与局部操作" data-en="Predicted mask and edits"></h2><div class="options"><button id="zoom" data-cn="放大所选区域" data-en="Zoom in"></button></div></div>
+<div class="mapwrap"><canvas id="map" width="768" height="768" role="img"></canvas></div>
+<div class="key"><span><i class="base"></i><span data-cn="原有前景" data-en="Foreground"></span></span><span><i class="inc"></i><span data-cn="添加" data-en="Added"></span></span><span><i class="dec"></i><span data-cn="删除" data-en="Removed"></span></span></div>
+<p class="quiet" style="padding:0 16px 14px" data-cn="虚线框定位最近查看的区域。可点击掩码上的变化区或操作编号。图中仅显示预测。" data-en="Dashed outlines locate the inspected region. Select a numbered edit or click the predicted trace. Only predictions are shown."></p>
+<div id="scope"></div>
+</section>
+<aside class="sheet">
+<div class="pad">
+<div class="spec"><h2 data-cn="三个参考下的实际收益" data-en="Gains under each reference"></h2><span id="bits"></span></div>
+<table aria-live="polite"><thead><tr><th data-cn="标注" data-en="Reference"></th><th>ΔU</th><th>ΔIoU</th><th data-cn="接通" data-en="Linked"></th><th data-cn="误连" data-en="False"></th></tr></thead><tbody id="results"></tbody></table>
+<div class="spec"><span id="judgment"></span><span id="regret"></span></div>
+<p id="note" class="quiet" style="margin-top:7px"></p>
+</div>
+<div class="pad">
+<div class="spec"><h2 id="toggleTitle"></h2><button id="focus"></button></div>
+<div class="kit" id="kit"></div>
+<p class="quiet" data-cn="实色按钮表示执行，加号表示添加，减号表示删除。每个组合都已实际评分。" data-en="Solid buttons are active. A plus adds pixels and a minus removes them. Every combination was scored."></p>
+<div id="details" style="margin-top:9px"></div>
+<div id="reason" class="recall"></div>
+</div>
+</aside></main>
+<details class="sheet"><summary data-cn="评分、选择规则与证据范围" data-en="Scoring, selection and limitations"></summary>
+<p data-cn="三套参考按顺序为 CRACK500 原掩码、UNB 多边形顶点取最近整数（正中取偶）、同一多边形顶点向下取整。后两项只改变栅格化方法。三项共享预测，各自重新生成路径。不同标注中的路径序号无法一一对应。" data-en="The references are the original CRACK500 mask, the UNB polygon vertices rounded to the nearest integer with ties to even, and the same vertices floored. The latter two differ only in rasterisation. Predictions are shared. Paths are resampled per reference, with no cross-reference route matching."></p>
+<p data-cn="U = 0.45 Dice + 0.15 IoU + 0.25 接通率 + 0.15 平均覆盖率 − 0.20 误连率。变化量均相对于不执行任何编辑的结果。接通与误连列显示相应的路径条数，分母分别为 24 与 1。ΔIoU 使用百分点，ΔU 使用效用原值。" data-en="U = 0.45 Dice + 0.15 IoU + 0.25 connectivity + 0.15 coverage − 0.20 false-link rate. Changes use the no-edit mask as the baseline. The route counts have denominators 24 and 1. ΔIoU is in percentage points. ΔU is in utility units."></p>
+<p data-cn="按原标注选取效用最高的操作。兼顾三种口径时，各套标注的收益都须非负，在可行组合中把相对各自最优值的最大损失降到最低。等值时取较小的整数编码。区域 1 使用最低位。这两套选法都需要真值，只用于事后分析。" data-en="The original optimum maximises the original score. The shared choice requires nonnegative gains for all references and minimises the largest loss from any reference-specific optimum. Ties take the smaller bit mask. Region 1 uses the least significant bit. Both choices require the references and serve only as diagnostics."></p>
+<p data-cn="此例在观察结果后选取。52 个训练裁块中有 30 个在三种口径下逐像素相同。这里的 3 次反转来自同一裁块。分割器训练时排除了其所在的整组场景。没有模型通过这张页面重新训练。" data-en="This case was selected retrospectively. Thirty of 52 training crops were pixel-identical under all three references. The three harmful choices arose on this single crop. Its entire scene group was left out of the segmentation fit. This page does not retrain a model."></p>
+<p class="code">results/audit/rater/case.npz · results/audit/rater/case_routes.csv · python code/rater_reader.py --verify</p></details>
+<footer>CRACK500 · <span id="uid"></span> · UNB c500_c_18 · doi.org/10.25545/BHMCOU</footer>
+</div>
+<script>
+'use strict';
+const doc=@@DATA@@;
+const $=s=>document.getElementById(s);
+const map=$('map'),ctx=map.getContext('2d'),base=document.createElement('canvas');
+base.width=base.height=512;
+const bc=base.getContext('2d'), layer=bc.createImageData(512,512);
+let en=false,seed=0,mode='orig',bits=0,focus=1,zoom=false,part,rect;
+const tr=(a,b)=>en?b:a;
+const num=(x,k)=>Math.abs(x)<.5*10**(-k)?(0).toFixed(k):(x<0?'−':'+')+Math.abs(x).toFixed(k);
+const comma=x=>x.toLocaleString('en-US');
+const b64=s=>Uint8Array.from(atob(s),q=>q.charCodeAt(0));
+function floats(s){
+ const bytes=b64(s),p=new DataView(bytes.buffer);
+ const out=new Float64Array(bytes.length/8);
+ for(let i=0;i<out.length;i++)out[i]=p.getFloat64(i*8,true);
+ return out;
+}
+function setLang(){
+ document.documentElement.lang=en?'en':'zh-Hans';
+ document.querySelectorAll('[data-cn]').forEach(x=>x.textContent=x.dataset[en?'en':'cn']);
+ $('lang').textContent=en?'中文':'English';
+ document.title='CrackPath · '+tr('标注敏感性','Reference sensitivity');
+}
+doc.parts.forEach((p,i)=>{
+ const el=document.createElement('button');el.id='s'+i;el.textContent=String(p.seed);
+ el.onclick=()=>{seed=i;mode='orig';zoom=false;start()};$('seeds').append(el);
+ p.mask=b64(p.mask);
+ for(const r of p.metrics){r.u=floats(r.u);r.w=b64(r.w);r.c=b64(r.c);r.cov=floats(r.cov)}
+});
+$('uid').textContent=doc.id;
+function edit(j){focus=j;bits^=1<<(j-1);mode='edit';draw()}
+function select(key){mode=key;bits=key==='orig'?part.top:key==='rob'?part.best:0;focus=part.focus;draw()}
+for(let j=1;j<=14;j++){
+ const b=document.createElement('button');b.id='o'+j;b.onclick=()=>edit(j);$('kit').append(b)
+}
+$('lang').onclick=()=>{en=!en;setLang();draw()};
+$('zoom').onclick=()=>{zoom=!zoom;draw()};
+$('focus').onclick=()=>edit(part.focus);
+for(const k of ['orig','rob','empty'])$(k).onclick=()=>select(k);
+map.onclick=e=>{
+ const r=map.getBoundingClientRect();
+ const mx=(e.clientX-r.left)*768/r.width,my=(e.clientY-r.top)*768/r.height;
+ if(!zoom&&mx>=30&&mx<=312&&my>=214&&my<=538){zoom=true;draw();return}
+ const x=Math.floor(rect[0]+(e.clientX-r.left)*rect[2]/r.width);
+ const y=Math.floor(rect[1]+(e.clientY-r.top)*rect[2]/r.height);
+ let min=1e4,j=0,t=Math.ceil(10*rect[2]/r.width);
+ for(let v=Math.max(0,y-t);v<=Math.min(511,y+t);v++)for(let u=Math.max(0,x-t);u<=Math.min(511,x+t);u++){
+ const op=part.mask[512*v+u]&15,d=(u-x)**2+(v-y)**2;if(op&&d<min&&d<=t*t){j=op;min=d}
+ }
+ if(j)edit(j);
+};
+function showMap(){
+ const [xl,yl,xh,yh]=part.boxes[focus-1].bounds;
+ const a=part.mask,raw=layer.data,bg=[13,40,53],keep=[222,235,239],del=[255,158,104],add=[60,220,186],out=[31,60,72];
+ for(let k=0;k<a.length;k++){
+  const j=a[k]&15,present=a[k]>>4,h=j&&((bits>>(j-1))&1);
+  const c=h?(present?del:add):present?keep:j?out:bg;
+  raw[4*k]=c[0];raw[4*k+1]=c[1];raw[4*k+2]=c[2];raw[4*k+3]=255
+ }
+ bc.putImageData(layer,0,0);
+ const side=zoom?Math.min(512,Math.max(95,Math.ceil(Math.max(xh-xl,yh-yl)*1.6))):512;
+ const loc=(a,b)=>Math.min(512-side,Math.max(0,Math.round((a+b-side)/2)));
+ rect=[loc(xl,xh),loc(yl,yh),side];
+ const [x,y]=rect,d=768/side;
+ ctx.imageSmoothingEnabled=false;
+ ctx.drawImage(base,x,y,side,side,0,0,768,768);
+ ctx.lineWidth=2;ctx.strokeStyle='#f1dc9b';ctx.setLineDash([7,6]);
+ const l=Math.max(4,(xl-x-3)*d),t=Math.max(4,(yl-y-3)*d);
+ const r=Math.min(764,(xh-x+4)*d),b=Math.min(764,(yh-y+4)*d);
+ ctx.strokeRect(l,t,r-l,b-t);ctx.setLineDash([]);
+ const label='#'+focus;
+ ctx.font='bold 20px Consolas, monospace';const w=ctx.measureText(label).width+16;
+ const px=l>w+12?l-w-9:Math.min(756-w,r+9),py=Math.min(728,Math.max(8,(t+b)/2-16));
+ ctx.fillStyle='#f1dc9b';ctx.fillRect(px,py,w,32);ctx.fillStyle='#142d39';ctx.fillText(label,px+8,py+23);
+ ctx.fillStyle='#0d2835e8';ctx.fillRect(10,10,188,33);
+ ctx.font='500 20px Consolas,monospace';ctx.fillStyle='#dfedf3';ctx.fillText(side+' × '+side+' px',20,34);
+ if(!zoom){
+  const radius=Math.max(74,Math.ceil(Math.max(xh-xl+1,yh-yl+1)*1.28)),left=Math.min(512-radius,Math.max(0,Math.round((xl+xh-radius)/2))),top=Math.min(512-radius,Math.max(0,Math.round((yl+yh-radius)/2)));
+  ctx.lineWidth=2;ctx.strokeStyle='#afccd0';ctx.fillStyle='#133444';ctx.fillRect(30,214,282,324);
+  ctx.drawImage(base,left,top,radius,radius,30,256,282,282);
+  ctx.fillStyle='#e3f0f2';ctx.font='bold 21px "Segoe UI","Microsoft YaHei",sans-serif';
+  ctx.fillText(tr('区域 ','Region ')+focus,43,243);
+  ctx.textAlign='right';ctx.font='20px Consolas,monospace';ctx.fillText('×'+(282/radius/1.5).toFixed(1),299,243);ctx.textAlign='left';
+  ctx.strokeRect(30,214,282,324);
+  ctx.lineWidth=1.5;ctx.strokeStyle='#f1dc9b';ctx.setLineDash([6,5]);
+  ctx.strokeRect(30+(xl-left)*282/radius,256+(yl-top)*282/radius,(xh-xl+1)*282/radius,(yh-yl+1)*282/radius);ctx.setLineDash([]);
+ }
+ map.setAttribute('aria-label',tr('预测区域。可使用操作编号选择','Prediction. Use the numbered buttons to choose edits.')+' #'+focus);
+}
+function calculation(j,v){
+ const r=part.metrics[j];let pred=r.pre,tp=r.tp;
+ for(const a of part.boxes)if(v&(1<<(a.index-1))){
+  const sign=a.drop?-1:1;pred+=sign*a.size;tp+=sign*a.support[j]
+ }
+ const iou=tp/(r.area+pred-tp),base=r.tp/(r.area+r.pre-r.tp);
+ return {du:r.u[v]-r.u[0],dj:100*(iou-base),loss:r.u[r.best]-r.u[v],
+ c:r.c[v],w:r.w[v],cov:r.cov[v],pixel:.45*(2*iou/(1+iou)-2*base/(1+base))+.15*(iou-base)}
+}
+function style(x){return x>1e-9?'good':x< -1e-9?'bad':''}
+function draw(){
+ for(let i=0;i<3;i++)$('s'+i).setAttribute('aria-pressed',i===seed);
+ for(const k of ['orig','rob','empty'])$(k).setAttribute('aria-pressed',bits===(k==='orig'?part.top:k==='rob'?part.best:0));
+ $('zoom').textContent=zoom?tr('显示整图','Full view'):tr('放大所选区域','Zoom in');
+ $('zoom').setAttribute('aria-pressed',zoom);
+ let k=0;
+ for(const a of part.boxes){
+  const b=$('o'+a.index),on=!!(bits&(1<<(a.index-1)));
+  b.className=(a.drop?'del':'add')+(focus===a.index?' focus':'');
+  b.textContent=(a.drop?'−':'+')+a.index;
+  b.setAttribute('aria-pressed',on);k+=+on;
+  b.title=tr('区域 ','Region ')+a.index+' · '+tr(a.drop?'删除':'添加',a.drop?'Remove':'Add')+' '+comma(a.size)+' px';
+  b.setAttribute('aria-label',b.title);
+ }
+ $('toggleTitle').textContent=tr('已选 '+k+' / 14 项',k+' of 14 selected');
+ $('bits').textContent=tr('编码 ','Mask ')+bits;
+ const flagged=!!(bits&(1<<(part.focus-1)));
+ $('focus').textContent=tr(flagged?'保留争议区域 ':'删除争议区域 ',flagged?'Keep region ':'Delete region ')+'#'+part.focus;
+ const ranks=[0,1,2].map(j=>calculation(j,bits)),lim=Math.max(.06,...ranks.map(r=>Math.abs(r.du)));
+ const tags=tr(['原标注','UNB 就近','UNB 向下'],['Original','Nearest','Floor']);
+ $('results').innerHTML=ranks.map((r,j)=>{
+  const w=Math.abs(r.du)*49/lim;
+  return '<tr><th scope="row">'+tags[j]+'</th><td class="em '+style(r.du)+'">'+num(r.du,5)+
+   '<div aria-hidden="true" class="gauge"><span style="width:'+w+'%;left:'+(r.du>=0?50:50-w)+'%"></span></div></td><td>'+num(r.dj,2)+'</td><td>'+r.c+'/24</td><td>'+r.w+'/1</td></tr>'
+ }).join('');
+ const safe=ranks.every(z=>z.du>=0);
+ $('judgment').textContent=tr(safe?'三个参考下效用均未下降':'至少一个参考下效用下降',safe?'No loss on any reference':'Loss under at least one reference');
+ $('judgment').className=safe?'good':'bad';
+ $('regret').textContent=tr('最大效用损失 ','Worst regret ')+Math.max(...ranks.map(r=>r.loss)).toFixed(5);
+ $('note').textContent=tr('ΔIoU 的单位为百分点。接通和误连按路径计数，均为编辑后的值。','ΔIoU in percentage points. Linked and false counts are after editing.');
+ const v=part.boxes[focus-1];
+ $('details').textContent=tr('区域 '+focus+' 共 '+comma(v.size)+' 像素，原标注、UNB 最近取整和向下取整依次覆盖 ','Region '+focus+' has '+comma(v.size)+' pixels. Counts marked by the original, nearest and floor references are ')+v.support.map(comma).join(' / ')+tr('。','.');
+ const alt=bits^(1<<(focus-1)),yes=!!(bits&(1<<(focus-1)));
+ const diff=ranks.map((r,j)=>num((r.du-calculation(j,alt).du)*(yes?1:-1),5));
+ $('reason').textContent=tr('固定其他选择，单独执行'+(v.drop?'删除':'添加')+' #'+focus+' 的边际收益依次为 ','With all other choices fixed, the marginal gains from '+(v.drop?'removing':'adding')+' #'+focus+' are ')+diff.join(' / ')+tr('。','.');
+ $('scope').textContent=tr('16,384 种组合中，有 '+comma(part.viable)+' 种在三套参考下都不减分。',comma(part.viable)+' of 16,384 choices preserve or improve all three scores.');
+ showMap();
+}
+function start(){part=doc.parts[seed];select('orig')}
+setLang();start()
+</script></body></html>

@@ -1,0 +1,24 @@
+{
+  "when": "Exploratory control after observing the full-foreground request on the original tests. No changes to the already fixed certificate study or its directional check. The two additional sites have not been scored.",
+  "question": "Does an ordinary closing with exactly the same finite-grid radius explain what the certified all-foreground request does? Separate the change from an ellipse, from whole-mask closing, from component-wise closing and from restricting the result to the nearest label map.",
+  "population": "Use the archived 6327 labelled original examples at each seed, keep source validation and CFD separate, primary six and PaveCrack1300 separate. Score each of the 852 additional examples once per seed at standard input scale. Keep the three additional strata separate.",
+  "methods": [
+    "bicubic",
+    "closing",
+    "disk4",
+    "separate4",
+    "assigned4",
+    "protect_fill",
+    "protect_cp",
+    "crackpath"
+  ],
+  "rules": {
+    "closing": "Original 7x7 OpenCV ellipse.",
+    "disk4": "Flat closing with an exact closed disc of radius 4, ignoring samples outside the grid at both steps.",
+    "separate4": "Close each 8-connected component independently using the exact disc and combine by union. Components may meet in the union.",
+    "assigned4": "Union of all E_K from the previously defined owner-restricted closing. No attempt to prevent contact or suppress detached pixels.",
+    "protect_fill": "Certified fill, replay from the source mask only.",
+    "compare": "At every pixel check A subset protect_fill subset assigned4 subset separate4 subset disk4. A is also a subset of closing. Confirm absence of common-component breaks and negative removals for all supersets and verify both rules on protected variants. Actual components, original positive and negative relations, and common-component links included."
+  },
+  "tests": "For each scope, present all 8 arms. Compare protect_fill with the other seven over image IoU, positive connectivity, false linkage, common-component connectivity and false linkage, FP, FN, and original utility. Three-seed descriptive intervals and paired two-sided grouped Pratt signed ranks. Holm within each scope across all 7 x 8. The number of LSU groups is too small to use the rank results as field evidence. No gate, preferred radius selection, changing the original model, or paired equivalence claim."
+}

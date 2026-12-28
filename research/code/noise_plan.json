@@ -1,0 +1,42 @@
+{
+  "purpose": "Exploratory analysis following review of the 3 x 7 grid. The primary model and all previous analyses stay frozen. None of the additional real-world sites is used. No change to any restored-image selection, probability threshold or candidate classifier.",
+  "scale": [
+    2,
+    4,
+    8
+  ],
+  "seeds": [
+    3407,
+    42,
+    2026
+  ],
+  "fit": "Use the colour differences of diagonal Haar details in uint8 RGB, before restoration. Fit one threshold on all training observations. Label only the additive independent Gaussian noise condition as 1. All six other conditions including the combined process are 0. Use one global threshold for all sources and scales. No masks, graph outputs, test tuning, or quality labels.",
+  "threshold": "For each of the 18 negative training cells require an empirical switch rate <=0.005. Among feasible integer cut points 0..2041 minimize 6 * false negatives + false positives, breaking ties by fewer false positives then the lower median of tied cut points. The score is twice the smallest of three absolute chromatic contrast medians.",
+  "max_negative_switch": 0.005,
+  "action": "For a tile already selected for restoration, choose the restored-only mask if the score is at or above the fitted threshold, otherwise the frozen graph output. Skipped tiles use bicubic. The selector never receives the synthetic degradation identity or the scale.",
+  "grid": "Use all 63 already-scored cells with output aliases, preserving the 4,502 primary test images and separate PaveCrack1300. All previously seen results are exploratory.",
+  "shift": "Use all 408 source-validation and 118 CFD development images, separated, under 7 additional x4 processes. Underlying images have been used for development, the additional corruption draws have not been used for fitting. No use of the dam site.",
+  "new_modes": [
+    "rgb4",
+    "rgb7",
+    "rgb14",
+    "gray10",
+    "correlated10",
+    "poisson",
+    "jpeg75"
+  ],
+  "shift_definition": "Same RGB Gaussian draws per image scaled to 4, 7, 14 per component. Same independent single-channel draw repeated across channels at 10. For correlated noise use 10*(sqrt(0.75)*gray+0.5*rgb). For Poisson draw independent counts with means equal to uint8 values. For jpeg75 re-encode an independent-channel SD 10 corruption at quality 75. All additive modes use nearest-even rounding then clipping on [0,255].",
+  "budgets": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "rankings": [
+    "budget",
+    "direct_gain"
+  ],
+  "estimands": "At 100% compare blind route, graph, restored-only and bicubic. At 25, 50 and 75% hold the selected images exactly fixed within each ranking for graph, restored-only and route. 0% is bicubic. Report image and path metrics via existing aliases plus paired seed and group differences in IoU, connection, false links and utility, within condition and across-condition Holm corrections. Include single-condition switches, pooled only within declared scopes. No independent test claim.",
+  "deployment": "For 128x128 RGB low-resolution tiles check the implementation against a fixed duplicate of scored inputs, including switched, unswitched and unselected outputs. Use same graph and segmentation weights. No speed or power advantage claimed."
+}

@@ -1,0 +1,88 @@
+cohort,sample,ds,id,seed,forced,grounded,negative,chain,edges
+six,s42_005,DeepCrack,DeepCrack_test_IMG_6536-3,42,0,0,-1,[],[]
+six,s42_006,DeepCrack,DeepCrack_test_IMG_6537-5,42,1,1,22,"[77546, 87803, -1, 31469]","[""positive 2"", ""contact"", ""contact""]"
+six,s42_007,CRACK500,CRACK500_test_20160222_164000_641_721,42,0,0,-1,[],[]
+six,s42_009,CRACK500,CRACK500_test_20160306_103657_1921_361,42,0,0,-1,[],[]
+six,s42_010,CRACK500,CRACK500_test_20160307_144842_641_361,42,1,1,30,"[80236, -2, 79722, 23348, 61271]","[""contact"", ""contact"", ""positive 19"", ""positive 15""]"
+six,s42_015,CRACK500,CRACK500_test_20160308_155731_1281_721,42,1,1,27,"[104540, 606, -1, 130610]","[""positive 22"", ""contact"", ""contact""]"
+six,s42_017,CRACK500,CRACK500_test_20160308_155737_1281_1081,42,0,0,-1,[],[]
+six,s42_018,CRACK500,CRACK500_test_20160308_155737_1921_1,42,0,0,-1,[],[]
+six,s42_019,CRACK500,CRACK500_test_20160308_155737_1921_721,42,0,0,-1,[],[]
+six,s42_020,CRACK500,CRACK500_test_20160310_114425_641_1,42,0,0,-1,[],[]
+six,s42_023,CRACK500,CRACK500_test_20160329_101511_1921_1,42,0,0,-1,[],[]
+six,s42_024,CRACK500,CRACK500_test_20160329_101524_1_721,42,2,2,25,"[80060, 75776, -1, 73889]","[""positive 22"", ""contact"", ""contact""]"
+six,s42_025,CRACK500,CRACK500_test_20160329_104152_1281_721,42,0,0,-1,[],[]
+six,s42_026,CRACK500,CRACK500_test_20160329_104152_1_721,42,1,1,24,"[306, 48027, -1, 24248, 289]","[""positive 11"", ""contact"", ""contact"", ""positive 10""]"
+six,s42_027,CRACK500,CRACK500_test_20160329_111111_1281_721,42,0,1,-1,[],[]
+six,s42_028,CRACK500,CRACK500_test_20160330_160957_1_1,42,3,3,22,"[216886, 184816, -5, 202042]","[""positive 14"", ""contact"", ""contact""]"
+six,s42_030,CRACK500,CRACK500_test_20160413_113422_1281_721,42,0,0,-1,[],[]
+six,s42_031,S2DS,S2DS_test_654,42,0,0,-1,[],[]
+six,s42_032,S2DS,S2DS_test_693,42,0,0,-1,[],[]
+six,s42_035,SZCrack,SZCrack_external_1085,42,0,0,-1,[],[]
+six,s42_036,SZCrack,SZCrack_external_1179,42,0,0,-1,[],[]
+six,s42_037,SZCrack,SZCrack_external_1244,42,0,2,-1,[],[]
+six,s42_043,SZCrack,SZCrack_external_230,42,0,0,-1,[],[]
+six,s42_044,SZCrack,SZCrack_external_259,42,1,1,28,"[41325, -3, 46444, 74073, -4, 74580]","[""contact"", ""contact"", ""positive 2"", ""contact"", ""contact""]"
+six,s42_048,SZCrack,SZCrack_external_395,42,0,1,-1,[],[]
+six,s42_049,SZCrack,SZCrack_external_441,42,0,0,-1,[],[]
+six,s42_050,SZCrack,SZCrack_external_456,42,0,0,-1,[],[]
+six,s42_056,SZCrack,SZCrack_external_553,42,0,0,-1,[],[]
+six,s42_057,SZCrack,SZCrack_external_614,42,0,0,-1,[],[]
+six,s42_058,SZCrack,SZCrack_external_638,42,0,0,-1,[],[]
+six,s42_059,SZCrack,SZCrack_external_645,42,0,0,-1,[],[]
+six,s42_060,SZCrack,SZCrack_external_684,42,0,0,-1,[],[]
+six,s42_062,SZCrack,SZCrack_external_856,42,0,0,-1,[],[]
+six,s42_068,UAV-CrackX,UAV-CrackX_external_937956_DJI_20231015154753_0025_Z.JPG_1_z,42,0,1,-1,[],[]
+six,s42_069,UAV-CrackX,UAV-CrackX_external_937956_DJI_20231015154753_0025_Z.JPG_3_z,42,0,0,-1,[],[]
+six,s42_071,UAV-CrackX,UAV-CrackX_external_937956_DJI_20231015154759_0028_Z.JPG_11_z,42,0,0,-1,[],[]
+six,s3407_002,DeepCrack,DeepCrack_test_IMG_6537-5,3407,1,1,22,"[77546, 87803, -1, 31469]","[""positive 2"", ""contact"", ""contact""]"
+six,s3407_005,CRACK500,CRACK500_test_20160303_092627_641_361,3407,0,1,-1,[],[]
+six,s3407_008,CRACK500,CRACK500_test_20160307_164214_1281_361,3407,1,1,24,"[257437, -1, 165671, 261033]","[""contact"", ""contact"", ""positive 10""]"
+six,s3407_011,CRACK500,CRACK500_test_20160308_155737_1921_1,3407,0,0,-1,[],[]
+six,s3407_013,CRACK500,CRACK500_test_20160329_093924_1281_361,3407,0,0,-1,[],[]
+six,s3407_014,CRACK500,CRACK500_test_20160329_093924_641_361,3407,0,0,-1,[],[]
+six,s3407_015,CRACK500,CRACK500_test_20160329_104107_1_1081,3407,0,0,-1,[],[]
+six,s3407_016,CRACK500,CRACK500_test_20160413_113422_1281_721,3407,0,0,-1,[],[]
+six,s3407_020,SZCrack,SZCrack_external_1244,3407,0,2,-1,[],[]
+six,s3407_021,SZCrack,SZCrack_external_1287,3407,0,0,-1,[],[]
+six,s3407_022,SZCrack,SZCrack_external_1288,3407,0,0,-1,[],[]
+six,s3407_023,SZCrack,SZCrack_external_1348,3407,0,0,-1,[],[]
+six,s3407_025,SZCrack,SZCrack_external_230,3407,0,0,-1,[],[]
+six,s3407_033,SZCrack,SZCrack_external_507,3407,0,0,-1,[],[]
+six,s3407_035,SZCrack,SZCrack_external_601,3407,0,0,-1,[],[]
+six,s3407_037,SZCrack,SZCrack_external_874,3407,0,0,-1,[],[]
+six,s3407_039,SZCrack,SZCrack_external_913,3407,0,0,-1,[],[]
+six,s3407_043,UAV-CrackX,UAV-CrackX_external_937958_DJI_20231015160622_0028_Z.JPG_12_z,3407,0,0,-1,[],[]
+six,s3407_045,UAV-CrackX,UAV-CrackX_external_937956_DJI_20231015154717_0007_Z.JPG_8_z,3407,0,0,-1,[],[]
+six,s2026_003,DeepCrack,DeepCrack_test_11270-1,2026,2,2,18,"[91246, 160, -1, 90235]","[""positive 15"", ""contact"", ""contact""]"
+six,s2026_005,DeepCrack,DeepCrack_test_IMG_6537-5,2026,1,1,16,"[257117, 167094, -1, 261743]","[""positive 11"", ""contact"", ""contact""]"
+six,s2026_006,CRACK500,CRACK500_test_20160222_163940_1_1081,2026,1,1,17,"[258462, 40647, -2, 219556]","[""positive 8"", ""contact"", ""contact""]"
+six,s2026_008,CRACK500,CRACK500_test_20160302_155919_641_1,2026,0,0,-1,[],[]
+six,s2026_010,CRACK500,CRACK500_test_20160306_103657_1921_361,2026,0,1,-1,[],[]
+six,s2026_011,CRACK500,CRACK500_test_20160307_164214_1281_361,2026,1,1,24,"[257437, -1, 165671, 261033]","[""contact"", ""contact"", ""positive 10""]"
+six,s2026_012,CRACK500,CRACK500_test_20160308_073310_1_1,2026,3,3,29,"[188742, -4, 34055, 207682]","[""contact"", ""contact"", ""positive 20""]"
+six,s2026_013,CRACK500,CRACK500_test_20160308_155731_1281_721,2026,1,1,27,"[104540, 606, -1, 130610]","[""positive 22"", ""contact"", ""contact""]"
+six,s2026_015,CRACK500,CRACK500_test_20160308_155737_1921_721,2026,0,0,-1,[],[]
+six,s2026_017,CRACK500,CRACK500_test_20160328_154334_1921_361,2026,1,1,24,"[159041, 100293, -2, 160576]","[""positive 12"", ""contact"", ""contact""]"
+six,s2026_018,CRACK500,CRACK500_test_20160329_093924_641_361,2026,0,0,-1,[],[]
+six,s2026_019,CRACK500,CRACK500_test_20160329_101524_1_721,2026,1,1,25,"[80060, 75776, -2, 73889]","[""positive 22"", ""contact"", ""contact""]"
+six,s2026_021,CRACK500,CRACK500_test_20160329_104120_1_361,2026,1,1,28,"[189525, -1, 242233, 205349]","[""contact"", ""contact"", ""positive 9""]"
+six,s2026_022,CRACK500,CRACK500_test_20160329_104152_1281_721,2026,0,0,-1,[],[]
+six,s2026_024,CRACK500,CRACK500_test_20160330_164935_1281_1081,2026,0,0,-1,[],[]
+six,s2026_028,SZCrack,SZCrack_external_1308,2026,0,0,-1,[],[]
+six,s2026_031,SZCrack,SZCrack_external_456,2026,0,0,-1,[],[]
+six,s2026_032,SZCrack,SZCrack_external_484,2026,0,1,-1,[],[]
+six,s2026_034,SZCrack,SZCrack_external_507,2026,0,1,-1,[],[]
+six,s2026_035,SZCrack,SZCrack_external_552,2026,0,0,-1,[],[]
+six,s2026_039,SZCrack,SZCrack_external_856,2026,0,0,-1,[],[]
+six,s2026_041,SZCrack,SZCrack_external_913,2026,0,0,-1,[],[]
+six,s2026_042,SegCODEBRIM,SegCODEBRIM_external_strymonas_0000167_3000_2532,2026,0,0,-1,[],[]
+Pave,s42_000,PaveCrack1300,PaveCrack1300_external_crack_0171,42,0,0,-1,[],[]
+Pave,s42_001,PaveCrack1300,PaveCrack1300_external_crack_0617,42,1,1,24,"[37379, -1, 45, 42529]","[""contact"", ""contact"", ""positive 1""]"
+Pave,s42_002,PaveCrack1300,PaveCrack1300_external_crack_0668,42,0,0,-1,[],[]
+Pave,s42_003,PaveCrack1300,PaveCrack1300_external_crack_0755,42,1,1,25,"[61438, 56821, -4, 88533]","[""positive 1"", ""contact"", ""contact""]"
+Pave,s42_004,PaveCrack1300,PaveCrack1300_external_crack_0768,42,0,0,-1,[],[]
+Pave,s3407_000,PaveCrack1300,PaveCrack1300_external_crack_0169,3407,0,0,-1,[],[]
+Pave,s3407_001,PaveCrack1300,PaveCrack1300_external_crack_0171,3407,0,0,-1,[],[]
+Pave,s2026_000,PaveCrack1300,PaveCrack1300_external_crack_0169,2026,0,0,-1,[],[]
+Pave,s2026_001,PaveCrack1300,PaveCrack1300_external_crack_0171,2026,0,0,-1,[],[]

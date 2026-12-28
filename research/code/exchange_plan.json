@@ -1,0 +1,40 @@
+{
+  "stage": "Exploratory change designed after reviewing the original benchmark and feasibility frontier. No new fitting and no revision to prior models. For two new sources only metadata, eligibility, input quality, crack fractions and overlap screens available at design. Study is separate from the already fixed acquisition matrix.",
+  "goal": "Recover corrections to both false-positive and false-negative counts while conserving the connectivity relation on the foreground shared between the original and edited prediction. This is a label-free surrogate, not a guarantee for true routes, counts or safety.",
+  "architecture": "Original SegFormer-B0, Real-ESRGAN general x4v3 and seed-specific 2-layer GINE graph, full restoration budget. Original 14 connected add/remove moves, unchanged.",
+  "population": "Source validation and CFD diagnostics, all six primary sets, PaveCrack1300 as a supplement, and separately both acquisition sources on the standard 512 to 128 to 512 grid. All three seeds, no outcome-based exclusions.",
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "fixed": "No fitting, cut search or adaptation to new domains. No selection of the best alternative. Report the fixed exchange rule and all controls.",
+  "algebra": "For each signed move s=+1 or -1, area a, GINE impact logit l, predict reduction in total pixel errors b=a*tanh(l). Integer units 1/1000 pixel rounded to nearest even per move. Add b over moves to B and signed areas to D. Predicted TP gain=(B+D)/2 and FP reduction=(B-D)/2. Require B>|D| (in like units) for a non-empty change. Maximize B-|D|, then B, then fewer moves, then smaller bit mask. Empty mandatory when no positive margin.",
+  "partition": "Over all pairs of surviving original foreground pixels, their being in the same connected component must agree before and after editing, with 8-neighbour adjacency. New disjoint islands and complete component deletion are allowed. Test by graph contraction, and compare predictions with an independent post-hoc connected-component test.",
+  "methods": {
+    "bicubic": "Initial reference mask A.",
+    "real": "Restoration branch R.",
+    "union": "A union R.",
+    "crackpath": "Original graph choice C, including possible deletions.",
+    "filter": "Same C if predicted margin strictly positive and partition preserved, otherwise A.",
+    "probability": "Replace predicted b by a*s*(p0+p1-1), where p0 and p1 are the mean normalized, unthresholded class probabilities on a move. Same joint margin and partition.",
+    "no_balance": "Keep the partition, maximize predicted net correct pixels B instead of enforcing both counts, positive only.",
+    "no_partition": "Keep both predicted count inequalities, omit the partition test.",
+    "exchange": "Maximize predicted positive margin subject to the partition.",
+    "rerank": "Original graph combined utility among highest 64 feasible positive-margin solutions and empty. Ties prefer empty then smaller code. Every competing solution has passed the partition and margin tests."
+  },
+  "primary": "exchange",
+  "cohorts": [
+    "ALL",
+    "ID",
+    "OOD",
+    "PaveCrack1300",
+    "Concrete400_validation",
+    "LSU_test",
+    "Concrete400_train"
+  ],
+  "directions": "Report whether paired mean across seeds has higher micro IoU, no connectivity loss, and no extra false linkage for exchange versus bicubic and crackpath separately, including Hanoi validation and LSU test. Inconclusive for missing endpoints. Include changes in FP and FN, observed violations and transition events. These are descriptive signs, not tests of equivalence.",
+  "tests": "Use primary six-domain image mean IoU, utility, eligible-image connectivity and false linkage, per-image FP and FN, and fraction of images with a change satisfying both actual count and path constraints. Pair by seed, group signed ranks with Holm adjustment over all outcomes and all nine contrasts with exchange within each scope.",
+  "oracle": "Original combined feasibility frontier remains a conditional label-based reference. Compare incidence of count/route violations and actual positive gains on accepted masks. Do not present the oracle as a method.",
+  "checks": "Independent raster expansion on all selected predictions, exact small-graph exhaustive tests, numerical agreement of predicted bits, timing of the selection step only. Store per-image choices, paths, masks and predicted margins. No timings are represented as exclusive GPU speed."
+}

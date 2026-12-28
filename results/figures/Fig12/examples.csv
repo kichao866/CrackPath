@@ -1,0 +1,9 @@
+key,id,ds,seed,criterion,n,median,value,folder
+positive_missed,DamCrack_A824,DamCrack,3407,nearest median of area,2373,7788,7788,0
+empty_fp,DamCrack_A3727,DamCrack,3407,nearest median of fp,185,1208,1208,0
+full,Full_20160308_155516,CRACK500_full,3407,nearest median of iou,200,0.531680248,0.53178769,1
+hanoi,Concrete400_A_image_340,Concrete400,3407,nearest median of iou,76,0.6174570065,0.617764534,2
+lsu,LSU_All_Height__000026,LSU,3407,nearest median of iou,473,0,0,2
+laser,3DCrack_sample_000966,3DCrack,3407,nearest median of iou,197,0.4245142,0.4245142,3
+intensity,IR-intensity_img_000604,IR-intensity,3407,nearest median of iou,103,0.157513976,0.157513976,3
+range,IR-range_img_000604,IR-range,3407,paired location,,,,3

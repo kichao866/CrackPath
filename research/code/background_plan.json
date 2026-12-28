@@ -1,0 +1,111 @@
+{
+  "title": "Background dependence of edit supervision",
+  "status": "Exploratory extension after seeing all earlier primary diagnostics, the event balance and the first label-free exchange result. The two additional acquisition collections have been indexed but remain unscored. No score selects an arm for deployment. Original results and decision rules are unchanged.",
+  "question": "Can training on marginal utilities and interactions averaged over subsets improve on scoring a pair at the empty set? Separate supervision from the value of using edges at inference.",
+  "labels": "Only 2431 training images. Enumerate all subsets of the original n <= 14 regions for each training image and seed. Evaluate measured U from the original masks and reference. For each prespecified Bernoulli probability p, integrate each first difference and each in-graph mixed second difference over all other bits. These are the linear and pair coefficients of the product-measure least-squares projection, using variables x_i-p for 0<p<1. The p=0 control uses the one-sided limit at the empty state. Verify against direct differences, original library values and analytic functions. Do not use old test utility files for training.",
+  "arms": {
+    "empty": 0,
+    "quarter": 0.25,
+    "half": 0.5
+  },
+  "decision": "Use exact maximization over all subsets. Linear score is sum of first coefficients times x. Pair score adds b_ij times (x_i x_j - p(x_i+x_j)). At zero all interactions reduce to the original contrasts. At p=1/2 toggling one bit is averaged over all assignments. The quarter arm gives sparse but nonzero context (expected 3.5 occupied regions at the cap). Strictly positive scores can override abstention. Ties use smallest integer set index. Both predictions use the same weights within an arm.",
+  "common": "Original two-layer 128-wide edge-aware GINE with node, transition, impact and edge heads. Remove the learned set head for every arm to isolate the polynomial. Keep original calibrated upstream, feature normalization, masks and graph proposal generator. Same initialization and batch order per seed. Same robust and sign losses on new targets, same auxiliary labels. Fixed final epoch. No tuning, early stopping, CFD selection, test-time ranking updates, cut search or test-label access to choose a mask.",
+  "training": {
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "epochs": 18,
+    "optimizer": "AdamW",
+    "batch": 4,
+    "accumulation": 4,
+    "lr": 0.0006,
+    "weight_decay": 0.01,
+    "cosine_floor": 0.000072,
+    "max_norm": 1,
+    "precision": "AMP bfloat16",
+    "node": 1,
+    "interaction": 0.65,
+    "state": 0.27,
+    "impact": "same as main"
+  },
+  "controls": [
+    "bicubic",
+    "real",
+    "union",
+    "independent",
+    "crackpath"
+  ],
+  "experiments": [
+    "original",
+    "acquisition"
+  ],
+  "raw": [
+    "empty_linear",
+    "empty_pair",
+    "quarter_linear",
+    "quarter_pair",
+    "half_linear",
+    "half_pair"
+  ],
+  "contrasts": {
+    "quarter_gain": {
+      "quarter_pair": 1,
+      "empty_pair": -1
+    },
+    "quarter_edge_delta": {
+      "quarter_pair": 1,
+      "quarter_linear": -1,
+      "empty_pair": -1,
+      "empty_linear": 1
+    },
+    "half_gain": {
+      "half_pair": 1,
+      "empty_pair": -1
+    },
+    "half_edge_delta": {
+      "half_pair": 1,
+      "half_linear": -1,
+      "empty_pair": -1,
+      "empty_linear": 1
+    },
+    "quarter_edges": {
+      "quarter_pair": 1,
+      "quarter_linear": -1
+    },
+    "half_edges": {
+      "half_pair": 1,
+      "half_linear": -1
+    },
+    "empty_edges": {
+      "empty_pair": 1,
+      "empty_linear": -1
+    },
+    "against_full": {
+      "quarter_pair": 1,
+      "crackpath": -1
+    },
+    "against_independent": {
+      "quarter_pair": 1,
+      "independent": -1
+    },
+    "against_union": {
+      "quarter_pair": 1,
+      "union": -1
+    },
+    "against_base": {
+      "quarter_pair": 1,
+      "bicubic": -1
+    }
+  },
+  "metrics": [
+    "utility",
+    "iou",
+    "connected",
+    "false_link",
+    "balance"
+  ],
+  "evaluation": "Full restoration at x4 plain. Primary scientific contrasts are quarter_gain and quarter_edge_delta on mean utility. Also compare the uniform background and the original systems. Summarize all 11 masks and all contrasts at every scope. Balance is recovery minus new breaks minus net new false links per 100 images. Three-start paired t intervals. Group averages of complete paired differences, two-sided paired sign flips on group means (exact up to 16 groups, 19999 draws plus observed otherwise, seed 113197), Holm across 11 x 5 contrasts in a scope. Directional success on a new source requires both positive primary contrasts at the three-start average, no lower IoU and connectivity and no higher false linkage for quarter_pair versus empty_pair. Report independently on Concrete400_validation and LSU_test. No pooling sites. Four LSU groups offer very limited inference. Exploratory elsewhere (main six, PaveCrack1300, diagnostic Hanoi training side, development).",
+  "limits": "Full-mask cost and event weights are held constant. Pair maximization is exponential. The best analytic approximation of a utility at a probability need not yield the best predicted maximizer or preserve an individual path. The linear and pair policies share trained representations and interactions. Their difference isolates use at inference only. New tests extend the additional acquisition protocol without altering any previous family."
+}

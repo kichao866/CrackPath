@@ -1,0 +1,8 @@
+* -text
+*.pt binary
+*.pth binary
+*.png binary
+*.npz binary
+*.gz binary
+*.sh text eol=lf
+

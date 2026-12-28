@@ -1,0 +1,160 @@
+{
+  "position": "Exploratory extension. The original graph scores lower mean IoU when transferred to the jointly fitted branch than taking that post mask directly. The matched fixed branch, the product-measure experiment on the original pair and the usefulness of union are also known. The primary and previously sealed acquisition studies are unchanged. No dataset is claimed as a fresh confirmation for this follow-up. Every rescore here is post-primary.",
+  "question": "Does fitting the three original decision stages to the new branch recover what is lost in transfer? Distinguish effects of the restoration model, the local graph, context-averaged training labels, and omitted pixels.",
+  "pairs": [
+    "fixed",
+    "joint"
+  ],
+  "modes": [
+    "isolated",
+    "context"
+  ],
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "data": "The original calibrated bicubic segmentation on x4 input stays fixed. Use the paired fixed-restorer and joint-restorer fine-tunes without any additional gradient updates to the image models. Preserve the post mask via the existing threshold shift. Cache source train and validation first, measure CUDA per-example post-branch batch service times using synchronised event intervals, shared across supervision settings. Fit only on 2431 training examples and choose epochs on 408 validation examples. CFD and all other images are diagnostics/evaluation only. Check all controls against archived output masks.",
+  "fit": {
+    "epochs": [
+      18,
+      12,
+      6
+    ],
+    "rates": [
+      0.0006,
+      0.0006,
+      0.00015
+    ],
+    "stages": [
+      "graph",
+      "budget",
+      "joint"
+    ],
+    "optim": "AdamW",
+    "batch": 4,
+    "accumulation": 4,
+    "precision": "BF16 AMP",
+    "weight_decay": 0.01,
+    "clip": 1,
+    "cosine_min": 0.12,
+    "selection": "Same validation loss minus 3.5 times the realised mean gain for graph updates and minus twice the realised half-budget gain when applicable, as CP2. Match init order and sample order. Preserve the CP2 local search (mix 0.3, no extra penalties)."
+  },
+  "objective": "Two matched full GINE x2 128-wide predictors per branch. Original targets or projection at p=0.25 as in background_plan. In context mode substitute each uncentred singleton target with alpha_i=b_i-p times the sum of incident b_ij, and the interaction with b_ij. Then the existing uncentred sum is exactly the context projection relative to the empty mask. All state labels, real multi-set rewards, impact targets and budget labels remain unchanged. Compute the projection from all train and val sets independently, never from a test label.",
+  "residual": "The 14-action cap may omit many pixels. Fix the chosen context-model set. Define two disjoint residual sets: posterior-only and original-only pixels outside every listed operation. Either whole set may be toggled in addition. This is an exploratory ablation of the remaining search space. Report each fixed completion and a learned selector including interaction, plus the corresponding additive control. Include a separate gate which can also revert to the input mask, take post, union or intersection. The gate gives a nested candidate space containing all four endpoints, not a guarantee of achieving their best result.",
+  "completion_fit": {
+    "estimator": "Per arm and seed, ExtraTreesRegressor, squared error on gains in original utility, 128 trees, min_samples_leaf 16, max_depth 10, max_features 0.5, seed from that model. Multi-output with equal weights. Use only the frozen context-model decisions on the source train set. These are in-sample decisions. No site adjustment, no tuning.",
+    "features": "Before scores, post scores, differences, image summaries, geometry, graph embeddings, predicted gains and set membership. No ground truth inputs.",
+    "targets": "Relative to the context mask, two single gains, actual excess for their interaction, and the four direct fallback gains. Evaluate all actions with actual pixel masks. For independent choice zero the interaction at inference. Ties start at the context mask. Inadmissible empty toggles excluded and equivalent masks treated identically."
+  },
+  "masks": [
+    "bicubic",
+    "post",
+    "union",
+    "intersection",
+    "transfer",
+    "isolated",
+    "context",
+    "residual_add",
+    "residual_remove",
+    "residual_both",
+    "residual_linear",
+    "residual_pair",
+    "endpoint_gate",
+    "isolated50",
+    "context50",
+    "endpoint_gate50"
+  ],
+  "budget": "Half-budget uses pre-only outputs of the corresponding refitted ranking net, selected by descending original ranking score within each evaluation dataset with deterministic ID ties. Split and source kept separate, nearest integer quota half up. For endpoint_gate50 use the same selection as context50. Offline quota replay gives counts, no latency inference.",
+  "comparisons": [
+    [
+      "isolated",
+      "transfer"
+    ],
+    [
+      "isolated",
+      "post"
+    ],
+    [
+      "context",
+      "isolated"
+    ],
+    [
+      "context",
+      "transfer"
+    ],
+    [
+      "context",
+      "post"
+    ],
+    [
+      "context",
+      "union"
+    ],
+    [
+      "residual_add",
+      "context"
+    ],
+    [
+      "residual_both",
+      "context"
+    ],
+    [
+      "residual_pair",
+      "residual_linear"
+    ],
+    [
+      "residual_pair",
+      "context"
+    ],
+    [
+      "endpoint_gate",
+      "context"
+    ],
+    [
+      "endpoint_gate",
+      "union"
+    ],
+    [
+      "endpoint_gate",
+      "post"
+    ],
+    [
+      "endpoint_gate",
+      "bicubic"
+    ],
+    [
+      "context50",
+      "isolated50"
+    ],
+    [
+      "endpoint_gate50",
+      "context50"
+    ],
+    [
+      "endpoint_gate50",
+      "bicubic"
+    ]
+  ],
+  "cross": [
+    "post",
+    "transfer",
+    "isolated",
+    "context",
+    "residual_pair",
+    "endpoint_gate",
+    "union",
+    "context50",
+    "endpoint_gate50"
+  ],
+  "metrics": [
+    "iou",
+    "utility",
+    "connected",
+    "false_link",
+    "fp",
+    "fn"
+  ],
+  "statistics": "Report three-seed summaries per scope, paired estimates for every listed comparison within each upstream arm, joint minus fixed for listed cross comparisons, and refit-vs-transfer and context-vs-isolated differences in differences. Test equal-weight group means with paired group sign reversals as in background_stats, exact up to 16 groups. Holm correction across all contrasts and metrics within each scope. Seed t intervals conditional on the images. The limited four groups in LSU preclude a strong significance claim. No stopping rule based on scores.",
+  "direction": "Main descriptive claim requires isolated minus transferred graph to increase both mean IoU and utility, and isolated at least as high in both as taking post directly, with no higher false linkage than post, within the joint arm. Check whether context raises utility over isolated and whether the learned gate exceeds union in utility without higher false linkage. Record outcomes separately on the six, Hanoi validation and LSU. All three questions are exploratory and all arms will be shown."
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrackPath · 统计表检索</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f3c;--teal:#08666a;--line:#ccd8d9;--muted:#546a75;--sand:#fbf9f3;--light:#e5f2ed;color-scheme:light}
+body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:#f3f6f6}
+main,header{width:min(100% - 72px,1480px);margin:auto}
+.top{background:#112f3c;color:white;border-bottom:4px solid #e39e55}
+header{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:18px 0}
+header>strong{font-size:19px;letter-spacing:.3px}header span{opacity:.8;margin-left:12px;font-size:13px;font-weight:400}
+nav{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:3px}
+nav a{font-size:14px;color:#ebf7f5}
+h1,h2,h3,p{margin:0}
+.intro{display:flex;gap:24px;align-items:end;justify-content:space-between;padding:26px 0 20px}
+h1{font-size:clamp(24px,2.5vw,34px);letter-spacing:.02em;line-height:1.3}
+h2{font-size:21px;line-height:1.4}h3{font-size:15px;margin:20px 0 6px}
+.intro p{font-size:14px;color:var(--muted);margin-top:6px}
+.nums{display:flex;gap:26px;font-size:13px;color:var(--muted);white-space:nowrap}
+.nums b{display:block;color:var(--teal);font-size:22px;letter-spacing:.01em}
+button,select,input,textarea{color:inherit;font:inherit;border:1px solid #afc1c5;border-radius:5px;max-width:100%;background:white}
+button{cursor:pointer;background:white;padding:7px 13px;font-weight:550}
+button:hover{background:#edf4f2;border-color:var(--teal)}
+button:disabled{opacity:.48;cursor:default}
+input,select{padding:9px 11px;font-size:14px;width:100%;min-width:0}
+:focus-visible{outline:3px solid #db8c35;outline-offset:1px}
+.filters{display:grid;grid-template-columns:1.7fr 1.1fr .65fr auto;gap:12px;align-items:end}
+label{display:block;font-size:13px;font-weight:600;min-width:0}
+label>*{display:block;margin-top:4px;font-weight:400}
+.shortcuts{padding:13px 0 16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px}
+.shortcuts span{color:var(--muted);margin-right:3px}
+.shortcuts button{padding:4px 10px}
+.layout{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:16px;align-items:start}
+.panel{border:1px solid var(--line);background:white;border-radius:8px;min-width:0;overflow:hidden}
+.count,.pager,.line{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.count{padding:13px 18px;background:var(--ink);color:#fff;font-size:14px}
+.count span{font-size:13px;color:#deeeee}
+#rows{overflow:auto;max-height:clamp(360px,61vh,790px);scrollbar-color:#a6bdbc transparent}
+#rows button{border:0;display:block;width:100%;text-align:left;border-radius:0;border-left:4px solid transparent;padding:11px 14px 10px;color:var(--ink);border-bottom:1px solid #e0e6e7}
+#rows button[aria-pressed=true]{background:var(--light);border-left-color:var(--teal)}
+#rows button:focus-visible{outline-offset:-3px}
+code,textarea,.mono{font:14px/1.55 Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
+#rows code{display:block;font-weight:600;font-size:14px;line-height:1.38}
+.sub{font-size:12px;color:var(--muted);font-weight:400;margin-top:5px}
+.pager{padding:10px 14px;border-top:1px solid var(--line);font-size:13px}
+.pager button{padding:5px 13px}
+#detail{padding:20px 22px;overflow-wrap:anywhere}
+#filename{display:block;color:var(--muted);font-size:13px;margin:4px 0 12px}
+#ref{color:var(--teal);font-size:12px;font-weight:650;letter-spacing:.06em;margin-bottom:6px}
+#download{font-size:14px;font-weight:600}
+#measure{font-size:13px}
+.hint{font-size:13px;color:var(--muted);font-weight:400}
+#rule{margin:16px 0 5px;border-left:3px solid #c27625;background:var(--sand);padding:11px 13px;font-size:14px;line-height:1.65}
+#picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:9px;margin:10px 0}
+#picks select{font:13px/1.4 Consolas,"Liberation Mono",monospace;padding:8px 5px}
+details{border-top:1px solid var(--line);padding:11px 0;font-size:14px}
+summary{cursor:pointer;font-weight:600}
+#columns{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0;max-height:220px;overflow:auto}
+#columns button{font:13px/1.4 Consolas,monospace;padding:3px 6px;border:1px solid var(--line);overflow-wrap:anywhere}
+#columns button[aria-pressed=true],.solid{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tiny{font-size:12px;font-weight:500;padding:4px 8px}
+.solid:hover{background:#164550}
+textarea{width:100%;font-size:13px;resize:vertical;background:#f4f8f8;border-color:var(--line);padding:10px;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+#hash{display:block;font-size:12px;color:var(--muted);margin-top:7px}
+#msg{color:var(--teal);font-size:13px}
+.empty{padding:32px 20px;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding:20px 0 40px}
+[hidden]{display:none!important}
+@media(max-width:900px){main,header{width:calc(100% - 32px)}.intro{display:block}.nums{margin-top:15px}
+.layout{grid-template-columns:1fr}#rows{max-height:255px}.filters{grid-template-columns:1fr 1fr}.filters>label:first-child{grid-column:span 2}
+#reset{grid-column:span 2}.filters{gap:7px}.intro{padding:16px 0}.shortcuts button{font-size:12px}header{flex-wrap:wrap}nav{gap:14px}
+#detail{padding:16px}.nums{justify-content:space-between;gap:5px}.nums b{font-size:19px}.nums span{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="top"><header><strong>CrackPath<span>研究档案</span></strong>
+<nav><a href="CrackPath.html">数据看板</a><a href="Handbook.html">手册</a><a href="../journal/追加实验与复算.md">追加实验</a><a href="tables.csv" download>索引 CSV</a></nav></header></div>
+<main>
+<section class="intro"><div><h1>统计表检索</h1><p>用研究问题、指标或文件名找表，按列和取值生成复核命令。</p></div>
+<div class="nums"><span><b id="topics"></b>研究主题</span><span><b id="files"></b>数据表</span><span><b id="records"></b>表内记录</span></div></section>
+<section class="filters" aria-label="查找统计表">
+<label>关键词<input type="search" id="search" placeholder="例如　误报　false_link　laser" autocomplete="off"></label>
+<label>研究主题<select id="group"><option value="">所有主题</option></select></label>
+<label>表格类型<select id="kind"><option value="">全部类型</option></select></label>
+<button id="reset">清除检索</button>
+</section>
+<div class="shortcuts" id="shortcuts"><span>常用问题</span></div>
+<div class="layout">
+<section class="panel" aria-label="检索结果">
+<div class="count"><b id="match" aria-live="polite"></b><span>文件名 · 主题 · 记录数</span></div>
+<div id="rows"></div>
+<div class="pager"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+</section>
+<section class="panel" id="detail" aria-label="数据表详情">
+<div id="ref"></div><h2 id="title"></h2><code id="filename"></code>
+<div class="line"><span id="measure"></span><a id="download" download>取出源表</a></div>
+<p id="rule"></p>
+<div id="controls">
+<div class="line"><h3>筛选记录</h3><button class="tiny" id="clear">重置条件和列</button></div>
+<p class="hint">下拉框只列常用字段中可直接传参的值，每列至多 40 种。筛选时须同时满足所选条件，某些组合可能没有匹配行。</p>
+<div id="picks"></div>
+</div>
+<details id="fieldbox"><summary id="fields"></summary><div id="columns"></div>
+<div class="line"><span class="hint">不选任何列时输出全部字段。</span><button id="unpick" class="tiny">清除列选择</button></div>
+</details>
+<div class="line"><b>读取前 20 条匹配记录</b><button class="solid" id="copy">复制命令</button></div>
+<textarea id="cmd" aria-label="可复制的 Python 命令" rows="4" readonly spellcheck="false"></textarea>
+<p id="msg" role="status"></p>
+<p class="hint">在解压后的 CrackPath 目录运行，Python 标准库即可。去掉 <code>--json</code> 输出 CSV。加 <code>--limit 0</code> 输出所有匹配行。</p>
+<details style="margin-top:15px"><summary>源表 SHA-256</summary><code id="hash"></code></details>
+</section></div>
+<footer>记录数按数据行计，不含表头。相同影像可出现在不同种子、策略、汇总和统计检验中。请按相应方法说明确认分母与独立样本数。网页只保存索引及列出的字段取值，实际读取以源表为准。</footer>
+</main>
+<script id="source" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('source').textContent);
+const {files,groups,kinds}=data, fmt=n=>n.toLocaleString('en-US');
+function add(parent,tag,str,cls){const el=document.createElement(tag);el.textContent=str;if(cls)el.className=cls;parent.append(el);return el}
+function option(s,val,label){const el=add(s,'option',label);el.value=val}
+function btn(p,s,f,c){const el=add(p,'button',s,c);el.onclick=f;return el}
+const shortcuts=[
+ ['主实验','graph_seeds','experiment=repair scope=ALL method=crackpath budget=100 stratum=all','seed iou connected new_break false_link fp fn utility'],
+ ['配对显著性','paired_graph','experiment=repair scope=ALL A=crackpath B=bicubic','metric n_original_groups n_complete_images delta_A_minus_B delta_lo95 delta_hi95 p_holm'],
+ ['同误报','topology_fp_seeds','scope=ALL method=crackpath','experiment seed iou connected false_link fp'],
+ ['半预算','budget_seeds','scope=ALL experiment=policies budget=50','seed method iou connected false_link utility'],
+ ['接通上界','rooted_exact_seeds','scope=ALL','seed images recovered broken wrong_new common_new'],
+ ['折外训练','cross_checks','','scope mode iou utility connected false_link passes interaction'],
+ ['激光图像','laser_seeds','grid=native method=crackpath','sensor seed iou micro_iou connected false_link'],
+ ['更换标注','rater_signs','arm=held','kind tol source target active flips flip_active']
+];
+$('topics').textContent=new Set(files.map(r=>r[1])).size;
+$('files').textContent=fmt(files.length);
+$('records').textContent=fmt(files.reduce((s,r)=>s+r[3],0));
+groups.forEach((g,i)=>option($('group'),i,g[0]));kinds.forEach((g,i)=>option($('kind'),i,g[0]));
+const words=files.map(([name,i,k,n,c,v])=>[name,...groups[i],...kinds[k],...c,...Object.values(v).flat()].join(' ').toLowerCase());
+const pageSize=24,priority=new Map(shortcuts.map((q,i)=>[q[1]+'.csv',i]));
+const order=files.map((r,i)=>i).sort((a,b)=>(priority.get(files[a][0])??99)-(priority.get(files[b][0])??99));
+let hits=[],pageNo=0,current=null,cols=[],pick=[];
+function list(){
+ $('match').textContent='找到 '+fmt(hits.length)+' 张表';
+ $('rows').replaceChildren();$('rows').scrollTop=0;
+ const n=Math.ceil(hits.length/pageSize);
+ $('prev').disabled=!pageNo;$('next').disabled=pageNo+1>=n;
+ $('page').textContent=hits.length?'第 '+(pageNo+1)+' / '+n+' 页':'没有匹配';
+ if(!hits.length){$('detail').hidden=true;add($('rows'),'p','可以删掉一个关键词，或选择所有主题。','empty');return}
+ $('detail').hidden=false;
+ for(let j of hits.slice(pageNo*pageSize,(pageNo+1)*pageSize)){
+  const [name,i,k,m]=files[j];
+  const el=btn($('rows'),'',()=>{show(j);if(innerWidth<=900)$('detail').scrollIntoView({block:'start'})});
+  el.dataset.id=j;el.setAttribute('aria-pressed',String(j===current));
+  add(el,'code',name);
+  add(el,'span',groups[i][0]+'  ·  '+kinds[k][0]+'  ·  '+fmt(m)+' 行','sub');
+ }
+}
+function clearFilters(){for(let s of ['search','group','kind'])$(s).value=''}
+function select(j,preset=null){
+ pageNo=hits.length?Math.floor(hits.indexOf(j)/pageSize):0;
+ list();if(hits.length)show(j,preset)
+}
+function search(j,preset=null){
+ const terms=$('search').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ hits=order.filter(i=>($('group').value===''||+$('group').value===files[i][1])&&($('kind').value===''||+$('kind').value===files[i][2])&&terms.every(t=>words[i].includes(t)));
+ select(hits.includes(j)?j:hits[0],preset)
+}
+function shell(s){
+ if(!/^[A-Za-z0-9._=+/@:-]+$/.test(s))throw new Error('This value needs manual quoting.');
+ return s;
+}
+function command(){
+ const chosen=pick.filter(el=>el.value!=='').map(el=>el.name+'='+el.value);
+ let name=files[current][0].replace(/\.csv(?:\.gz)?$/,'');
+ let text='python code/find_table.py '+shell(name);
+ if(chosen.length)text+=' --where '+chosen.map(shell).join(' ');
+ if(cols.length)text+=' --fields '+cols.join(',');
+ $('cmd').value=text+' --json';
+ $('msg').textContent='';
+ $('fields').textContent=files[current][4].length+' 个字段 · 已选 '+cols.length+' 个';
+ for(const el of $('columns').children)el.setAttribute('aria-pressed',String(cols.includes(el.textContent)));
+}
+function show(j,preset=null){
+ current=j;
+ for(let el of $('rows').children)el.setAttribute('aria-pressed',String(j===+el.dataset.id));
+ const [name,i,k,n,c,v,b,h]=files[j],ref=groups[i][2];
+ $('ref').textContent=kinds[k][0]+'   /   '+(ref[0]==='H'?'技术手册第 ':'追加实验第 ')+ref.slice(1)+(ref[0]==='H'?' 章':' 节');
+ $('title').textContent=groups[i][0];
+ $('filename').textContent='results/stats/'+name;
+ $('download').href='../results/stats/'+name;$('download').download=name.split('/').pop();
+ $('measure').textContent=fmt(n)+' 行　'+c.length+' 列　'+fmt(b)+' 字节';
+ $('hash').textContent=h;
+ $('rule').textContent=name==='graph_seeds.csv'?'六库主结果按图像平均。选择同一批种子和图像配对，接通、断裂与误连各有分母。':name==='paired_graph.csv'?'差值按 A 减 B 计算。区间反映三次训练的变化，检验按原图组配对。':name.startsWith('topology_fp')?'源验证确定的阈值在测试时固定。测试集内的配平用到测试标注，仅用于诊断。':name.startsWith('cross_')?'训练预测分已见、折外和全量三种。测试时共用全量分割器。':name.startsWith('rater_')?'训练裁块的重标与取整敏感性。三个版本含相同的参考，不能当作独立标注员。':name.startsWith('laser_')?'同一帧的强度和测距图配对，实拍和模拟缩小分开。重复顶点随所属曲线统计。':name.startsWith('rooted_')?'核对最近匹配和共同分量两种判定。限制仅对给定的锚点范围、尺度和孤岛条件成立。':k===0?'先在每个种子内取同一范围，配对计算差值。三次训练的均值不代表独立场址的分布。':k===1?'核对有效种子数。指标缺失和指标为零具有不同含义。':k===3?'分配索引描述同一批图像的选择顺序。恢复调用量、计算量和实测耗时须分别核对。':'请先核对作用范围和观测单位。检验只在各自规定的比较族内解释。';
+ const defaults=preset?Object.fromEntries(preset[2].split(' ').filter(Boolean).map(p=>p.split('='))):{};
+ pick=[];$('picks').replaceChildren();
+ for(const [k,vals] of Object.entries(v)){
+  const valid=vals.filter(z=>/^[A-Za-z0-9._+/@:-]+$/.test(z));
+  if(!valid.length)continue;
+  const label=add($('picks'),'label',k),s=add(label,'select','');s.name=k;
+  option(s,'','不限');for(let val of valid)option(s,val,val);
+  if(valid.includes(defaults[k]))s.value=defaults[k];
+  s.onchange=command;pick.push(s)
+ }
+ $('picks').hidden=!pick.length;
+ $('columns').replaceChildren();
+ cols=preset?preset[3].split(' ').filter(k=>c.includes(k)):[];
+ for(let t of c){const el=btn($('columns'),t,()=>{if(cols.includes(t))cols=cols.filter(v=>v!==t);else cols.push(t);command()});el.disabled=!/^[A-Za-z0-9_.]+$/.test(t)}
+ $('fieldbox').open=false;command()
+}
+function preset(s){const j=files.findIndex(v=>v[0]===s[1]+'.csv');if(j<0)return;clearFilters();search(j,s);const b=$('rows').querySelector('[aria-pressed=true]');if(b&&b.offsetTop+b.offsetHeight>$('rows').clientHeight+$('rows').offsetTop)$('rows').scrollTop=b.offsetTop-$('rows').offsetTop-10}
+for(let s of shortcuts)if(files.some(v=>v[0]===s[1]+'.csv'))btn($('shortcuts'),s[0],()=>preset(s));
+$('prev').onclick=()=>{--pageNo;list();show(hits[pageNo*pageSize])};
+$('next').onclick=()=>{++pageNo;list();show(hits[pageNo*pageSize])};
+$('search').oninput=$('group').onchange=$('kind').onchange=()=>search();
+$('reset').onclick=()=>{clearFilters();search()};
+$('clear').onclick=()=>{cols=[];pick.forEach(s=>s.value='');command()};
+$('unpick').onclick=()=>{cols=[];command()};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('cmd').value);$('msg').textContent='已复制'}
+ catch(e){$('cmd').focus();$('cmd').select();$('msg').textContent='已选中整条命令，请按复制快捷键。'}
+};
+preset(shortcuts[0]);
+</script>
+</body></html>

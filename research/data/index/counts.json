@@ -1,0 +1,83 @@
+{
+  "DeepCrack": {
+    "train": {
+      "images": 279,
+      "groups": 93,
+      "positive": 279
+    },
+    "test": {
+      "images": 237,
+      "groups": 60,
+      "positive": 237
+    }
+  },
+  "CRACK500": {
+    "train": {
+      "images": 1629,
+      "groups": 175,
+      "positive": 1629
+    },
+    "val": {
+      "images": 329,
+      "groups": 46,
+      "positive": 329
+    },
+    "test": {
+      "images": 1124,
+      "groups": 127,
+      "positive": 1124
+    }
+  },
+  "S2DS": {
+    "train": {
+      "images": 523,
+      "groups": 454,
+      "positive": 161
+    },
+    "val": {
+      "images": 79,
+      "groups": 77,
+      "positive": 24
+    },
+    "test": {
+      "images": 93,
+      "groups": 79,
+      "positive": 27
+    }
+  },
+  "CFD": {
+    "dev": {
+      "images": 118,
+      "groups": 106,
+      "positive": 118
+    }
+  },
+  "SZCrack": {
+    "external": {
+      "images": 1407,
+      "groups": 1115,
+      "positive": 1407
+    }
+  },
+  "PaveCrack1300": {
+    "external": {
+      "images": 1299,
+      "groups": 246,
+      "positive": 1299
+    }
+  },
+  "SegCODEBRIM": {
+    "external": {
+      "images": 441,
+      "groups": 55,
+      "positive": 441
+    }
+  },
+  "UAV-CrackX": {
+    "external": {
+      "images": 1200,
+      "groups": 100,
+      "positive": 1200
+    }
+  }
+}

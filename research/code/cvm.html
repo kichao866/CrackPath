@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CrackPath · 3DCrack</title>
+<style>
+:root{--ink:#152e40;--slate:#485f6d;--rule:#cbd7dd;--paper:#fff;--quiet:#eff4f6;--green:#006e65;--red:#ad3621;--gold:#ffca54;--blue:#265993;--violet:#804599}
+*{box-sizing:border-box}body{background:#f5f7f6;color:var(--ink);margin:0;font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--rule);background:white}.bar,main{max-width:1210px;margin:auto;padding:0 30px}
+.bar{display:flex;align-items:center;gap:18px;height:56px}.mark{font:bold 21px Georgia,serif}.bar small{color:var(--slate);letter-spacing:1px}.bar button{margin-left:auto;font-size:13px}
+button,select{font:inherit;cursor:pointer;color:var(--ink);border:1px solid var(--rule);background:white;border-radius:6px;min-height:36px;padding:4px 12px}
+button:hover,select:hover{border-color:var(--green);color:var(--green)}button:focus-visible,select:focus-visible{outline:3px solid #2584bd;outline-offset:2px}
+button:disabled{cursor:default;background:var(--quiet);color:#647680}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.25vw,34px);font-weight:680;letter-spacing:-.02em;line-height:1.3;margin-bottom:7px}
+h2{font-size:18px;line-height:1.5}h3{font-size:15px}p{color:var(--slate)}.kicker{font-size:12px;font-weight:700;letter-spacing:1.3px;color:var(--green)}
+.intro{display:flex;gap:22px;align-items:center;justify-content:space-between;padding:24px 0 19px}.heading{max-width:640px}.proofcount{display:flex;gap:23px}
+.count b{font:600 31px/1.3 Georgia,serif;display:block}.count span{color:var(--slate);font-size:13px}.count:last-child b{color:var(--green)}
+.cases{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}.cases>span{color:var(--slate);font-size:13px;margin-right:5px}
+.cases button{font-size:14px;white-space:nowrap}.cases small{margin-left:8px;opacity:.86}.cases #example{margin-left:auto;color:var(--green);font-size:13px}
+.sheet{border:1px solid var(--rule);border-radius:12px;background:white;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr)}.head{padding:13px 20px;border-bottom:1px solid var(--rule);background:#fbfcfc;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head p{font-size:14px}.left{padding:15px 22px 16px;border-right:1px solid var(--rule)}
+.shown{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between}#views button{font-size:13px;min-height:32px;padding:2px 10px}
+#plot{max-width:505px;display:block;margin:3px auto 0;width:100%;height:auto}
+#reading{display:block;min-height:28px;text-align:center;font-size:13px;color:var(--slate);font-family:"Cascadia Mono",Consolas,"Microsoft YaHei UI",sans-serif}
+.keys{display:flex;flex-wrap:wrap;gap:5px 13px;font-size:12.5px;color:var(--slate);justify-content:center}
+.key{display:inline-flex;align-items:center;gap:6px}.symbol{width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1;font-weight:bold}
+.side{padding:18px 22px}.nav{display:grid;grid-template-columns:1fr auto auto;gap:7px;margin:6px 0 12px}.nav select{width:100%;min-width:0;font-weight:600;padding-left:8px}
+.nav button{min-width:38px}.node{padding:11px 13px;background:var(--quiet);border-radius:7px}.node p,.side p{font-size:14px}.side h3{margin:10px 0 4px}
+.casechoice{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.casechoice button{min-height:29px;width:31px;font-size:13px;padding:0}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.4}th,td{padding:7px 5px;text-align:left;border-bottom:1px solid #dce4e7}th{font-weight:500;color:var(--slate);font-size:12px}
+td:first-child{white-space:nowrap}td:not(:first-child){font-family:Consolas,"Segoe UI",sans-serif}td button{min-height:26px;padding:1px 7px;font-size:12px}.conclusion{background:#e8f5ef;border-left:3px solid var(--green);padding:11px 13px;margin-top:14px;font-size:14px;color:#14493d}
+.hyp{margin:10px 0 6px;line-height:1.5}details{margin:16px 0;background:white;border:1px solid var(--rule);border-radius:10px;padding:12px 18px}
+summary{cursor:pointer;font-weight:650}details p{margin-top:8px;font-size:14px}footer{padding-bottom:28px;overflow-wrap:anywhere}footer p{font-size:12px}code{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:980px){.intro{display:block}.heading{max-width:none}.proofcount{margin-top:10px}.count b{font-size:24px}.grid{grid-template-columns:1fr}.left{border-right:0;border-bottom:1px solid var(--rule)}.cases #example{margin-left:0}.side{padding-top:13px}}
+@media(max-width:630px){.bar,main{padding-left:14px;padding-right:14px}.bar{gap:9px}.bar small{font-size:10px}.bar button{padding:2px 8px}.mark{font-size:18px}.intro{padding-top:17px}.proofcount{gap:13px;justify-content:space-between}.count span{font-size:12px}.count b{font-size:23px}.cases{gap:5px}.cases button{padding:4px 7px}.cases small{margin-left:4px}.cases>span{width:100%}.left,.head,.side{padding:13px}.left{padding-left:8px;padding-right:8px}.nav button{padding:2px 8px;min-width:32px}.nav select{font-size:14px}h2{font-size:16px}.keys{gap:4px 10px}td,th{font-size:11.5px;padding:6px 3px}.side p,.heading p{font-size:14px}.keys,.bar button{font-size:12px}.node{padding:9px}.bar small{letter-spacing:.5px}}
+@media print{body{background:white}.bar button,.nav button{display:none}.sheet{break-inside:avoid}main,.bar{padding:0}.grid{grid-template-columns:1fr 1fr}.side,.left{padding:12px}.cases button[aria-pressed=false]{display:none}}
+</style></head>
+<body>
+<header><div class="bar"><span class="mark">CrackPath</span><small>3DCrack &nbsp; / &nbsp; CVM &nbsp; / &nbsp; S5</small><button id="language"></button></div></header>
+<main>
+<div class="intro"><div class="heading"><h1 id="title"></h1><p id="subtitle"></p></div><div id="counts" class="proofcount"></div></div>
+<nav id="cases" class="cases"></nav>
+<div class="sheet"><div class="head"><h2 id="name"></h2><p id="numbers"></p></div>
+<div class="grid">
+<section class="left"><div class="shown"><h3 id="mapTitle"></h3><div id="views"></div></div>
+<svg id="plot" viewBox="0 0 556 524" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+<output id="reading"></output><div id="legend" class="keys"></div>
+</section>
+<section class="side">
+<label class="kicker" for="step" id="stepName"></label>
+<div class="nav"><select id="step"></select><button id="prev">←</button><button id="next">→</button></div>
+<div id="argument" class="node"></div>
+<div id="leaves" class="casechoice"></div>
+<div id="conditional"></div><div id="witness"></div>
+<div id="finding" class="conclusion" role="status"></div>
+</section></div></div>
+<details><summary id="detailsTitle"></summary><div id="details"></div></details>
+<footer id="credit"></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent)
+let en=false,ci=1,si=0,li=0,view=1,focusAnchor=-1,pointLookup=new Map()
+const txt=(zh,eng)=>en?eng:zh, put=(id,s)=>$(id).textContent=s, set=(id,s)=>$(id).innerHTML=s
+const point=p=>'('+Math.floor(p/512)+', '+p%512+')'
+const button=(s,attr,value,on,aria='')=>'<button data-'+attr+'="'+value+'" aria-pressed="'+on+'"'+(aria?' aria-label="'+aria+'"':'')+'>'+s+'</button>'
+const count=(x,k)=>'<div class="count"><b>'+x+'</b><span>'+k+'</span></div>'
+function draw(c,st,leaf){
+  const p=c.size,dx=478/p,X=k=>52+(k%512-c.j+.5)*dx,Y=k=>31+(Math.floor(k/512)-c.i+.5)*dx
+  const old='#234258',candidate='#d2e2e7',added='#ffca54',red='#ba3b28',owners=['#106854','#804599']
+  let svg='',text='',bits='',box='',marks='',keys=[]
+  const rect=(x,y,w,h,fill,stroke='white',th=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+th+'"/>'
+  const circle=(k,r,f,b,w)=>'<circle cx="'+X(k)+'" cy="'+Y(k)+'" r="'+(r*dx)+'" fill="'+f+'" stroke="'+b+'" stroke-width="'+w+'"/>'
+  const line=(x,y,u,v,col,w,dash='')=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+col+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>'
+  const label=(x,y,v,col,size=14,b=450)=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="'+b+'">'+v+'</text>'
+  const key=(col,title,sym='',style='')=>keys.push('<span class="key"><i class="symbol" style="background:'+col+';font-style:normal;'+style+'">'+sym+'</i>'+title+'</span>')
+  key(old,txt('原前景','Initial foreground'))
+  if(view){
+    key(candidate,txt('闭运算新增候选','Closing candidate'))
+    key('white',txt('顶点支持范围','Vertex support'),'','border:2px solid #006e65')
+    if(view===1)key(added,txt('假定存在','Assumed present'))
+    if((view===1?st.earlier:c.steps).length)key('transparent',txt('已排除','Excluded'),'×','color:'+red)
+  }
+  key('white',txt('必需顶点','Required vertex'),'S','color:#172f43;border:1px solid #172f43')
+  if(view!==2){for(let i=0;i<2;i++)if(focusAnchor<0||focusAnchor===i)key(owners[i],txt('锚点 ','Anchor ')+('AB'[i]),'AB'[i],'border-radius:50%;color:white')}
+  pointLookup.clear()
+  for(let i=0;i<p;i++){
+    const s=dx*(i+.5)
+    text+=label(s+52,14,i+c.j,'#526673',Math.min(15,.46*dx))+label(27,s+31,i+c.i,'#526673',Math.min(15,.46*dx))
+    for(let j=0;j<p;j++){
+      let k=(c.i+i)*512+c.j+j
+      const l=X(k)-dx/2,t=Y(k)-dx/2,base=c.base.includes(k),pos=c.possible.includes(k)
+      let font=base?old:view&&pos?candidate:'#f4f6f6',note=base?txt('原前景','Initial foreground'):view&&pos?txt('候选','Candidate'):txt('背景','Background')
+      if(view===1&&leaf.nodes.includes(k)){font=added;note=txt('假定存在','Assumed present')}
+      if(view&&(view===1?st.earlier:c.steps.map(b=>b.pixel)).includes(k)){
+        font='#fbebe9';note=txt('已排除','Excluded')
+        let x=X(k),y=Y(k),s=dx*.19
+        bits+=line(x-s,y-s,x+s,y+s,red,2.4)+line(x-s,y+s,x+s,y-s,red,2.4)
+      }
+      if(view&&c.ellipse.includes(k)){
+        for(let [n,x1,y1,x2,y2] of [[-512,l,t,l+dx,t],[512,l,t+dx,l+dx,t+dx],[-1,l,t,l,t+dx],[1,l+dx,t,l+dx,t+dx]]){
+          if(!c.ellipse.includes(k+n))box+=line(x1,y1,x2,y2,'#006e65',2.5)
+        }
+      }
+      svg+=rect(l,t,dx,dx,font)
+      pointLookup.set(k,point(k)+' · '+note+(c.ellipse.includes(k)?txt(' · 支持范围内',' · In support footprint'):''))
+    }
+  }
+  marks+=rect(X(c.site)-.37*dx,Y(c.site)-.37*dx,dx*.74,dx*.74,'white','#1a344c',1.8)
+  let overlap=false
+  if(view!==2)leaf.anchors.forEach((a,i)=>{
+    if(focusAnchor>=0&&i!==focusAnchor)return
+    const from=a.point,to=view?a.required:a.old,col=owners[i]
+    if(view&&focusAnchor===i){
+      a.closer.forEach(k=>bits+=circle(k,.13,'white',col,2.5))
+      key('white',txt('更优候选','Higher priority'),'','border-radius:50%;border:2px solid '+col)
+    }
+    if(from!==to){
+      bits+=line(X(from),Y(from),X(to),Y(to),'white',5)+line(X(from),Y(from),X(to),Y(to),col,2.5,view?'4 4':'')
+      bits+=circle(to,.18,'white',col,2.7)
+    }
+    let y=Y(from),x=X(from),size=Math.min(16,dx*.48)
+    if(from===c.site){overlap=true;x+=dx*.18;y+=dx*.18;size*=.87}
+    marks+='<circle cx="'+x+'" cy="'+y+'" r="'+dx*(from===c.site?.253:.337)+'" fill="'+col+'" stroke="white" stroke-width="2"/>'+label(x,y,'AB'[i],'white',size,700)
+  })
+  marks+=label(X(c.site)-(overlap?.18*dx:0),Y(c.site)-(overlap?.18*dx:0),'S','#172f43',dx*(overlap?.36:.48),700)
+  $('plot').innerHTML=svg+bits+box+marks+text
+  $('plot').setAttribute('aria-label',txt('按原图行列编号的二值预测与局部排除证明','Binary prediction and exclusion witnesses, with original row and column labels'))
+  set('legend',keys.join(''))
+  describeMap()
+}
+function describeMap(){put('reading',[
+  txt('实线指向原先最近的前景。','Solid lines lead to the original nearest pixels.'),
+  txt('虚线指向假设中优先匹配的像素。','Dashed lines lead to the first assumed pixel.'),
+  txt('绿色轮廓内无可用前景。','No admissible foreground remains inside the outline.')
+][view])}
+function render(){
+  let c=data.cases[ci],st=c.steps[si],leaf=st.leaves[li],n=c.steps.length,k=st.leaves.length,finish=si===n-1
+  document.documentElement.lang=en?'en':'zh-CN'
+  put('language',txt('English','中文'))
+  put('title',txt('为什么这五次接通无法实现？','Why are five repairs impossible?'))
+  put('subtitle',txt('保护所有合格锚点，排除全新小孤岛。逐步检查一个必需顶点，查看哪些像素会造成冲突。','Protect all eligible anchors and rule out small new islands. Inspect a required vertex to see which pixels create conflicts.'))
+  let t=data.totals
+  set('counts',count(t.missed.toLocaleString('en-US'),txt('初始未接通','Missed branches'))+count(t.bound,txt('闭运算上限','Closing bound'))+count(t.attained,txt('已证可达上限','Sharp bound')))
+  set('cases','<span>'+txt('选择影像','Select a frame')+'</span>'+data.cases.map((x,i)=>button('#'+x.frame+'<small>'+txt('分支 ','Branch ')+x.branch+'</small>','case',i,i===ci)).join('')+'<span id="example">'+txt('事后核查 · 三个种子合计','Post hoc check across three seeds')+'</span>')
+  put('name',txt('影像 ','Frame ')+c.frame+txt('　分支 ','   /   Branch ')+c.branch+txt('　种子 ','   /   Seed ')+c.seed)
+  put('numbers',txt('共 '+c.length+' 个顶点，初始覆盖 '+c.before+' 个，接通至少需要 '+c.required+' 个。',c.length+' vertices, '+c.before+' covered initially, '+c.required+' required.'))
+  put('mapTitle',txt('局部像素 · 行与列','Pixel grid · row and column'))
+  set('views',[txt('原预测','Initial'),txt('矛盾','Contradiction'),txt('结论','Result')].map((v,i)=>button(v,'view',i,i===view)).join(' '))
+  put('stepName',txt('逐点排除','ELIMINATION STEPS'))
+  set('step',c.steps.map((v,i)=>'<option value="'+i+'">'+(i+1)+' / '+n+txt('　检验 ','   Test ')+point(v.pixel)+'</option>').join(''))
+  $('step').value=si
+  $('prev').disabled=si===0
+  $('next').disabled=finish
+  $('prev').setAttribute('aria-label',txt('上一步','Previous step'))
+  $('next').setAttribute('aria-label',txt('下一步','Next step'))
+  let caseCount=st.splits.length,pre=point(st.pixel)
+  set('argument','<b>'+txt('假设 '+pre+' 是前景','Suppose '+pre+' is foreground')+'</b><p>'+(caseCount?
+    txt('它不能单独构成全新的小分量。依次考察可能接入的邻居，必要时再展开一层。共 '+k+' 个待查情形。','A new isolated component this small is excluded. Try every possible neighbour and extend again if necessary. There are '+k+' cases.'):
+    txt('仅用这个像素就能推出矛盾，无需枚举其他像素。','This pixel alone yields a contradiction. No further assumption is required.'))+'</p>')
+  set('leaves',k>1?st.leaves.map((v,j)=>button(j+1,'leaf',j,j===li,txt('情形 ','Case ')+(j+1))).join(''):'')
+  let chain=leaf.nodes.map(point).join(' → ')
+  set('conditional',(k>1?'<div class="hyp">'+txt('情形 ','Case ')+(li+1)+'　'+chain+'</div>':'')+'<h3>'+txt('两个锚点原先分属不同分量','The anchors belonged to different components')+'</h3>')
+  let rows=leaf.anchors.map((a,i)=>'<tr><td>'+button('AB'[i]+' '+point(a.point),'anchor',i,focusAnchor===i)+'</td><td>'+point(a.old)+'</td><td>'+a.owner+'</td><td>'+a.closer.length+'</td></tr>').join('')
+  let detail=focusAnchor>=0?leaf.anchors[focusAnchor]:null
+  let helpful=txt('选择 A 或 B，查看优先级更高的候选。','Select A or B to inspect all higher-priority candidates.')
+  if(detail)helpful='AB'[focusAnchor]+'　'+(detail.closer.length?detail.closer.map(point).join(' · '):txt('无更优候选','No higher-priority candidate'))+txt('。再次选择取消。','. Select again to reset.')
+  let dist=Math.sqrt(leaf.squared).toFixed(2)
+  set('witness','<table><thead><tr><th>'+txt('锚点','Anchor')+'</th><th>'+txt('原最近点','Old match')+'</th><th>'+txt('分量号','Label')+'</th><th>'+txt('更优候选数','Ahead')+'</th></tr></thead><tbody>'+rows+'</tbody></table><p style="margin-top:7px">'+helpful+'</p><h3>'+txt('假设成立就会新增连接','The assumption creates a new link')+'</h3><p>'+txt('锚点相距 '+dist+' 像素。两端所有更优候选均与假设前景相邻。无论选中哪一个，两个锚点都将指向同一分量，违反保护条件。','The anchors are '+dist+' pixels apart. Each higher-priority candidate touches the assumed set. Both anchors must then match the same component, violating the constraint.')+'</p>')
+  let done=finish||view===2
+  set('finding',done?'<b>'+txt('顶点 S '+point(c.site)+' 失去全部支持','Vertex S '+point(c.site)+' loses all support')+'</b><br>'+txt('闭运算最多支持 '+c.upper+' 个顶点，排除后至多 '+(c.upper-1)+' 个。低于接通门槛 '+c.required+'。','Closing covers at most '+c.upper+' vertices. The exclusions leave at most '+(c.upper-1)+', below the required '+c.required+'.'):
+    '<b>'+txt('第 '+(si+1)+' 步排除 '+pre,'Step '+(si+1)+' rules out '+pre)+'</b><br>'+(st.start.length===st.end.length?txt('顶点 S 仍有 '+st.end.length+' 个候选。这一步限制下一步可选的邻居。','S still has '+st.end.length+' candidates. This exclusion limits the neighbours in the next step.'):txt('顶点 S 的可用候选从 '+st.start.length+' 个减至 '+st.end.length+' 个。下一步继续排除。','Candidates for S fall from '+st.start.length+' to '+st.end.length+'. Continue with the next exclusion.')))
+  put('detailsTitle',txt('假设、图例和复算范围','Assumptions, notation and scope'))
+  set('details','<p>'+txt('结论限于 3DCrack 测试集原生网格及三次训练的预测。要求相距 3 到 96 像素的任意两个锚点在编辑后若有相同非零最近标签，原本也须如此。允许删除和拆分，排除能放在 5×5 方框中的全新分量。每条分支两端要有共同标签，且至少 70% 的顶点有支持。','Results apply to the native 3DCrack test grid and three training seeds. For any anchors 3 to 96 pixels apart, a common nonzero nearest label after editing requires such a match beforehand. Deletions and splits are allowed. Wholly new components fitting in a 5 × 5 box are excluded. Branches require both a shared endpoint label and at least 70% vertex support.')+'</p><p>'+txt('坐标从零开始，先行后列。匹配半径为 4，距离相同时较小的行号、列号优先。绿色轮廓内为支持该顶点的 17 个位置。浅色候选来自半径 4 圆盘闭运算，是可行输出的上界。假设前景分量用黄色表示。更优候选按当前步骤计算。选择结论视图可查看全部排除后的网格。','Coordinates are zero-based, row first. Matches use radius four with ties resolved by row and column. The green boundary encloses the 17 sites supporting the vertex. Candidates from disc closing contain every admissible foreground site. Gold cells are assumed foreground. Priority is evaluated at the selected step. Result shows the final exclusions.')+'</p><p>'+txt('18 个锚点矛盾支撑 8 项像素排除。927 号影像中，第一步用于限制下一次可能的邻居，本身不一定减少支持数。各子情形允许重叠。分量号来自按行扫描的八连通标记，图中只显示局部。','Eighteen pair contradictions prove eight pixel exclusions. A preliminary exclusion in frame 927 limits possible neighbours in later steps. Cases may overlap. Labels come from row-major eight-connected components on the full mask. The view is cropped.')+'</p>')
+  set('credit','<p>3DCrack · Zhang et al. · DOI 10.21227/2etq-xh36 · CC BY 4.0 · '+txt('选取并转换顶点索引。底图为模型预测。','Selected vertex indices converted to row and column. Masks are model predictions.')+'</p><p>python code/laser_resolve.py --compact &nbsp;·&nbsp; python code/cvm_reader.py --verify</p><p>results/audit/laser/resolution.json &nbsp; SHA-256 &nbsp; <code>'+data.digest+'</code></p>')
+  draw(c,st,leaf)
+}
+function jump(n){
+  si=n;li=0;view=1;focusAnchor=-1;render()
+}
+$('language').onclick=()=>{en=!en;render()}
+$('step').onchange=e=>jump(Number(e.target.value))
+$('prev').onclick=()=>jump(si-1)
+$('next').onclick=()=>jump(si+1)
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const d=b.dataset
+  if('case' in d){ci=Number(d.case);jump(0)}
+  else if('view' in d){view=Number(d.view);focusAnchor=-1;render()}
+  else if('leaf' in d){li=Number(d.leaf);focusAnchor=-1;view=1;render()}
+  else if('anchor' in d){focusAnchor=focusAnchor===Number(d.anchor)?-1:Number(d.anchor);view=1;render()}
+  if(e.detail===0)for(const key of ['case','view','leaf','anchor'])if(key in d){
+    const el=document.querySelector('[data-'+key+'="'+d[key]+'"]')
+    if(el)el.focus({preventScroll:true})
+  }
+})
+function showPoint(e){
+  let c=data.cases[ci],pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($('plot').getScreenCTM().inverse())
+  const i=Math.floor((pt.y-31)*c.size/478),j=Math.floor((pt.x-52)*c.size/478)
+  const msg=pointLookup.get((c.i+i)*512+c.j+j)
+  if(msg)put('reading',msg)
+  else describeMap()
+}
+$('plot').onpointermove=showPoint
+$('plot').onpointerdown=showPoint
+$('plot').onpointerleave=describeMap
+render()
+</script>
+</body></html>

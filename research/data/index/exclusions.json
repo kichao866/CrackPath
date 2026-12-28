@@ -1,0 +1,2375 @@
+[
+  {
+    "id": "PaveCrack1300_external_crack_1091",
+    "keep": "PaveCrack1300_external_crack_1086",
+    "why": "decoded_rgb"
+  },
+  {
+    "id": "SZCrack_external_63",
+    "keep": "SZCrack_external_1000",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_64",
+    "keep": "SZCrack_external_1068",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_65",
+    "keep": "SZCrack_external_1069",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_66",
+    "keep": "SZCrack_external_1071",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_67",
+    "keep": "SZCrack_external_1073",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_68",
+    "keep": "SZCrack_external_1108",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_69",
+    "keep": "SZCrack_external_1109",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_70",
+    "keep": "SZCrack_external_1110",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_708",
+    "keep": "SZCrack_external_40",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_709",
+    "keep": "SZCrack_external_41",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_71",
+    "keep": "SZCrack_external_1111",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_710",
+    "keep": "SZCrack_external_42",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_712",
+    "keep": "SZCrack_external_43",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_713",
+    "keep": "SZCrack_external_44",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_714",
+    "keep": "SZCrack_external_45",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_715",
+    "keep": "SZCrack_external_46",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_716",
+    "keep": "SZCrack_external_47",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_72",
+    "keep": "SZCrack_external_1113",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_73",
+    "keep": "SZCrack_external_1114",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_74",
+    "keep": "SZCrack_external_1116",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_75",
+    "keep": "SZCrack_external_1119",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_757",
+    "keep": "SZCrack_external_49",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_758",
+    "keep": "SZCrack_external_50",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_759",
+    "keep": "SZCrack_external_51",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_76",
+    "keep": "SZCrack_external_1120",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_760",
+    "keep": "SZCrack_external_52",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_761",
+    "keep": "SZCrack_external_53",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_762",
+    "keep": "SZCrack_external_54",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_763",
+    "keep": "SZCrack_external_55",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_764",
+    "keep": "SZCrack_external_56",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_765",
+    "keep": "SZCrack_external_57",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_77",
+    "keep": "SZCrack_external_1139",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_78",
+    "keep": "SZCrack_external_1140",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_787",
+    "keep": "SZCrack_external_58",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_788",
+    "keep": "SZCrack_external_59",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_789",
+    "keep": "SZCrack_external_60",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_79",
+    "keep": "SZCrack_external_1141",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_80",
+    "keep": "SZCrack_external_1143",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_81",
+    "keep": "SZCrack_external_1144",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_82",
+    "keep": "SZCrack_external_1145",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_83",
+    "keep": "SZCrack_external_1146",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_84",
+    "keep": "SZCrack_external_1147",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_85",
+    "keep": "SZCrack_external_1148",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_86",
+    "keep": "SZCrack_external_643",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_87",
+    "keep": "SZCrack_external_654",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_88",
+    "keep": "SZCrack_external_660",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_89",
+    "keep": "SZCrack_external_684",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_90",
+    "keep": "SZCrack_external_700",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_91",
+    "keep": "SZCrack_external_703",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_92",
+    "keep": "SZCrack_external_707",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_93",
+    "keep": "SZCrack_external_718",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_94",
+    "keep": "SZCrack_external_768",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_95",
+    "keep": "SZCrack_external_772",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_96",
+    "keep": "SZCrack_external_775",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_97",
+    "keep": "SZCrack_external_128",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_98",
+    "keep": "SZCrack_external_129",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_99",
+    "keep": "SZCrack_external_130",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_998",
+    "keep": "SZCrack_external_61",
+    "why": "near_identical"
+  },
+  {
+    "id": "SZCrack_external_999",
+    "keep": "SZCrack_external_62",
+    "why": "near_identical"
+  },
+  {
+    "id": "CRACK500_val_20160329_103807_1081_1",
+    "keep": "CRACK500_test_20160329_103807_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_val_20160329_103807_361_1",
+    "keep": "CRACK500_test_20160329_103807_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_val_20160329_103807_361_1281",
+    "keep": "CRACK500_test_20160329_103807_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_val_20160329_103807_361_1921",
+    "keep": "CRACK500_test_20160329_103807_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_val_20160329_103807_361_641",
+    "keep": "CRACK500_test_20160329_103807_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_val_20160329_103807_721_1",
+    "keep": "CRACK500_test_20160329_103807_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_val_20160329_103807_721_1281",
+    "keep": "CRACK500_test_20160329_103807_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154452_1281_361",
+    "keep": "CRACK500_test_20160328_154452_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154452_1281_721",
+    "keep": "CRACK500_test_20160328_154452_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154452_1921_721",
+    "keep": "CRACK500_test_20160328_154452_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154452_1_361",
+    "keep": "CRACK500_test_20160328_154452_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154452_1_721",
+    "keep": "CRACK500_test_20160328_154452_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154452_641_361",
+    "keep": "CRACK500_test_20160328_154452_1281_721",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154454_361_1",
+    "keep": "CRACK500_test_20160328_154454_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154454_361_1921",
+    "keep": "CRACK500_test_20160328_154454_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154454_721_1",
+    "keep": "CRACK500_test_20160328_154454_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154454_721_1281",
+    "keep": "CRACK500_test_20160328_154454_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154454_721_1921",
+    "keep": "CRACK500_test_20160328_154454_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_154454_721_641",
+    "keep": "CRACK500_test_20160328_154454_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103609_1_1921",
+    "keep": "CRACK500_test_20160329_103609_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103609_361_1",
+    "keep": "CRACK500_test_20160329_103609_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103609_361_1281",
+    "keep": "CRACK500_test_20160329_103609_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103609_361_1921",
+    "keep": "CRACK500_test_20160329_103609_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103609_361_641",
+    "keep": "CRACK500_test_20160329_103609_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103609_721_1281",
+    "keep": "CRACK500_test_20160329_103609_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103609_721_1921",
+    "keep": "CRACK500_test_20160329_103609_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103609_721_641",
+    "keep": "CRACK500_test_20160329_103609_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_1_641",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_361_1",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_361_1281",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_361_1921",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_361_641",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_721_1",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_721_1281",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_721_1921",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_103800_721_641",
+    "keep": "CRACK500_test_20160329_103800_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_111111_361_1281",
+    "keep": "CRACK500_test_20160329_111111_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_111111_361_1921",
+    "keep": "CRACK500_test_20160329_111111_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_111111_361_641",
+    "keep": "CRACK500_test_20160329_111111_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_111111_721_1",
+    "keep": "CRACK500_test_20160329_111111_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_111111_721_1281",
+    "keep": "CRACK500_test_20160329_111111_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_111111_721_1921",
+    "keep": "CRACK500_test_20160329_111111_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "CRACK500_train_20160329_111111_721_641",
+    "keep": "CRACK500_test_20160329_111111_1281_361",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11142",
+    "keep": "DeepCrack_test_11142-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11158",
+    "keep": "DeepCrack_test_11216",
+    "why": "near_identical"
+  },
+  {
+    "id": "DeepCrack_train_11289-1",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-10",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-2",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-3",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-4",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-5",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-6",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-7",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-8",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_11289-9",
+    "keep": "DeepCrack_test_11289-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "DeepCrack_train_IMG_6536-6",
+    "keep": "DeepCrack_test_IMG_6536-1",
+    "why": "shared_parent"
+  },
+  {
+    "id": "S2DS_train_493",
+    "keep": "S2DS_train_261",
+    "why": "decoded_rgb"
+  },
+  {
+    "id": "CRACK500_train_20160328_150821_1281_361",
+    "keep": "CRACK500_train_20160328_150820_1281_721",
+    "keep_group": "CRACK500_20160328_150820",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150821_1281_721",
+    "keep": "CRACK500_train_20160328_150820_1281_721",
+    "keep_group": "CRACK500_20160328_150820",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150821_1921_361",
+    "keep": "CRACK500_train_20160328_150820_1281_721",
+    "keep_group": "CRACK500_20160328_150820",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150821_1921_721",
+    "keep": "CRACK500_train_20160328_150820_1281_721",
+    "keep_group": "CRACK500_20160328_150820",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150821_1_361",
+    "keep": "CRACK500_train_20160328_150820_1281_721",
+    "keep_group": "CRACK500_20160328_150820",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150821_1_721",
+    "keep": "CRACK500_train_20160328_150820_1281_721",
+    "keep_group": "CRACK500_20160328_150820",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150821_641_361",
+    "keep": "CRACK500_train_20160328_150820_1281_721",
+    "keep_group": "CRACK500_20160328_150820",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_1281_1",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_1281_361",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_1281_721",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_1921_361",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_1921_721",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_1_361",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_1_721",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_641_361",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_150933_641_721",
+    "keep": "CRACK500_train_20160328_150932_1281_361",
+    "keep_group": "CRACK500_20160328_150932",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151014_1281_1",
+    "keep": "CRACK500_train_20160328_151013_1081_1281",
+    "keep_group": "CRACK500_20160328_151013",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151014_1281_361",
+    "keep": "CRACK500_train_20160328_151013_1081_1281",
+    "keep_group": "CRACK500_20160328_151013",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151014_1281_721",
+    "keep": "CRACK500_train_20160328_151013_1081_1281",
+    "keep_group": "CRACK500_20160328_151013",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151014_1921_1081",
+    "keep": "CRACK500_train_20160328_151013_1081_1281",
+    "keep_group": "CRACK500_20160328_151013",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151014_1921_721",
+    "keep": "CRACK500_train_20160328_151013_1081_1281",
+    "keep_group": "CRACK500_20160328_151013",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151014_1_361",
+    "keep": "CRACK500_train_20160328_151013_1081_1281",
+    "keep_group": "CRACK500_20160328_151013",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151014_641_361",
+    "keep": "CRACK500_train_20160328_151013_1081_1281",
+    "keep_group": "CRACK500_20160328_151013",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151014_641_721",
+    "keep": "CRACK500_train_20160328_151013_1081_1281",
+    "keep_group": "CRACK500_20160328_151013",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151056_1281_1",
+    "keep": "CRACK500_val_20160328_151057_1281_1",
+    "keep_group": "CRACK500_20160328_151057",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151056_1281_361",
+    "keep": "CRACK500_val_20160328_151057_1281_1",
+    "keep_group": "CRACK500_20160328_151057",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151056_1_361",
+    "keep": "CRACK500_val_20160328_151057_1281_1",
+    "keep_group": "CRACK500_20160328_151057",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151056_641_1",
+    "keep": "CRACK500_val_20160328_151057_1281_1",
+    "keep_group": "CRACK500_20160328_151057",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151056_641_1081",
+    "keep": "CRACK500_val_20160328_151057_1281_1",
+    "keep_group": "CRACK500_20160328_151057",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151056_641_361",
+    "keep": "CRACK500_val_20160328_151057_1281_1",
+    "keep_group": "CRACK500_20160328_151057",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151056_641_721",
+    "keep": "CRACK500_val_20160328_151057_1281_1",
+    "keep_group": "CRACK500_20160328_151057",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1281_1081",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1281_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1281_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1921_1",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1921_1081",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1921_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1_1",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_1_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_641_1",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_641_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "CRACK500_train_20160328_151243_641_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "S2DS_train_174",
+    "keep": "S2DS_test_689",
+    "keep_group": "S2DS_689",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "S2DS_train_480",
+    "keep": "S2DS_test_742",
+    "keep_group": "S2DS_742",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "S2DS_train_539",
+    "keep": "S2DS_test_686",
+    "keep_group": "S2DS_686",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "S2DS_train_555",
+    "keep": "S2DS_test_710",
+    "keep_group": "S2DS_710",
+    "why": "photometric_parent"
+  },
+  {
+    "id": "DeepCrack_train_11152",
+    "keep": "DeepCrack_test_11194",
+    "keep_group": "DeepCrack_11194",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "DeepCrack_train_11187-1",
+    "keep": "DeepCrack_test_11236-1",
+    "keep_group": "DeepCrack_11236",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "DeepCrack_train_11187-2",
+    "keep": "DeepCrack_test_11236-1",
+    "keep_group": "DeepCrack_11236",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "DeepCrack_train_11187-3",
+    "keep": "DeepCrack_test_11236-1",
+    "keep_group": "DeepCrack_11236",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "DeepCrack_train_11187-4",
+    "keep": "DeepCrack_test_11236-1",
+    "keep_group": "DeepCrack_11236",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "DeepCrack_train_11187-5",
+    "keep": "DeepCrack_test_11236-1",
+    "keep_group": "DeepCrack_11236",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "DeepCrack_train_11187-6",
+    "keep": "DeepCrack_test_11236-1",
+    "keep_group": "DeepCrack_11236",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "DeepCrack_train_11187",
+    "keep": "DeepCrack_test_11236-1",
+    "keep_group": "DeepCrack_11236",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115219_1281_361",
+    "keep": "CRACK500_val_20160222_115224_1281_1",
+    "keep_group": "CRACK500_20160222_115224",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115219_1281_721",
+    "keep": "CRACK500_val_20160222_115224_1281_1",
+    "keep_group": "CRACK500_20160222_115224",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115219_1921_1081",
+    "keep": "CRACK500_val_20160222_115224_1281_1",
+    "keep_group": "CRACK500_20160222_115224",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115219_641_1",
+    "keep": "CRACK500_val_20160222_115224_1281_1",
+    "keep_group": "CRACK500_20160222_115224",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115219_641_361",
+    "keep": "CRACK500_val_20160222_115224_1281_1",
+    "keep_group": "CRACK500_20160222_115224",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115843_1281_1",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115843_1281_361",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115843_1281_721",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115843_641_1081",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115847_1281_1",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115847_1281_361",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115847_641_1081",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115847_641_361",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160222_115847_641_721",
+    "keep": "CRACK500_val_20160222_115837_1281_1",
+    "keep_group": "CRACK500_20160222_115837",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_1281_1",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_1281_361",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_1281_721",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_1921_1",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_1921_361",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_1_1081",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_1_361",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_1_721",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_641_1",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_641_1081",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_641_361",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160225_114503_641_721",
+    "keep": "CRACK500_test_20160225_114514_1081_1",
+    "keep_group": "CRACK500_20160225_114514",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160302_155914_1081_641",
+    "keep": "CRACK500_test_20160302_155919_1281_361",
+    "keep_group": "CRACK500_20160302_155919",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160302_155914_361_1281",
+    "keep": "CRACK500_test_20160302_155919_1281_361",
+    "keep_group": "CRACK500_20160302_155919",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160302_155914_361_1921",
+    "keep": "CRACK500_test_20160302_155919_1281_361",
+    "keep_group": "CRACK500_20160302_155919",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160302_155914_361_641",
+    "keep": "CRACK500_test_20160302_155919_1281_361",
+    "keep_group": "CRACK500_20160302_155919",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160302_155914_721_641",
+    "keep": "CRACK500_test_20160302_155919_1281_361",
+    "keep_group": "CRACK500_20160302_155919",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160310_114446_641_1",
+    "keep": "CRACK500_test_20160310_114441_641_1",
+    "keep_group": "CRACK500_20160310_114441",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160310_114446_641_1081",
+    "keep": "CRACK500_test_20160310_114441_641_1",
+    "keep_group": "CRACK500_20160310_114441",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160310_114446_641_361",
+    "keep": "CRACK500_test_20160310_114441_641_1",
+    "keep_group": "CRACK500_20160310_114441",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160310_114446_641_721",
+    "keep": "CRACK500_test_20160310_114441_641_1",
+    "keep_group": "CRACK500_20160310_114441",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160316_141721_1281_721",
+    "keep": "CRACK500_test_20160316_141736_1281_361",
+    "keep_group": "CRACK500_20160316_141736",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160316_141721_1921_361",
+    "keep": "CRACK500_test_20160316_141736_1281_361",
+    "keep_group": "CRACK500_20160316_141736",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160316_141721_1921_721",
+    "keep": "CRACK500_test_20160316_141736_1281_361",
+    "keep_group": "CRACK500_20160316_141736",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160316_141721_1_721",
+    "keep": "CRACK500_test_20160316_141736_1281_361",
+    "keep_group": "CRACK500_20160316_141736",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160316_141721_641_721",
+    "keep": "CRACK500_test_20160316_141736_1281_361",
+    "keep_group": "CRACK500_20160316_141736",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_183951_1281_1",
+    "keep": "CRACK500_val_20160321_183947_1281_361",
+    "keep_group": "CRACK500_20160321_183947",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_183951_1281_1081",
+    "keep": "CRACK500_val_20160321_183947_1281_361",
+    "keep_group": "CRACK500_20160321_183947",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_183951_1281_361",
+    "keep": "CRACK500_val_20160321_183947_1281_361",
+    "keep_group": "CRACK500_20160321_183947",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_183951_1281_721",
+    "keep": "CRACK500_val_20160321_183947_1281_361",
+    "keep_group": "CRACK500_20160321_183947",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_183951_1921_361",
+    "keep": "CRACK500_val_20160321_183947_1281_361",
+    "keep_group": "CRACK500_20160321_183947",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_183951_1921_721",
+    "keep": "CRACK500_val_20160321_183947_1281_361",
+    "keep_group": "CRACK500_20160321_183947",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_183951_1_361",
+    "keep": "CRACK500_val_20160321_183947_1281_361",
+    "keep_group": "CRACK500_20160321_183947",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_183951_641_361",
+    "keep": "CRACK500_val_20160321_183947_1281_361",
+    "keep_group": "CRACK500_20160321_183947",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_1281_1081",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_1281_361",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_1281_721",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_1921_361",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_1921_721",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_641_1",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_641_1081",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_641_361",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160321_185534_641_721",
+    "keep": "CRACK500_val_20160321_185557_1281_721",
+    "keep_group": "CRACK500_20160321_185557",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160324_170309_1281_1",
+    "keep": "Full_IMG_5781",
+    "keep_group": "CRACK500_IMG_5781",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160324_170309_1281_1081",
+    "keep": "Full_IMG_5781",
+    "keep_group": "CRACK500_IMG_5781",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160324_170309_1281_361",
+    "keep": "Full_IMG_5781",
+    "keep_group": "CRACK500_IMG_5781",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160324_170309_1281_721",
+    "keep": "Full_IMG_5781",
+    "keep_group": "CRACK500_IMG_5781",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160324_170309_641_1",
+    "keep": "Full_IMG_5781",
+    "keep_group": "CRACK500_IMG_5781",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160324_170309_641_1081",
+    "keep": "Full_IMG_5781",
+    "keep_group": "CRACK500_IMG_5781",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160324_170309_641_361",
+    "keep": "Full_IMG_5781",
+    "keep_group": "CRACK500_IMG_5781",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160324_170309_641_721",
+    "keep": "Full_IMG_5781",
+    "keep_group": "CRACK500_IMG_5781",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151013_1081_1281",
+    "keep": "CRACK500_val_20160328_151020_1281_361",
+    "keep_group": "CRACK500_20160328_151020",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151013_1_1921",
+    "keep": "CRACK500_val_20160328_151020_1281_361",
+    "keep_group": "CRACK500_20160328_151020",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151013_361_1281",
+    "keep": "CRACK500_val_20160328_151020_1281_361",
+    "keep_group": "CRACK500_20160328_151020",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151013_361_1921",
+    "keep": "CRACK500_val_20160328_151020_1281_361",
+    "keep_group": "CRACK500_20160328_151020",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151013_361_641",
+    "keep": "CRACK500_val_20160328_151020_1281_361",
+    "keep_group": "CRACK500_20160328_151020",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151013_721_1",
+    "keep": "CRACK500_val_20160328_151020_1281_361",
+    "keep_group": "CRACK500_20160328_151020",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151013_721_1281",
+    "keep": "CRACK500_val_20160328_151020_1281_361",
+    "keep_group": "CRACK500_20160328_151020",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151013_721_641",
+    "keep": "CRACK500_val_20160328_151020_1281_361",
+    "keep_group": "CRACK500_20160328_151020",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_1281_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_1281_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_1921_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_1921_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_1_1",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_1_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_1_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_641_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151241_641_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_1281_1",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_1281_1081",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_1281_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_1281_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_1921_1",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_1_1",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_641_1",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_641_1081",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_641_361",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_151247_641_721",
+    "keep": "CRACK500_val_20160328_151244_1281_1081",
+    "keep_group": "CRACK500_20160328_151244",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152308_1281_361",
+    "keep": "CRACK500_val_20160328_152305_1281_361",
+    "keep_group": "CRACK500_20160328_152305",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152308_1921_361",
+    "keep": "CRACK500_val_20160328_152305_1281_361",
+    "keep_group": "CRACK500_20160328_152305",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152308_1921_721",
+    "keep": "CRACK500_val_20160328_152305_1281_361",
+    "keep_group": "CRACK500_20160328_152305",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152308_1_361",
+    "keep": "CRACK500_val_20160328_152305_1281_361",
+    "keep_group": "CRACK500_20160328_152305",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152308_1_721",
+    "keep": "CRACK500_val_20160328_152305_1281_361",
+    "keep_group": "CRACK500_20160328_152305",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152308_641_361",
+    "keep": "CRACK500_val_20160328_152305_1281_361",
+    "keep_group": "CRACK500_20160328_152305",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152514_1281_361",
+    "keep": "CRACK500_val_20160328_152511_1281_361",
+    "keep_group": "CRACK500_20160328_152511",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152514_1281_721",
+    "keep": "CRACK500_val_20160328_152511_1281_361",
+    "keep_group": "CRACK500_20160328_152511",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152514_1921_361",
+    "keep": "CRACK500_val_20160328_152511_1281_361",
+    "keep_group": "CRACK500_20160328_152511",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152514_1921_721",
+    "keep": "CRACK500_val_20160328_152511_1281_361",
+    "keep_group": "CRACK500_20160328_152511",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152514_1_721",
+    "keep": "CRACK500_val_20160328_152511_1281_361",
+    "keep_group": "CRACK500_20160328_152511",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152514_641_361",
+    "keep": "CRACK500_val_20160328_152511_1281_361",
+    "keep_group": "CRACK500_20160328_152511",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_152514_641_721",
+    "keep": "CRACK500_val_20160328_152511_1281_361",
+    "keep_group": "CRACK500_20160328_152511",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153544_1281_1",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153544_1281_361",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153544_1281_721",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153544_1921_721",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153544_1_1081",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153544_1_721",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153544_641_1",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153544_641_721",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_1281_1",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_1281_1081",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_1281_361",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_1281_721",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_1921_1081",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_1921_361",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_1921_721",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_641_1",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_641_1081",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_641_361",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153612_641_721",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_1281_1081",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_1281_361",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_1281_721",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_1921_1081",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_1921_361",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_1921_721",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_1_361",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_1_721",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_641_1081",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_641_361",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153616_641_721",
+    "keep": "CRACK500_val_20160328_153604_1281_1",
+    "keep_group": "CRACK500_20160328_153604",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153623_1281_361",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153623_1281_721",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153623_1921_361",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153623_1921_721",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153623_1_361",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153623_1_721",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153623_641_361",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153632_1281_361",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153632_1281_721",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153632_1921_721",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153632_1_721",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153632_641_1",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153632_641_361",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_153632_641_721",
+    "keep": "CRACK500_val_20160328_153629_1281_361",
+    "keep_group": "CRACK500_20160328_153629",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1281_1",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1281_361",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1281_721",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1921_1",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1921_1081",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1921_361",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1921_721",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1_1",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1_1081",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1_361",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_1_721",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_641_1081",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160328_154011_641_361",
+    "keep": "CRACK500_val_20160328_153548_1281_1081",
+    "keep_group": "CRACK500_20160328_153548",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160330_172305_1281_361",
+    "keep": "CRACK500_val_20160330_172309_1281_361",
+    "keep_group": "CRACK500_20160330_172309",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160330_172305_1281_721",
+    "keep": "CRACK500_val_20160330_172309_1281_361",
+    "keep_group": "CRACK500_20160330_172309",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160330_172305_1921_361",
+    "keep": "CRACK500_val_20160330_172309_1281_361",
+    "keep_group": "CRACK500_20160330_172309",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160330_172305_1921_721",
+    "keep": "CRACK500_val_20160330_172309_1281_361",
+    "keep_group": "CRACK500_20160330_172309",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160330_172305_1_1081",
+    "keep": "CRACK500_val_20160330_172309_1281_361",
+    "keep_group": "CRACK500_20160330_172309",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160330_172305_1_721",
+    "keep": "CRACK500_val_20160330_172309_1281_361",
+    "keep_group": "CRACK500_20160330_172309",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160330_172305_641_361",
+    "keep": "CRACK500_val_20160330_172309_1281_361",
+    "keep_group": "CRACK500_20160330_172309",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160330_172305_641_721",
+    "keep": "CRACK500_val_20160330_172309_1281_361",
+    "keep_group": "CRACK500_20160330_172309",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160402_150317_1281_361",
+    "keep": "CRACK500_val_20160402_150314_1281_1081",
+    "keep_group": "CRACK500_20160402_150314",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160402_150317_1281_721",
+    "keep": "CRACK500_val_20160402_150314_1281_1081",
+    "keep_group": "CRACK500_20160402_150314",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160402_150317_1921_361",
+    "keep": "CRACK500_val_20160402_150314_1281_1081",
+    "keep_group": "CRACK500_20160402_150314",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160402_150317_1921_721",
+    "keep": "CRACK500_val_20160402_150314_1281_1081",
+    "keep_group": "CRACK500_20160402_150314",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160402_150317_1_361",
+    "keep": "CRACK500_val_20160402_150314_1281_1081",
+    "keep_group": "CRACK500_20160402_150314",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160402_150317_1_721",
+    "keep": "CRACK500_val_20160402_150314_1281_1081",
+    "keep_group": "CRACK500_20160402_150314",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160402_150317_641_361",
+    "keep": "CRACK500_val_20160402_150314_1281_1081",
+    "keep_group": "CRACK500_20160402_150314",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160402_150317_641_721",
+    "keep": "CRACK500_val_20160402_150314_1281_1081",
+    "keep_group": "CRACK500_20160402_150314",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160407_163125_1281_361",
+    "keep": "CRACK500_val_20160407_163130_1281_721",
+    "keep_group": "CRACK500_20160407_163130",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160407_163125_1281_721",
+    "keep": "CRACK500_val_20160407_163130_1281_721",
+    "keep_group": "CRACK500_20160407_163130",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160407_163125_1921_721",
+    "keep": "CRACK500_val_20160407_163130_1281_721",
+    "keep_group": "CRACK500_20160407_163130",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160407_163125_1_721",
+    "keep": "CRACK500_val_20160407_163130_1281_721",
+    "keep_group": "CRACK500_20160407_163130",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160407_163125_641_361",
+    "keep": "CRACK500_val_20160407_163130_1281_721",
+    "keep_group": "CRACK500_20160407_163130",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_20160407_163125_641_721",
+    "keep": "CRACK500_val_20160407_163130_1281_721",
+    "keep_group": "CRACK500_20160407_163130",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_IMG_2940_1297_485",
+    "keep": "CRACK500_val_IMG_2941_1297_485",
+    "keep_group": "CRACK500_IMG_2941",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_IMG_2940_1945_485",
+    "keep": "CRACK500_val_IMG_2941_1297_485",
+    "keep_group": "CRACK500_IMG_2941",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_IMG_2940_1_969",
+    "keep": "CRACK500_val_IMG_2941_1297_485",
+    "keep_group": "CRACK500_IMG_2941",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_train_IMG_2940_649_485",
+    "keep": "CRACK500_val_IMG_2941_1297_485",
+    "keep_group": "CRACK500_IMG_2941",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160310_114505_1281_1",
+    "keep": "CRACK500_test_20160310_114459_1281_1",
+    "keep_group": "CRACK500_20160310_114459",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160310_114505_641_1",
+    "keep": "CRACK500_test_20160310_114459_1281_1",
+    "keep_group": "CRACK500_20160310_114459",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160310_114505_641_1081",
+    "keep": "CRACK500_test_20160310_114459_1281_1",
+    "keep_group": "CRACK500_20160310_114459",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160310_114505_641_361",
+    "keep": "CRACK500_test_20160310_114459_1281_1",
+    "keep_group": "CRACK500_20160310_114459",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160310_114505_641_721",
+    "keep": "CRACK500_test_20160310_114459_1281_1",
+    "keep_group": "CRACK500_20160310_114459",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160324_170347_1281_1",
+    "keep": "Full_IMG_6181",
+    "keep_group": "CRACK500_IMG_6181",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160324_170347_1281_1081",
+    "keep": "Full_IMG_6181",
+    "keep_group": "CRACK500_IMG_6181",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160324_170347_1281_361",
+    "keep": "Full_IMG_6181",
+    "keep_group": "CRACK500_IMG_6181",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160324_170347_1281_721",
+    "keep": "Full_IMG_6181",
+    "keep_group": "CRACK500_IMG_6181",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160324_170347_641_1",
+    "keep": "Full_IMG_6181",
+    "keep_group": "CRACK500_IMG_6181",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160324_170347_641_361",
+    "keep": "Full_IMG_6181",
+    "keep_group": "CRACK500_IMG_6181",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "CRACK500_val_20160324_170347_641_721",
+    "keep": "Full_IMG_6181",
+    "keep_group": "CRACK500_IMG_6181",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_008",
+    "keep": "S2DS_test_650",
+    "keep_group": "S2DS_650",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_025",
+    "keep": "S2DS_test_650",
+    "keep_group": "S2DS_650",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_062",
+    "keep": "S2DS_test_684",
+    "keep_group": "S2DS_684",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_076",
+    "keep": "S2DS_val_575",
+    "keep_group": "S2DS_575",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_085",
+    "keep": "S2DS_val_636",
+    "keep_group": "S2DS_636",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_124",
+    "keep": "S2DS_val_611",
+    "keep_group": "S2DS_611",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_132",
+    "keep": "S2DS_val_589",
+    "keep_group": "S2DS_589",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_159",
+    "keep": "S2DS_val_647",
+    "keep_group": "S2DS_647",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_163",
+    "keep": "S2DS_train_060",
+    "keep_group": "S2DS_060",
+    "why": "registered_duplicate"
+  },
+  {
+    "id": "S2DS_train_180",
+    "keep": "S2DS_test_712",
+    "keep_group": "S2DS_712",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_191",
+    "keep": "S2DS_test_661",
+    "keep_group": "S2DS_661",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_194",
+    "keep": "S2DS_test_733",
+    "keep_group": "S2DS_733",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_234",
+    "keep": "S2DS_val_596",
+    "keep_group": "S2DS_596",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_240",
+    "keep": "S2DS_test_688",
+    "keep_group": "S2DS_688",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_244",
+    "keep": "S2DS_val_581",
+    "keep_group": "S2DS_581",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_262",
+    "keep": "S2DS_val_594",
+    "keep_group": "S2DS_594",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_278",
+    "keep": "S2DS_test_650",
+    "keep_group": "S2DS_650",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_304",
+    "keep": "S2DS_test_652",
+    "keep_group": "S2DS_652",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_313",
+    "keep": "S2DS_test_712",
+    "keep_group": "S2DS_712",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_324",
+    "keep": "S2DS_val_631",
+    "keep_group": "S2DS_631",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_349",
+    "keep": "S2DS_test_691",
+    "keep_group": "S2DS_691",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_354",
+    "keep": "S2DS_test_661",
+    "keep_group": "S2DS_661",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_360",
+    "keep": "S2DS_test_657",
+    "keep_group": "S2DS_657",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_374",
+    "keep": "S2DS_val_594",
+    "keep_group": "S2DS_594",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_383",
+    "keep": "S2DS_val_609",
+    "keep_group": "S2DS_609",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_387",
+    "keep": "S2DS_test_653",
+    "keep_group": "S2DS_653",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_409",
+    "keep": "S2DS_val_569",
+    "keep_group": "S2DS_569",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_423",
+    "keep": "S2DS_test_684",
+    "keep_group": "S2DS_684",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_442",
+    "keep": "S2DS_val_611",
+    "keep_group": "S2DS_611",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_463",
+    "keep": "S2DS_val_623",
+    "keep_group": "S2DS_623",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_509",
+    "keep": "S2DS_test_675",
+    "keep_group": "S2DS_675",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_513",
+    "keep": "S2DS_test_650",
+    "keep_group": "S2DS_650",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_521",
+    "keep": "S2DS_train_302",
+    "keep_group": "S2DS_302",
+    "why": "registered_duplicate"
+  },
+  {
+    "id": "S2DS_train_558",
+    "keep": "S2DS_val_649",
+    "keep_group": "S2DS_649",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_train_561",
+    "keep": "S2DS_val_569",
+    "keep_group": "S2DS_569",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_val_565",
+    "keep": "S2DS_test_711",
+    "keep_group": "S2DS_711",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_val_580",
+    "keep": "S2DS_test_658",
+    "keep_group": "S2DS_658",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_val_585",
+    "keep": "S2DS_test_694",
+    "keep_group": "S2DS_694",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_val_587",
+    "keep": "S2DS_test_683",
+    "keep_group": "S2DS_683",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_val_604",
+    "keep": "S2DS_test_658",
+    "keep_group": "S2DS_658",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_val_617",
+    "keep": "S2DS_test_658",
+    "keep_group": "S2DS_658",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_val_618",
+    "keep": "S2DS_test_679",
+    "keep_group": "S2DS_679",
+    "why": "overlapping_capture"
+  },
+  {
+    "id": "S2DS_val_638",
+    "keep": "S2DS_test_658",
+    "keep_group": "S2DS_658",
+    "why": "overlapping_capture"
+  }
+]

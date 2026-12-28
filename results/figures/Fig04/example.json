@@ -1,0 +1,107 @@
+{
+  "choice": "Largest number of retained pixels over the better of greedy and additive, six test datasets, k=2. Ties follow seed order 42, 3407, 2026 then file order.",
+  "total": 13506,
+  "beats_greedy": 452,
+  "beats_additive": 679,
+  "beats_both": 121,
+  "extra": 47,
+  "id": "UAV-CrackX_external_937958_DJI_20231015160758_0076_Z.JPG_3_z",
+  "seed": 42,
+  "index": 5165,
+  "attempts": 133184,
+  "problem": [
+    {
+      "pixels": 59,
+      "force": 32768,
+      "edges": []
+    },
+    {
+      "pixels": 45,
+      "force": 65536,
+      "edges": []
+    },
+    {
+      "pixels": 31,
+      "force": 131072,
+      "edges": []
+    },
+    {
+      "pixels": 23,
+      "force": 262144,
+      "edges": []
+    },
+    {
+      "pixels": 83,
+      "force": 269484032,
+      "edges": []
+    },
+    {
+      "pixels": 68,
+      "force": 269484032,
+      "edges": []
+    }
+  ],
+  "retained": 151,
+  "greedy": 104,
+  "additive": 104,
+  "marks": [
+    20,
+    28
+  ],
+  "zones": [
+    4,
+    5
+  ],
+  "measurements_after_selection": {
+    "bicubic": {
+      "iou": 0.162230216,
+      "utility": 0.194631774,
+      "connected": 0.0,
+      "false_link": null,
+      "fp": 248.0,
+      "fn": 11397.0,
+      "tp": 2255.0,
+      "p01": 0.0,
+      "p10": 0.0,
+      "n01": 0.0,
+      "n10": 0.0
+    },
+    "crackpath_2": {
+      "iou": 0.173093525,
+      "utility": 0.206910188,
+      "connected": 0.0,
+      "false_link": null,
+      "fp": 248.0,
+      "fn": 11246.0,
+      "tp": 2406.0,
+      "p01": 0.0,
+      "p10": 0.0,
+      "n01": 0.0,
+      "n10": 0.0
+    },
+    "crackpath_64": {
+      "iou": 0.183013581,
+      "utility": 0.216613931,
+      "connected": 0.0,
+      "false_link": null,
+      "fp": 265.0,
+      "fn": 11105.0,
+      "tp": 2547.0,
+      "p01": 0.0,
+      "p10": 0.0,
+      "n01": 0.0,
+      "n10": 0.0
+    }
+  },
+  "files": {
+    "after.png": "04b4771292f0b653eb4e775c8847b05ecfb0de5a8a759e2cbe1438e6ec4ba95a",
+    "before.png": "c8105427678b6e43950743f7732e2db28a7d123da8c6097adc94ef00630cbe6d",
+    "blocks.csv": "77b82d752717a8f4a898f814742e35cbfe70132bb79c3588748b761209015c63",
+    "changes.png": "e6b74bf71a6e25f4d83d256ef10e903e336b5172c720dc2f41c823ad3f238ee3",
+    "new_links.png": "fb84425041dbd3a42557dd48a7bcc667d6ca74ac91219107bf4007523bf8e051",
+    "quota.json": "6fba67dc7ce5d392a1d6b2b8a33ec0ce23e40332c754cf711a852ead9d3f9667",
+    "region.png": "fb84425041dbd3a42557dd48a7bcc667d6ca74ac91219107bf4007523bf8e051",
+    "review.json": "4dc2a0fdc6321e21501982caa5212b7ff5a538dddf4153bfd00b0bbd8e67d220",
+    "unrestricted.png": "4226b82970ecc1cc577be48d15f311878c381624fec8998648c06a8266f69c86"
+  }
+}

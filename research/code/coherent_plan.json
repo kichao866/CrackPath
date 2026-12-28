@@ -1,0 +1,23 @@
+{
+  "question": "Is the recovery versus false-link trade-off an artefact of changing nearest matches? Does protecting individual connections still leave a large fraction of the attainable overlap gain?",
+  "status": "Exploratory sensitivity. Developed after observing 83 recorded breaks following pure foreground union in the original six domains. No change to training, masks, operating points, original endpoints, selection or unseen data.",
+  "definitions": {
+    "common": "A positive reference route is linked if some one 8-connected predicted component intersects both closed endpoint discs of radius 4 and covers at least 70 percent of its skeleton samples after the same OpenCV 5x5 elliptical dilation of that component. Each negative pair is linked if any one component intersects both discs. Shared witnesses allowed. Exclude negatives with Euclidean separation at most 8 in a supplementary count.",
+    "loose": "For positive routes require one component to intersect both discs and use coverage by the entire prediction, pooling any components. Same negatives as common. Used to separate tie reassignment from disconnected coverage.",
+    "nearest": "Original rule preserving the closest pixel with row-major tiebreak and global coverage as recorded in the main study."
+  },
+  "monotonicity": "A connected component of a submask is contained in a connected component of any supermask. Dilation preserves inclusion. Both existential links are therefore nondecreasing under foreground additions. Verify all one-bit subset covers for the common definition. Verify union has no losses or false-link removals for both existential definitions.",
+  "methods": [
+    "bicubic",
+    "real",
+    "learned_fusion",
+    "union",
+    "geometry",
+    "independent",
+    "pair",
+    "crackpath"
+  ],
+  "population": "Same six primary domains, PaveCrack1300 separately. All 17403 test image-seed runs and all 232288281 candidate sets. Use masks unchanged from primary. Preserve reference routes including shared anchors, same sampling as main.",
+  "bounds": "Repeat all constraints, order diagnostics, tie rules, populations and statistical contrasts from frontier_plan.json with common-component links. Archive per-route bits, independent explicit raster replay on each winner and all named outputs, plus an independent NumPy lattice and additive counts check.",
+  "testing": "Primary sensitivity summaries are changes in C and W from bicubic to CrackPath and number of lost links after union, along with route and joint shares of the unconstrained IoU opportunity. For the eight deployed masks compare all seven paired differences from CrackPath in C, W, W for pairs separated by more than eight, number recovered, broken, added, removed and unit event balance. Use three-seed intervals and Pratt group ranks. Holm across all methods, three definitions and eight endpoints in a scope. No tuning."
+}

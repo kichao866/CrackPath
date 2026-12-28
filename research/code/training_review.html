@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>CrackPath · 训练过程与权重选择</title>
+<style>
+:root{--ink:#183333;--muted:#496565;--line:#d4dfdc;--teal:#006b62;--dim:#f0f5f3;--white:#fff;--paper:#f6f8f6;--num:"Aptos","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.7 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+main,.row{width:min(1160px,94%);margin:0 auto}
+header{background:#183637;color:#fff}
+.row,.cluster,.legend,.nav,.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.row{justify-content:space-between;padding:15px 0}
+.row a{color:#fff;text-decoration:none}
+.row a:hover{text-decoration:underline}
+.brand{font:bold 20px/1.25 var(--num);letter-spacing:-.55px}
+.brand span{font:500 14px/1.25 system-ui;margin-left:12px;border-left:1px solid #729490;padding-left:12px;letter-spacing:0}
+.nav{font-size:14px;gap:22px}
+main{padding:32px 0 48px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.6px;line-height:1.32}
+h2{font-size:20px;line-height:1.5}
+h3{font-size:16px}
+.subtitle{font-size:14px;margin:7px 0 23px;color:var(--muted);max-width:74ch}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{background:var(--white);padding:14px 21px;display:flex;gap:4px;flex-direction:column}
+.stat small{font-size:13px;color:var(--muted)}
+.stat strong{font:600 29px/1.3 var(--num);letter-spacing:-.7px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;margin:18px 0 0;padding:24px 26px}
+.controls{display:grid;grid-template-columns:1fr minmax(160px,265px);align-items:end;gap:22px;padding-bottom:19px;border-bottom:1px solid var(--line)}
+.controls>div,.controls label,.choices,.choices select,.card,section{min-width:0}
+label,small,.mini{font-size:13px;color:var(--muted)}
+label{display:block;font-weight:600;margin:0 0 5px}
+button,select,input{font:inherit;accent-color:var(--teal)}
+button,select{background:#fff;color:var(--ink);height:42px;border:1px solid #a8bebb;border-radius:7px;padding:0 12px;cursor:pointer;font-size:15px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c56a12;outline-offset:2px}
+button:hover,select:hover{background:#eff7f3}
+button{white-space:nowrap}
+button:disabled{cursor:default;opacity:.45}
+select{width:100%}
+.choices{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:6px}
+.choices button{padding:0;font:20px var(--num)}
+.chartTitle{margin:19px 0 10px;justify-content:space-between}
+legend{padding:0}
+.legend{gap:6px}
+.legend button{height:33px;display:inline-flex;align-items:center;gap:7px;padding:0 9px;font:600 14px var(--num)}
+.legend button[aria-pressed=true]{border-color:#aec5c0;background:#f4f8f6}
+.legend button[aria-pressed=false]{color:#677d78;text-decoration:line-through}
+.legend button[aria-pressed=false] svg{opacity:.45}
+#plot{min-width:0;position:relative;touch-action:pan-y;user-select:none;cursor:crosshair}
+#plot>svg{display:block;width:100%;height:auto;overflow:hidden}
+svg text{font-family:var(--num),"Microsoft YaHei",sans-serif;font-size:12px;fill:#496260}
+.chartCaption{font-size:13px;color:var(--muted);margin-top:2px}
+.readout{border-radius:8px;background:#f0f6f4;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;padding:10px 15px}
+#read{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font:600 15px/1.5 var(--num)}
+#read>span{display:inline-flex;align-items:center;gap:6px}
+#read small{font:12px var(--num)}
+input[type=range]{width:min(30vw,330px);cursor:ew-resize}
+#epoch{min-width:65px;white-space:nowrap;font-size:14px}
+#definition,#rule{font-size:14px;color:var(--muted);line-height:1.8}
+#definition{margin:3px 0 0}
+#rule{margin-top:7px}
+.break{overflow-wrap:anywhere}
+.note{border-left:3px solid #bc7548;padding:0 0 0 13px;font-size:14px;line-height:1.7;margin-top:13px;background:#fff;color:#5b4733}
+.note:empty,.notice:empty{display:none}
+.notice{background:#fff5e6;border:1px solid #dbbe87;color:#81511e;padding:8px 14px;margin:0 0 13px;border-radius:8px}
+.scroll{overflow:auto;max-width:100%;margin:12px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;line-height:1.55;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px}
+thead th{font-size:13px;color:var(--muted);font-weight:550;background:#eef3f1}
+th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:#fff;padding-left:12px}
+thead th:first-child{background:#eef3f1}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover>*,tbody tr.selected>*{background:#e7f4ef}
+td strong{font-weight:600;color:#08635c}
+th span{vertical-align:middle}
+.symbol{display:inline-flex;align-items:center;gap:5px}
+#summary button{height:29px;font-size:14px;padding:1px 9px;background:#eaf4f0;border-color:#bbd5cd;color:#00554d}
+#summary button:hover{background:#d2e8e2}
+.group{font-size:12px;letter-spacing:.09em;color:var(--teal);font-weight:650;line-height:1.65;margin-bottom:3px}
+.foot{display:grid;grid-template-columns:1.3fr 1fr;gap:45px;font-size:14px;color:var(--muted)}
+.foot h3{color:var(--ink);margin:0 0 5px}
+.foot ul{padding-left:19px;margin:4px 0}
+.foot li{margin-bottom:6px}
+.source{display:grid;gap:5px;font:13px/1.55 Consolas,monospace;margin:10px 0;overflow-wrap:anywhere}
+.source div{display:flex;align-items:flex-start;gap:12px}
+.source span{min-width:36px;text-align:right}
+.end{font-size:13px;color:var(--muted);margin-top:20px}
+@media(max-width:850px){.foot{grid-template-columns:1fr;gap:18px}.controls{grid-template-columns:1fr 210px;gap:14px}.card{padding:18px}.readout{gap:7px}#read{width:100%;margin:0}input[type=range]{flex:1}.stat{padding:11px 15px}}
+@media(max-width:670px){.controls{grid-template-columns:minmax(0,1fr);gap:11px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:25px}.card{padding:16px 12px}main,.row{width:94%}main{padding-top:22px}.row{padding:12px 0;gap:8px}.nav{gap:16px;font-size:13px}.chartTitle{gap:11px}h2{font-size:18px}#read{gap:8px 18px}.readout{padding:9px 10px}.legend{gap:4px}.legend button{font-size:13px;padding:0 8px}select{font-size:14px}.choices{grid-template-columns:37px minmax(0,1fr) 37px}th,td{padding:9px 11px}.foot{font-size:13px}#read small{font:12px/1.2 var(--num)}}
+@media print{header,.controls,.readout{display:none}.scroll{overflow:visible}body{background:white}.card{padding:12px;margin:10px 0;break-inside:avoid}main{width:100%}h1{font-size:22px}th,td{font-size:11px;padding:6px}.chartTitle{margin:4px 0}.foot{display:block}}
+</style></head>
+<body>
+<header><div class="row">
+  <div class="brand">CrackPath<span>训练复核</span></div>
+  <nav class="nav"><a href="CrackPath.html">实验结果</a><a href="Handbook.html">技术手册</a><a href="CrackPath.pdf">研究报告</a></nav>
+</div></header>
+<main>
+  <p class="notice" id="preview"></p>
+  <h1>训练过程与权重选择</h1>
+  <p class="subtitle">按模型和阶段查看三个种子的曲线。图上空心标记表示保留轮次。选轮使用源验证集或指定的固定轮次，外部测试分数单独报告。</p>
+  <div class="stats" id="stats"></div>
+  <section class="card" aria-label="按种子查看训练曲线">
+    <div class="controls">
+      <div><label for="panel">模型和训练阶段</label><div class="choices"><button id="back" aria-label="上一项">‹</button><select id="panel"></select><button id="forward" aria-label="下一项">›</button></div></div>
+      <div><label for="metric">纵轴指标</label><select id="metric"></select></div>
+    </div>
+    <div class="cluster chartTitle"><div><div id="group" class="group"></div><h2 id="title"></h2></div><div class="legend" aria-label="显示或隐藏随机种子" id="legend"></div></div>
+    <p id="definition"></p>
+    <div id="plot"></div>
+    <p class="chartCaption">横轴为训练轮次，纵轴按本图数据调整。点按图例可隐藏或显示对应的种子。图上的标记位置跟随正式选轮规则。</p>
+    <div class="readout"><output id="epoch" for="scrub"></output><input type="range" min="1" step="1" id="scrub" aria-label="查看指定轮次"><div id="read" aria-live="polite"></div></div>
+  </section>
+  <section class="card" aria-label="保留轮次和末轮对照">
+    <h2>保留轮次与末轮</h2>
+    <p id="rule"></p>
+    <div class="scroll"><table id="summary"></table></div>
+    <div id="notes" class="note"></div>
+  </section>
+  <section class="card">
+    <h2 id="detailTitle">逐轮记录</h2><p class="mini">下表跟随上方的轮次选择，保留轮次以底色标示。窄屏可横向滑动表格，完整精度请查看原始记录。</p>
+    <div class="scroll"><table id="details"></table></div>
+  </section>
+  <section class="card foot"><div><h3>如何解释</h3>
+    <ul>
+     <li>每条曲线对应一个种子的单个阶段。验证集用于选择权重，不能用曲线末端的差值代替独立测试差值。</li>
+     <li>分割日志记录了逐轮调阈值后的像素 IoU。可切到固定阈值结果，检查阈值变化对验证曲线的影响。不同任务的损失尺度各异。</li>
+     <li>表中累计轮时是该训练阶段逐轮日志所记秒数之和。多个进程会并行，且另有数据准备、恢复、评价和等待时间。计时无法直接换算租用时长。</li>
+     <li id="proof"></li>
+    </ul>
+  </div><div><h3>本阶段的原始记录</h3>
+    <div class="source" id="source"></div>
+    <p><a href="training_epochs.csv">逐轮 CSV</a>　<a href="training_stages.csv">阶段 CSV</a>　<a href="training_weights.json">权重核验</a></p>
+    <p class="mini">两份压缩包均能离线重建这些曲线。完整权重保存在完整版的 runs 目录。轻量版保留原始日志和核验清单。</p>
+  </div></section>
+  <p class="end">CrackPath　·　训练样本 2,431 张　·　源验证 408 张　·　三个训练种子 42、3407、2026</p>
+</main>
+<script type="application/json" id="data">__TRAINING_DATA__</script>
+<script>
+"use strict";
+const study=JSON.parse(document.getElementById("data").textContent);
+const get=id=>document.getElementById(id), put=(id,s)=>{get(id).textContent=s}, panels=study.panels, c=study.counts;
+const modes={42:["#006c65",""],3407:["#b45223","8 3"],2026:["#46569c","2 3"]};
+const display={
+ val_iou:["验证 IoU","每轮按源验证集选定的阈值计算。全体验证像素合并后求交并比，越高越好。","%"],
+ val_iou50:["固定阈值下的验证 IoU","全部轮次固定使用 128 / 255。用于区分训练进展与阈值调整。","%"],
+ gain_vs_128:["调阈值后的 IoU 增量","同一轮的验证最优 IoU 减去固定阈值下的验证 IoU。只在源验证集内比较。","pp"],
+ train_loss:["训练损失","在本轮训练样本上计算。不同任务和损失函数的数值尺度不同。",""],
+ node:["单区域损失","对其他操作的状态求期望后，拟合单一区域收益。",""],
+ edge:["交互损失","拟合两个区域在其他操作背景下的平均交互收益。总损失中乘以 0.65。",""],
+ state:["路径状态损失","节点附近的正负路径状态交叉熵。总损失中乘以 0.27。",""],
+ impact:["风险与像素损失","误连、断裂、净纠错和重叠变化的辅助监督。",""],
+ val_loss:["验证损失","在源验证集计算。请按下表的选轮规则理解各阶段的保留轮次。",""],
+ criterion:["选轮准则","此值越小越优。训练时逐轮比较，到本轮为止保留最低值对应的权重。",""],
+ thr:["前景阈值","以 0 到 255 的整数表示。二值化时保留分数达到阈值的前景像素。",""],
+ val_tp:["验证 TP","前景判对的像素总数。","px"],
+ val_fp:["验证 FP","背景被判为裂缝的像素总数。","px"],
+ val_fn:["验证 FN","漏检的裂缝像素总数。","px"],
+ mean_actual:["验证平均收益","在验证阶段用候选操作的实测收益统计。该值不含部署阶段的完整局部搜索。",""],
+ positive_fraction:["正收益比例","验证集中收益严格大于零的图像比例。","%"],
+ half_actual:["半预算收益","验证阶段按预测排序取前一半，求实测收益之和后除以全部图像数。",""],
+ candidate_gain:["候选收益","局部连通试验中，被选方案相对基础分割的平均效用变化。",""],
+ region_weighted_mae:["区域加权绝对误差","使用该阶段的局部区域误差定义。",""],
+ risk_gain:["风险目标收益","对应候选在风险调整目标下的平均变化。",""],
+ val_main:["验证联合损失项","第 9 章的原联合训练目标。",""],
+ val_guard:["验证风险损失项","第 9 章的附加约束损失。只在风险目标组内计入优化。",""],
+ seconds:["每轮用时","按日志所记的单轮时间绘制。共享硬件和并发任务会影响曲线。","s"],
+ train_seconds:["训练部分用时","只计本轮训练部分，不含随后的验证。","s"],
+ lr_encoder:["编码器学习率","按日志所记轮末调度值绘制。","lr"],
+ lr_decoder:["解码器学习率","按日志所记轮末调度值绘制。","lr"],
+ lr_sr:["恢复器学习率","只在更新恢复器的组中记录轮末值。","lr"],
+ seg_loss:["分割损失","加权二元交叉熵与 Dice 损失的均值。",""],
+ restoration_loss:["重建损失","原像素与未裁截恢复值在 0 到 1 标度上的 Charbonnier 损失。",""],
+ val_rgb_psnr:["验证 PSNR","将验证图的 RGB 像素合并，计算峰值信噪比，单位 dB。",""],
+ val_rgb_mae:["验证 RGB 误差","验证图的单通道平均绝对误差，按 8 位数值计算。",""],
+ lr:["学习率","按训练日志中的单组学习率绘制。","lr"],
+ peakMB:["显存峰值","该进程所记峰值，按十进制 MB 向下取整。","MB"],
+ peak_mib:["显存峰值","该进程所记峰值，按二进制 MiB 换算。","MiB"]
+};
+let i=panels.findIndex(p=>p.name==="完整模型" && p.stage==="graph"), panel, metric, point=0, hidden=new Set(), axis;
+if(i<0)i=0;
+if(study.partial)put("preview","开发预览。仅显示已有完整日志的训练阶段。");
+put("proof",study.checked?"制表时读取权重文件核对所存轮次和可用的验证字段。FACS 边缘权重仅保存模型，单独核对参数存在性和文件摘要。":"此预览仅使用训练日志。");
+get("stats").innerHTML=[
+  ["原始训练日志",c.logs],["模型与阶段组合",c.panels],["各种子阶段合计",c.fits],["逐轮记录",c.epochs]
+].map(([k,v])=>`<div class="stat"><small>${k}</small><strong>${v.toLocaleString("en-US")}</strong></div>`).join("");
+let opt;
+panels.forEach((p,j)=>{
+ if(!opt||p.group!==opt.label){opt=document.createElement("optgroup");opt.label=p.group;get("panel").append(opt)}
+ opt.append(new Option(p.name+" / "+p.label,j));
+});
+function unit(k){return display[k][2]}
+function scale(k,v){return ["%","pp"].includes(unit(k))?100*v:v}
+function fmt(k,v){
+ if(v==null)return "—";
+ switch(unit(k)){
+  case "%":return (100*v).toFixed(3)+"%";
+  case "pp":return (100*v).toFixed(3)+" pp";
+  case "s":return v.toFixed(2)+" s";
+  case "lr":return v.toExponential(3);
+  case "px":return v.toLocaleString("en-US");
+  case "MB":return v+" MB";
+  case "MiB":return v.toFixed(1)+" MiB";
+  default:return k==="thr"?String(v):v.toFixed(Math.abs(v)<.1?6:4);
+ }
+}
+function timeFmt(s){
+ const x=s.values.map(a=>a.seconds);
+ if(x.some(v=>v==null))return "未记录";
+ return (x.reduce((a,b)=>a+b,0)/60).toFixed(1)+" min";
+}
+function mark(s,x,y,r,selected=true){
+ const c=modes[s][0],fill=selected?"white":c, stroke=selected?2:1;
+ if(s===42)return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${c}" stroke-width="${stroke}"/>`;
+ if(s===3407)return `<rect x="${x-r}" y="${y-r}" width="${r*2}" height="${r*2}" fill="${fill}" stroke="${c}" stroke-width="${stroke}"/>`;
+ return `<path d="M${x},${y-r-1}l${r+1},${2*r+1}h${-2*r-2}Z" fill="${fill}" stroke="${c}" stroke-width="${stroke}"/>`;
+}
+function icon(seed){return `<svg width="21" height="18" viewBox="0 0 21 18" aria-hidden="true"><path d="M0 9h21" stroke="${modes[seed][0]}" stroke-width="1.8" stroke-dasharray="${modes[seed][1]}"/>${mark(seed,10.5,9,3.5)}</svg>`}
+function head(cols){return "<thead><tr>"+cols.map(v=>"<th scope='col'>"+v+"</th>").join("")+"</tr></thead>"}
+function first(seed){return `<th scope="row"><span class="symbol">${icon(seed)}${seed}</span></th>`}
+function visible(){return panel.series.filter(s=>!hidden.has(s.seed))}
+function options(){
+ const counts=panel.series[0].values.length;
+ get("panel").value=i;
+ get("back").disabled=i===0;
+ get("forward").disabled=i===panels.length-1;
+ put("group",panel.group+"　/　"+panel.label+"　·　"+counts+" 轮");
+ put("title",panel.name);
+ const keys=Object.keys(display).filter(k=>k in panel.series[0].values[0] && (k!=="criterion"||panel.rule==="min"));
+ const select=get("metric");select.replaceChildren();
+ for(const k of keys)select.append(new Option(display[k][0],k));
+ metric=panel.rule==="min"?"criterion":keys.includes("val_iou")?"val_iou":keys.includes("val_loss")?"val_loss":"train_loss";
+ select.value=metric;
+ point=panel.series[0].idx;
+ get("scrub").max=counts;
+ put("notes",panel.mode==="edge"?"预训练按指定轮数完成。边缘权重未写入轮次或验证分数。":panel.name==="CrackGeoFM"?"该目标含可学习的对数方差，总损失可小于零。":panel.stage==="direct"?"直接收益回归是独立排序对照，不参与主模型联合优化。":panel.name==="预算重放试验"?"这一尝试保留训练记录，正式结果未启用重放权重。":panel.mode==="branch"?"共享与专用分支在相同轮数下比较。风险目标在原联合损失上叠加附加项。":"");
+ let rule;
+ if(panel.rule==="max")rule=`按每轮验证 IoU 最大值保留权重，同值取较早轮。每轮的阈值在 ${panel.mode==="fusion"?"1 至 255":"13 至 243"} 的整数中选取。`;
+ else if(panel.rule==="fixed")rule="固定保留最后一轮。曲线中的较早高点或低点仅供观察。";
+ else rule="保留选轮准则最低的轮次，同值取较早轮。准则为验证损失"+(["graph","joint"].includes(panel.stage)?"减去 3.5 倍的平均实测收益":"")+(panel.stage!=="graph"?"，再减去 2 倍的半预算收益":"")+"。";
+ put("rule",rule+" 点击保留轮次可定位到曲线。");
+ get("source").innerHTML=panel.series.map(s=>`<div><span>${s.seed}</span><a href="../${s.log}">${s.log}</a></div>`).join("");
+}
+function redraw(){
+ const active=visible();
+ put("definition",display[metric][1]);
+ get("legend").innerHTML=panel.series.map(s=>`<button aria-pressed="${!hidden.has(s.seed)}" aria-label="显示种子 ${s.seed}" data-seed="${s.seed}">${icon(s.seed)}${s.seed}</button>`).join("");
+ get("legend").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  const seed=Number(b.dataset.seed);
+  if(hidden.has(seed))hidden.delete(seed);
+  else if(visible().length===1)hidden.clear();
+  else hidden.add(seed);
+  redraw();get("legend").querySelector('[data-seed="'+seed+'"]').focus({preventScroll:true});
+ });
+ const k=panel.rule==="max"?"val_iou":panel.rule==="min"?"criterion":panel.mode==="background"?"edge":panel.mode==="edge"?"train_loss":"val_loss";
+ const tab=get("summary"),label=display[k][0];
+ tab.innerHTML=head(["种子","轮数","保留轮次","保留轮的"+label,"末轮的"+label,panel.rule==="max"?"保留阈值":"保留轮训练损失","累计轮时"])+
+ "<tbody>"+active.map(s=>{
+   const v=s.values,keep=v[s.idx],end=v[v.length-1];
+   return `<tr>${first(s.seed)}<td>${v.length}</td><td><button data-idx="${s.idx}" aria-label="种子 ${s.seed} 保留第 ${s.idx+1} 轮">${s.idx+1}</button></td><td><strong>${fmt(k,keep[k])}</strong></td><td>${fmt(k,end[k])}</td><td>${panel.rule==="max"?keep.thr:fmt("train_loss",keep.train_loss)}</td><td>${timeFmt(s)}</td></tr>`
+ }).join("")+"</tbody>";
+ tab.querySelectorAll("button").forEach(b=>b.onclick=()=>{point=Number(b.dataset.idx);update();get("scrub").focus()});
+ draw();
+}
+function draw(){
+ if(!panel)return;
+ const node=get("plot"),W=Math.floor(node.clientWidth);
+ if(W<150)return;
+ const H=W<540?254:300,T=24,R=W-18,B=H-34;
+ const a=visible(),len=a[0].values.length, all=a.flatMap(s=>s.values.map(v=>scale(metric,v[metric])));
+ let lo=Math.min(...all),hi=Math.max(...all),d=hi-lo;
+ if(d===0)d=Math.max(Math.abs(hi)*.05,unit(metric)==="lr"?1e-7:1e-3);
+ const delta=d*.1;lo-=delta;hi+=delta;
+ const step=(hi-lo)/4;
+ function tick(x){
+   if(Math.abs(x)<1e-15)x=0;
+   if(unit(metric)==="lr"||step<.00001)return x.toExponential(1).replace("e-","e−");
+   if(unit(metric)==="px")return (x/1e6).toFixed(Math.min(5,Math.max(2,Math.ceil(-Math.log10(step/1e6))+1)))+"M";
+   const t=x.toFixed(Math.max(0,Math.min(6,Math.ceil(-Math.log10(step))+1)));
+   return (Number(t)===0?"0":t)+(unit(metric)==="%"?"%":unit(metric)==="pp"?"pp":"");
+ }
+ const labels=[0,1,2,3,4].map(k=>lo+step*k).map(tick);
+ const L=Math.max(40,Math.max(...labels.map(t=>t.length))*7.2+13);
+ const X=j=>L+(R-L)*j/(len-1),Y=v=>B-(B-T)*(scale(metric,v)-lo)/(hi-lo);
+ let svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${panel.name}各轮${display[metric][0]}">`;
+ for(let j=0;j<=4;j++){
+  const y=B-(B-T)*j/4;
+  svg+=`<path d="M${L} ${y}H${R}" stroke="#dce5e2"/><text x="${L-9}" y="${y+4}" text-anchor="end">${labels[j]}</text>`;
+ }
+ const skip=Math.ceil((len-1)*28/(R-L));
+ for(let j=0;j<len;j++){
+  svg+=`<path d="M${X(j)} ${B}v4" stroke="#94a9a5"/>`;
+  if(j===0||j===len-1||(!(j%skip)&&X(len-1)-X(j)>24))svg+=`<text x="${X(j)}" y="${B+21}" text-anchor="middle">${j+1}</text>`;
+ }
+ svg+='<g id="cursor"></g>';
+ a.forEach(s=>{
+  const points=s.values.map((v,j)=>[X(j),Y(v[metric])]);
+  svg+=`<polyline points="${points.map(q=>q.join(",")).join(" ")}" fill="none" stroke="${modes[s.seed][0]}" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${modes[s.seed][1]}"/>`;
+  svg+=points.map(([x,y],j)=>mark(s.seed,x,y,j===s.idx?4.7:1.8,j===s.idx)).join("");
+ });
+ node.innerHTML=svg+"</svg>";
+ axis={L,R,X,len};update();
+}
+function update(){
+ const a=visible();
+ get("scrub").value=point+1;
+ put("epoch","第 "+(point+1)+" 轮");
+ get("read").innerHTML=a.map(s=>`<span style="color:${modes[s.seed][0]}"><small>${s.seed}</small>${fmt(metric,s.values[point][metric])}</span>`).join("");
+ const x=axis.X(point), cursor=get("cursor");
+ if(cursor)cursor.innerHTML=`<path d="M${x} 13v${get("plot").querySelector("svg").height.baseVal.value-45}" stroke="#84a39d" stroke-dasharray="3 3"/>`;
+ put("detailTitle","第 "+(point+1)+" 轮的记录");
+ const keys=[...new Set([metric,"train_loss","val_iou","val_iou50","val_loss","mean_actual","half_actual","criterion","thr","seconds"])].filter(k=>k in a[0].values[point]&&(k!=="criterion"||panel.rule==="min"));
+ get("details").innerHTML=head(["种子",...keys.map(k=>display[k][0])])+"<tbody>"+a.map(s=>`<tr class="${point===s.idx?"selected":""}">${first(s.seed)}${keys.map(k=>"<td>"+fmt(k,s.values[point][k])+"</td>").join("")}</tr>`).join("")+"</tbody>";
+}
+function change(j){
+ i=j;panel=panels[i];hidden.clear();options();redraw();
+}
+get("panel").onchange=e=>change(Number(e.target.value));
+get("metric").onchange=e=>{metric=e.target.value;redraw()};
+get("back").onclick=()=>change(i-1);
+get("forward").onclick=()=>change(i+1);
+get("scrub").oninput=e=>{point=Number(e.target.value)-1;update()};
+function move(e){
+ const len=axis.len,x=e.clientX-get("plot").getBoundingClientRect().left;
+ let next=Math.max(0,Math.min(len-1,Math.round((x-axis.L)/(axis.R-axis.L)*(len-1))));
+ if(next!==point){point=next;update()}
+}
+get("plot").addEventListener("pointermove",move);
+get("plot").addEventListener("pointerdown",move);
+change(i);
+new ResizeObserver(draw).observe(get("plot"));
+</script></body></html>

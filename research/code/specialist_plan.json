@@ -1,0 +1,31 @@
+{
+  "status": "Additional exploratory transfer after primary and early comparator measurements. No revision of baseline training, model or acquisition settings. Fixed before scoring any of these four transfers. Existing primary segmentation outputs and the original benchmark have been examined during development.",
+  "question": "Does the same local decision transfer to two specialized crack segmenters and two topology losses? Report harm as well as benefit. These conditions do not train a competing graph per backbone.",
+  "population": "Every retained source validation, CFD dev and test record in the original release plus PaveCrack1300. Primary effect over 4,502 images. Keep Pave, development and all domains separate. No optical or later collections.",
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "models": [
+    "geo",
+    "facs",
+    "cldice",
+    "scnp"
+  ],
+  "methods": [
+    "bicubic",
+    "real",
+    "union",
+    "geometry",
+    "independent",
+    "pair",
+    "crackpath",
+    "exchange"
+  ],
+  "controls": "Full x4 clean paired SegFormer-trained policy transferred intact by seed. Same seed-specific source-fitted cut before and after SR. Compare with self, restored, union, geometry and independent/pair heads. Also report exchange as a later policy. Do not pool methods as replications.",
+  "features": "Four unstandardized channel summaries and 16x16 spatial adaptive mean pooling with fp16 cache precision. FACS uses the last joint transformer and CNN deep feature at CBAM4 output, before first upsampling. CrackGeoFM uses the final adapted DINOv2 feature before the feature pyramid, including the original reflected border. SCNP and clDice use the same last hidden state as the main model. Graph normalization remains that of the source policy. No target-wise calibration or tuning.",
+  "parity": "Recreate the inputs, precision, ordering, model, score quantization, batch shape and threshold from the existing segmentation evaluation. Reconcile the initial binary prediction with the independent mask archive on all seed-image cases. Report all pixel differences and repeat the comparison on the exactly matched stratum if mismatches occur. Never replace an observed difference.",
+  "endpoints": "For each upstream model and paired seed report mean image IoU, micro IoU, mean eligible connectivity and false links, new breaks, utility, overlap and count metrics. Show paired deltas for CrackPath vs each other rule. Across all four models and seven contrasts, use one Holm family within each cohort for paired group signed-rank tests on IoU, connectivity, false linkage and utility. Direction checks use the mean of paired image-IoU effects >0, connectivity >=0 and false linkage <=0 vs bicubic, and vs union in the six-set aggregate. No inference from a missing endpoint. All contrasts exploratory.",
+  "runtime": "Use only completed source-trained weights. Preserve identical primary image sizes and model batch shapes. Free temporary buffers after each group. Skip only interrupted work and report any omissions. Do not infer runtime on a dedicated device."
+}

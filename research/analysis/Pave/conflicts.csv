@@ -1,0 +1,10 @@
+sample,ds,id,seed,group,chosen,n,plans,minimum,two_conflicts,repair_implies_new_link,core,opposite_required_bits,sensitive_to_common_bits
+s42_000,PaveCrack1300,PaveCrack1300_external_crack_0171,42,PaveCrack1300_crack_0165,848,14,16384,2,1,1,"12,0",5,5
+s42_001,PaveCrack1300,PaveCrack1300_external_crack_0617,42,PaveCrack1300_crack_0607,11066,14,16384,2,4,4,"24,1",10,10
+s42_002,PaveCrack1300,PaveCrack1300_external_crack_0668,42,PaveCrack1300_crack_0652,35,14,16384,2,3,3,"24,10",2,2
+s42_003,PaveCrack1300,PaveCrack1300_external_crack_0755,42,PaveCrack1300_crack_0745,5760,14,16384,2,1,1,"25,1",11,11
+s42_004,PaveCrack1300,PaveCrack1300_external_crack_0768,42,PaveCrack1300_crack_0745,32,14,16384,2,1,1,"9,0",6,6
+s3407_000,PaveCrack1300,PaveCrack1300_external_crack_0169,3407,PaveCrack1300_crack_0165,8228,14,16384,2,1,1,"24,0",3,3
+s3407_001,PaveCrack1300,PaveCrack1300_external_crack_0171,3407,PaveCrack1300_crack_0165,2240,14,16384,2,1,1,"12,0",7,7
+s2026_000,PaveCrack1300,PaveCrack1300_external_crack_0169,2026,PaveCrack1300_crack_0165,8360,14,16384,2,1,1,"24,0",4,4
+s2026_001,PaveCrack1300,PaveCrack1300_external_crack_0171,2026,PaveCrack1300_crack_0165,8640,14,16384,2,1,1,"12,0",7,7

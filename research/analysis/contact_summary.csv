@@ -1,0 +1,50 @@
+cohort,sample,id,seed,group,minimum,contact,extra,forced,residual,new_links,retain_matches,optimality_check,check
+six,s42_005,DeepCrack_test_IMG_6536-3,42,DeepCrack_IMG_6536,4,4,0,0,0,2,1,witness at verified lower bound,two raster evaluations
+six,s42_007,CRACK500_test_20160222_164000_641_721,42,CRACK500_20160222_164000,4,4,0,0,0,2,1,witness at verified lower bound,two raster evaluations
+six,s42_009,CRACK500_test_20160306_103657_1921_361,42,CRACK500_20160306_103632,2,44,42,34,8,1,0,intervals and weighted clauses,shared compulsory contact
+six,s42_017,CRACK500_test_20160308_155737_1281_1081,42,CRACK500_20160308_155737,1,1,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_018,CRACK500_test_20160308_155737_1921_1,42,CRACK500_20160308_155737,9,9,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_019,CRACK500_test_20160308_155737_1921_721,42,CRACK500_20160308_155737,9,9,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_020,CRACK500_test_20160310_114425_641_1,42,CRACK500_20160310_114425,5,17,12,0,12,1,1,intervals and weighted clauses,two raster evaluations
+six,s42_023,CRACK500_test_20160329_101511_1921_1,42,CRACK500_20160329_101511,16,44,28,0,28,1,1,four-neighbour boundary,two raster evaluations
+six,s42_025,CRACK500_test_20160329_104152_1281_721,42,CRACK500_20160329_094459,5,14,9,0,9,1,1,intervals and weighted clauses,two raster evaluations
+six,s42_030,CRACK500_test_20160413_113422_1281_721,42,CRACK500_20160413_113422,9,9,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_031,S2DS_test_654,42,S2DS_654,2,3,1,0,1,3,1,intervals and weighted clauses,two raster evaluations
+six,s42_032,S2DS_test_693,42,S2DS_693,3,3,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_035,SZCrack_external_1085,42,SZCrack_1085,2,39,37,29,8,1,0,intervals and weighted clauses,shared compulsory contact
+six,s42_036,SZCrack_external_1179,42,SZCrack_1098,2,2,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_043,SZCrack_external_230,42,SZCrack_230,2,2,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_049,SZCrack_external_441,42,SZCrack_441,2,3,1,0,1,1,1,intervals and weighted clauses,two raster evaluations
+six,s42_050,SZCrack_external_456,42,SZCrack_456,4,4,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_056,SZCrack_external_553,42,SZCrack_553,3,3,0,0,0,2,1,witness at verified lower bound,two raster evaluations
+six,s42_057,SZCrack_external_614,42,SZCrack_614,4,6,2,0,2,1,1,intervals and weighted clauses,two raster evaluations
+six,s42_058,SZCrack_external_638,42,SZCrack_638,3,3,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s42_059,SZCrack_external_645,42,SZCrack_645,3,58,55,55,0,1,1,intervals and weighted clauses,two raster evaluations
+six,s42_060,SZCrack_external_684,42,SZCrack_684,8,8,0,0,0,0,-1,witness at verified lower bound,two raster evaluations
+six,s42_062,SZCrack_external_856,42,SZCrack_856,3,3,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_011,CRACK500_test_20160308_155737_1921_1,3407,CRACK500_20160308_155737,11,11,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_013,CRACK500_test_20160329_093924_1281_361,3407,CRACK500_20160329_093920,4,21,17,0,17,1,0,intervals and weighted clauses,shared compulsory contact
+six,s3407_014,CRACK500_test_20160329_093924_641_361,3407,CRACK500_20160329_093920,15,15,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_015,CRACK500_test_20160329_104107_1_1081,3407,CRACK500_20160329_104107,3,3,0,0,0,2,1,witness at verified lower bound,two raster evaluations
+six,s3407_016,CRACK500_test_20160413_113422_1281_721,3407,CRACK500_20160413_113422,8,8,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_021,SZCrack_external_1287,3407,SZCrack_1080,5,5,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_022,SZCrack_external_1288,3407,SZCrack_1288,2,2,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_023,SZCrack_external_1348,3407,SZCrack_1348,3,3,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_025,SZCrack_external_230,3407,SZCrack_230,2,2,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_033,SZCrack_external_507,3407,SZCrack_463,6,6,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_035,SZCrack_external_601,3407,SZCrack_601,6,6,0,0,0,3,1,witness at verified lower bound,two raster evaluations
+six,s3407_037,SZCrack_external_874,3407,SZCrack_874,1,1,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s3407_039,SZCrack_external_913,3407,SZCrack_913,2,18,16,0,16,1,0,intervals and weighted clauses,shared compulsory contact
+six,s3407_045,UAV-CrackX_external_937956_DJI_20231015154717_0007_Z.JPG_8_z,3407,UAV-CrackX_937956_DJI_20231015154715_0006_Z,14,15,1,0,1,6,0,intervals and weighted clauses,shared compulsory contact
+six,s2026_008,CRACK500_test_20160302_155919_641_1,2026,CRACK500_20160302_155919,3,3,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s2026_018,CRACK500_test_20160329_093924_641_361,2026,CRACK500_20160329_093920,15,15,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s2026_022,CRACK500_test_20160329_104152_1281_721,2026,CRACK500_20160329_094459,5,22,17,0,17,1,0,intervals and weighted clauses,shared compulsory contact
+six,s2026_024,CRACK500_test_20160330_164935_1281_1081,2026,CRACK500_20160330_164935,6,34,28,0,28,1,0,intervals and weighted clauses,shared compulsory contact
+six,s2026_031,SZCrack_external_456,2026,SZCrack_456,6,6,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s2026_035,SZCrack_external_552,2026,SZCrack_552,4,4,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s2026_039,SZCrack_external_856,2026,SZCrack_856,3,121,118,118,0,1,1,intervals and weighted clauses,two raster evaluations
+six,s2026_041,SZCrack_external_913,2026,SZCrack_913,2,2,0,0,0,1,1,witness at verified lower bound,two raster evaluations
+six,s2026_042,SegCODEBRIM_external_strymonas_0000167_3000_2532,2026,SegCODEBRIM_strymonas_0000162,2,151,149,69,80,1,0,intervals and weighted clauses,shared compulsory contact
+Pave,s42_000,PaveCrack1300_external_crack_0171,42,PaveCrack1300_crack_0165,4,18,14,0,14,1,1,intervals and weighted clauses,two raster evaluations
+Pave,s42_002,PaveCrack1300_external_crack_0668,42,PaveCrack1300_crack_0652,4,8,4,0,4,1,1,intervals and weighted clauses,two raster evaluations
+Pave,s42_004,PaveCrack1300_external_crack_0768,42,PaveCrack1300_crack_0745,4,33,29,0,29,1,0,intervals and weighted clauses,shared compulsory contact

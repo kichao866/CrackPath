@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>CrackPath · 实验审阅</title>
+<style>
+:root{--ink:#182f40;--text:#213c4a;--muted:#506977;--line:#dbe5e8;--accent:#007a70;--deep:#085954;--soft:#e7f4f0;--bg:#f3f6f7;--red:#a24131;--navy:#163548;--purple:#705097}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.63 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+svg{display:block}button,select{font:inherit;color:var(--ink);cursor:pointer}a{color:var(--deep);text-underline-offset:3px}
+button,select,.chip{background:white;border:1px solid #c5d3d8;border-radius:6px;padding:7px 11px;min-height:36px;font-size:13px}
+select{max-width:100%}
+button:hover,select:hover{border-color:var(--accent);background:var(--soft)}
+button[aria-pressed=true],.active{color:white;background:var(--deep);border-color:var(--deep)}
+*:focus-visible{outline:3px solid #d78e23;outline-offset:2px}
+main,.wrap{max-width:1250px;margin:0 auto;padding:0 28px}
+header{background:var(--navy);color:white;border-bottom:4px solid #56b6ab}
+nav,.row,.stack,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{min-height:72px;gap:24px;padding:12px 0;border-bottom:1px solid #365668}
+nav a{color:#f5fbfd;text-decoration:none;font-size:14px;white-space:nowrap}
+nav a:hover{text-decoration:underline}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto;font-weight:700;font-size:23px;letter-spacing:-.5px}
+.brand svg{width:36px;height:36px}
+.hero{padding:36px 0 34px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(25px,2.6vw,34px);font-weight:650;letter-spacing:.02em;line-height:1.38}
+.hero p,.hero aside{font-size:14px;color:#cae1e7;margin-top:10px}
+.hero aside{border-left:1px solid #517183;padding-left:20px;line-height:1.85}
+h2{font-size:21px;font-weight:650;color:var(--ink);letter-spacing:.015em}
+h3{font-size:16px;color:var(--ink);font-weight:650}
+small,.note{color:var(--muted);font-size:13px}
+main{padding-bottom:48px}
+.block{margin-top:23px;background:white;border:1px solid var(--line);border-radius:11px;padding:24px 26px;box-shadow:0 2px 4px #14314106;scroll-margin-top:16px}
+.count{font-size:12px;font-weight:700;color:var(--deep);letter-spacing:.08em;display:inline-block;margin-right:9px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 14px;gap:20px}
+.kpi{padding-left:16px;border-left:2px solid #d8e3e5}
+.kpi:first-child{padding-left:0;border:0}
+.kpi strong{display:block;font-weight:650;font-size:28px;line-height:1.42;letter-spacing:-.03em;color:var(--ink)}
+.kpi small{font-size:12px}
+.good{color:var(--accent)!important}
+.bad{color:var(--red)!important}
+.fade{color:var(--muted)}
+#intro{border-top:1px solid var(--line);padding-top:12px;color:var(--muted)}
+.subhead{justify-content:space-between;gap:8px;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.tabs button{border-radius:20px;padding:6px 14px}
+.controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;background:#f2f6f7;padding:15px 16px;border-radius:8px}
+.controls label{display:grid;gap:3px;color:var(--muted);font-weight:500;font-size:12px;max-width:100%}
+.controls select{min-width:142px}
+.controls .grow{flex:1;min-width:154px}
+[hidden]{display:none!important}
+.box{border:1px solid var(--line);border-radius:8px;overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px;text-align:right}
+th{background:#f2f6f7;border-bottom:1px solid var(--line);font-size:12px;color:#486474;padding:11px 12px;text-align:right;font-weight:600}
+td{padding:9px 12px;line-height:1.5;border-bottom:1px solid #e9eff1}
+tr:last-child td{border:0}
+tr:hover td{background:#f3f7f9}
+th:first-child,td:first-child{text-align:left;padding-left:16px}
+th:last-child,td:last-child{padding-right:16px}
+tr.focus{background:#e6f4f0;color:var(--deep);font-weight:650}
+tr.reference{background:#f3f7fb}
+tr.oracle{color:#81521c}
+td.mark{position:relative;padding:4px 12px;width:30%;min-width:188px}
+.axis{font-size:11px;display:flex;justify-content:space-between;gap:4px}
+.linearea{position:relative;height:26px;background:linear-gradient(to right,transparent calc(50% - .5px),#dce7eb calc(50% - .5px),#dce7eb calc(50% + .5px),transparent calc(50% + .5px))}
+.linearea i{position:absolute;height:2px;background:currentColor;top:12px}
+.linearea b{position:absolute;height:9px;width:9px;top:8.5px;border-radius:50%;transform:translateX(-50%);background:currentColor;box-shadow:0 0 0 1px white}
+.linearea em{position:absolute;top:0;height:100%;border-left:1px dashed #7a909c}
+.ref{font-size:11px;font-weight:500;padding:1px 6px;border:1px solid #acc6d7;color:#365f9d;border-radius:8px;margin-left:9px}
+#compareText{margin:14px 0}
+#compareNote{margin:12px 0 0}
+#small{color:#c3dbde}
+#curve{margin-top:16px}
+#curve svg{width:100%;max-width:940px;margin:0 auto}
+.legend{gap:6px 18px;margin:5px auto 12px;justify-content:center;font-size:13px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:13px;height:9px;border-radius:2px}
+#curve button{font-size:12px}
+.explore{display:grid;grid-template-columns:minmax(340px,490px) 1fr;gap:26px;padding:10px 0 8px}
+.inspect{position:relative;width:100%;background:#f1f4f6;border:1px solid var(--line);aspect-ratio:1;overflow:hidden}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+:where(#diagram){position:absolute;inset:0;cursor:crosshair}
+.details{min-width:0}
+.details h3{margin:0 0 5px}
+.break{overflow-wrap:anywhere}
+#casepick{max-width:100%;min-width:220px}
+#regions{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:9px 0 9px}
+#regions button{padding:5px 2px;min-height:38px}
+#regions .minus:not([aria-pressed=true]){color:var(--red)}
+#regions .minus[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+#regions .plus:not([aria-pressed=true]){color:var(--deep)}
+#plans{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#plans button{padding:6px 10px}
+#readout{margin-top:15px}
+#readout td{padding-top:5px;padding-bottom:5px}
+#tagline{margin-top:9px}
+.caption{background:var(--soft);color:var(--deep);font-size:13px;padding:11px 14px;border-radius:6px;margin-top:12px}
+#atlas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#atlas article{padding:14px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column}
+#atlas img{width:100%;height:185px;object-fit:contain;background:#fff}
+#atlas h3{font-size:15px;font-weight:600;line-height:1.45;margin:10px 0 6px}
+#atlas .row{font-size:13px;margin-top:auto}
+footer{color:var(--muted);font-size:13px;padding:18px 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#mixPanel{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+#mixPanel h3{font-size:17px;margin:0}
+#mixPanel .subhead{margin-bottom:6px}
+#mixPanel .chip{color:var(--muted);font-size:12px;min-height:0;padding:3px 9px}
+#mixPct{width:100%;height:30px;accent-color:var(--accent);cursor:pointer;margin:3px 0}
+#mixShare{font-size:14px;color:var(--deep)}
+#mixDisplay{display:grid;grid-template-columns:1.8fr 1fr;gap:22px;align-items:center;padding-top:15px}
+#mixFigure{min-width:0}
+#mixFigure svg{width:100%;height:auto}
+.mixKey{font-size:13px;color:var(--muted);padding:2px 16px;border-left:2px solid var(--line)}
+.mixKey p{color:var(--text);margin:10px 0 0}
+#mixScore{display:block;font-size:30px;line-height:1.35;letter-spacing:-.02em}
+@media(max-width:800px){#mixDisplay{grid-template-columns:1fr;gap:10px}.mixKey{border-left:0;padding:8px 12px;background:#f4f8f8;border-radius:6px}#mixScore{font-size:24px}}
+@media(max-width:900px){
+ .explore{grid-template-columns:1fr}.explore>div:first-child{max-width:540px;width:100%;margin:auto}.hero{grid-template-columns:1fr}.hero aside{border:0;padding:0;margin:0}.hero aside br{display:none}.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(odd){border:0;padding:0}
+ #atlas{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav{gap:14px}.brand{flex:1 0 100%}
+}
+@media(max-width:560px){
+ body{font-size:13.5px}.wrap,main{padding-left:12px;padding-right:12px}.block{padding:17px 13px}.hero{padding:22px 0}
+ h2{font-size:18px}.kpi strong{font-size:22px}.kpi small{font-size:11px;letter-spacing:-.22px}.kpi span{font-size:12px}.hero aside br{display:block}.kpis{gap:12px}.kpi{padding-left:10px}
+ .tabs button{font-size:12px;padding:5px 8px}.controls{padding:12px;gap:9px}.controls label{flex:1 1 125px;min-width:0}.controls select{min-width:0;padding:7px 4px;font-size:12px}.tabs{gap:5px}
+ #atlas{grid-template-columns:1fr}#regions{grid-template-columns:repeat(5,1fr)}.axis,td.mark,th.chart{display:none}
+ #curve{overflow-x:auto}#curve svg{min-width:580px}nav a{font-size:13px}
+}
+@media print{
+ header{color:var(--ink);background:white}.hero p,.hero aside{color:#335462}.brand svg,nav a,.tabs,#export,#plans{display:none}main,.wrap{padding:0}.block{box-shadow:none;break-inside:avoid;border:0}
+ table{font-size:10px}td{padding:4px}.box{overflow:visible}body{background:white}
+}
+#benchLimit{font:inherit;font-size:13px;min-height:36px;border:1px solid #c5d3d8;border-radius:6px;padding:7px 10px;color:var(--ink);width:115px;max-width:100%}
+#benchNote{margin:14px 0}#benchVerdict,#benchRead{margin-top:12px}
+#benchRows td.checkcost{font-weight:650;color:var(--deep)}
+#benchRows tr.dimmed td{color:#74828b;background:#f1f3f4}
+#benchRows tr.dimmed td:first-child{font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+  <nav aria-label="章节">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 32 L15 24 L12 14 L28 7 M15 24 L26 26 L34 17" fill="none" stroke="#a5ddda" stroke-width="2.3"/><g fill="#74d1be"><circle cx="5" cy="32" r="3.4"/><circle cx="28" cy="7" r="3.4"/><circle cx="34" cy="17" r="3.4"/></g><circle cx="15" cy="24" r="4.1" fill="white"/></svg>CrackPath</div>
+    <a href="#compare">实验比较</a><a href="#quota">恢复预算</a><a id="benchAnchor" href="#runtime" hidden>计算成本</a><a href="#explorer">操作重放</a><a href="#routes">逐路径复核</a><a href="#plots">科研图表</a>
+  </nav>
+  <div class="hero"><div><h1>裂缝路径修复与恢复决策</h1><p>联合训练 · 域内及独立外部测试 · 逐图与逐路径复核</p></div><aside>SegFormer-B0　/　Real-ESRGAN ×4<br> 128 × 128 低分辨率输入　/　512 × 512 输出<br><a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="Handbook.html">技术手册</a>　<a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="Training.html">训练曲线</a>　<a style="color:inherit;text-decoration:underline;text-underline-offset:4px" href="CrackPath.pdf">研究报告 PDF</a></aside></div>
+  </div>
+</header>
+<main>
+  <section class="block" aria-label="主要结果">
+    <div class="subhead row"><h2><span class="count">01</span>全预算下的主要结果</h2><span id="count" class="note"></span></div>
+    <div class="kpis" id="metrics"></div>
+    <p id="intro"></p>
+  </section>
+  <section class="block" id="compare">
+    <div class="row subhead"><h2><span class="count">02</span>按条件比较</h2><button id="export">导出当前表格 ↓</button></div>
+    <div id="tabs" class="tabs" role="group" aria-label="实验类别"></div>
+    <div class="controls">
+      <label>样本范围<select id="domain"></select></label>
+      <label class="grow">指标<select id="metric"></select></label>
+      <label id="pquota">预算<select id="budget"></select></label>
+      <label id="psub">条件<select id="subset"></select></label>
+      <label class="grow" id="pref">参照方法<select id="reference"></select></label>
+      <label>排序<select id="sort"><option value="base">实验顺序</option><option value="best">按均值择优</option></select></label>
+    </div>
+    <p id="compareText" class="note"></p>
+    <div class="box"><table id="results" aria-label="指标比较"></table></div>
+  <p id="compareNote" class="note"></p>
+  <aside id="mixPanel" hidden>
+    <div class="row subhead"><h3>空白图占比怎样影响平均 IoU</h3><span class="chip">事后分解 · 三个种子</span></div>
+    <p class="note" id="mixExplain"></p>
+    <div class="controls">
+      <label>迁移条件<select id="mixMethod"></select></label>
+      <label class="grow"><span>假设的空白图比例　<strong id="mixShare"></strong></span>
+        <input type="range" id="mixPct" min="0" max="100" step="0.1" value="0"></label>
+      <button id="mixReset">恢复样本比例</button>
+    </div>
+    <div id="mixDisplay">
+      <div id="mixFigure"></div>
+      <div class="mixKey">
+        <span>平均 IoU 变化，百分点</span>
+        <strong id="mixScore" aria-live="polite"></strong>
+        <div id="mixInterval"></div>
+        <p id="mixDetail"></p>
+      </div>
+    </div>
+    <p id="mixConclusion" class="note"></p>
+  </aside>
+  </section>
+  <section class="block" id="quota">
+    <div class="row subhead"><h2><span class="count">03</span>相同恢复数量下的策略差异</h2><div class="row"><label class="sr" for="qd">预算图范围</label><select id="qd"></select><label class="sr" for="qm">预算图指标</label><select id="qm"></select></div></div>
+    <p class="note">图中为各策略相对同预算随机选择的配对均值差。两个端点使用相同掩码。点击下方图例可以单独检查一条曲线。</p>
+    <div id="curve"></div><div id="legend" class="legend"></div>
+    <div id="costNote" class="caption"></div>
+  </section>
+
+  <section class="block" id="runtime" hidden>
+    <div class="row subhead"><h2><span class="count">04</span>计算成本与实测表现</h2><span class="note" id="runtimeN"></span></div>
+    <div class="controls">
+      <label class="grow">数据来源<select id="benchType"></select></label>
+      <label>推理微批<select id="benchSize"></select></label>
+      <label class="grow">性能指标<select id="benchScore"></select></label>
+      <label class="grow">资源限制<select id="benchCost"></select></label>
+      <label>最大用量<input type="number" id="benchLimit" min="0" step="any" inputmode="decimal" placeholder="不限"></label>
+    </div>
+    <p class="note" id="benchNote"></p>
+    <div class="box"><table id="benchRows" aria-label="不同成本下的表现"></table></div>
+    <p class="caption" id="benchVerdict" aria-live="polite"></p>
+    <p class="note" id="benchRead">表中为三种子平均值。筛选仅应用于已运行的配置。参数按不同权重计一次，计算量只统计计数器支持的神经算子。显存为当前进程的分配峰值。共享显卡的计时受其他作业负载影响。</p>
+  </section>
+  <section class="block" id="explorer">
+    <div class="row subhead"><h2><span class="count">05</span>重放局部操作</h2><label class="sr" for="casepick">案例</label><select id="casepick"></select></div>
+    <p class="note">每个案例都保留完整的候选组合与实测结果。点击区域编号或图中附近位置更改方案。真值只用于回看，部署时无法获得。</p>
+    <div class="explore">
+      <div>
+        <div class="inspect"><canvas id="image" width="512" height="512" aria-label="512 像素区域编辑掩码"></canvas><canvas id="diagram" width="1024" height="1024" aria-label="区域邻接和选择"></canvas></div>
+        <div class="legend"><span><i style="background:#213c4a"></i>保留</span><span><i style="background:#007a70"></i>添加</span><span><i style="background:#b94633"></i>删除</span><label><input type="checkbox" checked id="showGraph">显示区域图</label><label class="sr" for="zoom">缩放级别</label><select id="zoom"><option value="all">完整网格</option><option value="auto">聚焦候选区域</option><option value="node">最近操作 128 px</option></select></div>
+        <p class="note break" id="caseNote"></p>
+      </div>
+      <div class="details">
+        <h3 id="nodeHeadline"></h3>
+        <div id="regions"></div><div id="plans"></div>
+        <p id="tagline" class="note"></p>
+        <div class="box" id="readout"><table id="changes" aria-label="区域收益"></table></div>
+        <div id="message" class="caption" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="routes">
+    <div class="row subhead"><h2><span class="count">06</span>追踪一条路径</h2><span id="pathCount" class="note"></span></div>
+    <div class="controls">
+      <label class="grow">复核图像<select id="pathCase"></select></label>
+      <label class="grow">存档方法<select id="pathMethod"></select></label>
+      <label class="grow">参考路径<select id="pathRoute"></select></label>
+      <button id="pathBack" aria-label="上一条路径">上一条</button><button id="pathNext" aria-label="下一条路径">下一条</button>
+    </div>
+    <p class="note" style="margin:12px 0 0">比较同一张图的基础分割与所选存档方法。路径编号从 0 起，与原始表一致。这里独立读取已保存的掩码，手动编辑操作只在上一节生效。</p>
+    <div class="explore">
+      <div>
+        <div class="inspect"><canvas id="pathCanvas" width="1024" height="1024" aria-label="两端用蓝圈标记的参考路径"></canvas></div>
+        <div id="pathKey" class="legend"></div>
+        <div class="row"><label class="sr" for="pathView">显示掩码</label><select id="pathView"><option value="pred">所选方法</option><option value="base">基础分割</option><option value="true">标注骨架</option></select><label><input type="checkbox" id="pathZoom" checked>放大路径</label><label><input type="checkbox" id="pathOverlay" checked>标注路径</label></div>
+      </div>
+      <div class="details">
+        <h3 id="pathEvent"></h3>
+        <p class="note break" id="pathInfo"></p>
+        <div class="box" style="margin:12px 0"><table id="pathValues" aria-label="路径指标"></table></div>
+        <p class="note" id="pathRule"></p>
+        <p class="caption" id="pathExplain" aria-live="polite"></p>
+        <p class="note break" style="margin-top:10px" id="pathRef"></p>
+        <div class="row" style="margin-top:10px"><a href="../results/cases/example_images.csv" download>逐图表</a><a href="../results/cases/example_paths.csv" download>双向路径表</a><a href="../results/cases/example_allocation.csv" download>预算记录</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="plots">
+    <div class="row subhead"><h2><span class="count">07</span>图表及绘图数据</h2><span class="note">保留解压后的文件夹结构即可离线访问</span></div>
+    <div id="atlas"></div>
+  </section>
+  <footer>结果源自本次训练与独立测量。均值区间反映随机种子变动。配对场景检验和多重比较校正详见 results/stats 中的 paired 系列表格。标注与数据划分详见 docs 目录。</footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const DATA=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+const unique=a=>[...new Set(a)], finite=Number.isFinite;
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const cn=new Intl.NumberFormat('zh-CN');
+const clip=(v,lo=0,hi=1)=>Math.min(hi,Math.max(lo,v));
+const label={iou:'IoU',dice:'Dice',precision:'精确率',recall:'召回率',cldice:'clDice',boundary_f1:'边界 F1',apls:'APLS',connected:'路径接通率',new_break:'新增断裂率',false_link:'虚假连接率',recovered:'断裂恢复率',new_false:'新增误连率',false_removed:'误连消除率',longest_gap:'最长缺口',length_error:'长度绝对误差',relative_length_error:'长度相对误差',fp:'误报像素 FP',fn:'漏检像素 FN',utility:'效用 U',micro_iou:'微平均 IoU',micro_connected:'路径接通率（汇总）',micro_false_link:'虚假连接率（汇总）'};
+const opposite=new Set(['new_break','false_link','new_false','longest_gap','length_error','relative_length_error','fp','fn','micro_false_link']);
+const unt=new Set(['fp','fn','length_error','longest_gap','utility']);
+const names={CRACK500_full:'CRACK500 原图',ALL:'六个正式测试集',ID:'域内合计',OOD:'外部合计',PaveCrack1300:'PaveCrack1300（补充）',bicubic:'双三次上采样',real:'Real-ESRGAN',swinir:'SwinIR-S',direct_lr:'低分辨率直接分割',learned_fusion:'学习式融合',crackpath:'CrackPath',union:'掩码并集',closing:'形态学闭运算',geometry:'几何接续',independent:'独立区域评分',pair:'双区域交互',no_state:'移除状态监督',no_I:'移除交互监督',matched:'等参数自消息',no_graph:'移除图网络',plain:'同时移除图与状态',separate:'联合优化前',random:'随机选择',budget:'CrackPath 决策',direct_gain:'直接收益回归',low_confidence:'低置信度',global_entropy:'全局熵',local_entropy:'局部熵',segformer:'SegFormer-B0',unet:'U-Net',unetpp:'U-Net++',deeplab:'DeepLabV3+',fpn:'FPN',geo:'CrackGeoFM',facs:'FACS-Net',cldice:'SegFormer + clDice',scnp:'SegFormer + SCNP',finetune:'恢复域微调',upper_hr:'高分辨率参考',crackpath50:'CrackPath 50%',crackpath100:'CrackPath 100%',exact_pair:'穷举双点打分',exact_multi:'穷举多点打分',ideal_singles:'真值 · 独立单点',ideal_edges:'真值 · 单点与建边',ideal_library:'真值 · 候选库最优',ideal_full:'真值 · 效用最优',ideal_iou:'真值 · IoU 最优',shared_standard:'共享分支 · 标准',shared_guard:'共享分支 · 风险损失',specialized_standard:'微调分支 · 标准',specialized_guard:'微调分支 · 风险损失',transfer_only:'仅替换恢复分支'};
+const levels={width:'宽度',length:'长度',gaps:'缺口',background:'背景',empty:'无裂缝',thin_le3:'≤3 px',medium_3_10:'3–10 px',wide_gt10:'>10 px',short_le250:'≤250 px',medium_250_650:'250–650 px',long_gt650:'>650 px',zero:'0 处','1_2':'1–2 处','3_plus':'≥3 处',low_le03:'边缘≤3%',mid_03_12:'边缘 3–12%',high_gt12:'边缘>12%'};
+Object.assign(names,{online:'在线执行',cached:'缓存重放',online_bs4:'推理批次 4',online_bs8:'推理批次 8',source_calibrated:'源验证校准',within_dataset_iso_fp:'逐库匹配（诊断）',
+risk025:'修正强度 0.25',risk065:'修正强度 0.65',risk125:'修正强度 1.25',tree_only:'额外树回归',context:'上下文与风险',context_no_risk:'上下文融合',graph_with_risk:'图网络与风险',
+filtered:'筛选几何接续',guarded:'严格筛选接续',geometry_after:'CrackPath 后接续',filtered_after:'CrackPath 后筛选',guarded_after:'CrackPath 后严格筛选',link_graph:'接续图网络',link_independent:'接续独立评分',
+plain_score:'基础特征 · 直接评分',local_score:'局部观测 · 直接评分',plain_counts:'基础特征 · 像素计数',local_counts:'局部观测 · 像素计数',local_single:'局部计数 · 独立区域',local_pair:'局部计数 · 双区域',local_then_geometry:'局部计数后接续'});
+Object.assign(names,{Masonry:'英国砌体裂缝','YTU-CrackIS':'YTU-CrackIS 实拍验证',expanded:'图修复加增补规则',expanded_no_graph:'只用增补规则',
+add_unlisted:'加候选外新增区域',only_listed:'只加候选内新增区域',only_unlisted:'只加候选外新增区域',regressed:'树模型直接回归',adjusted:'树模型风险修正',
+opt_outputs:'全预算输出',opt_crackpath:'原方案 · 选图策略',opt_expanded:'增补方案 · 选图策略',opt_native:'常规微调 · 全预算',opt_multi:'多尺度微调 · 全预算',
+opt_native_adapted:'常规微调 · 半预算',opt_native_expanded:'常规增补 · 半预算',opt_multi_adapted:'多尺度微调 · 半预算',opt_multi_expanded:'多尺度增补 · 半预算',
+adapted:'重新训练图与决策头',transferred:'迁移原图网络',adapted_budget:'专用决策头',adapted_direct_gain:'专用直接回归头',transferred_budget:'迁移原决策头'});
+Object.assign(names,{DamCrack:'DamCrack 大坝',opt_specialists:'四种训练组合与重训结果',opt_restoration:'重训模型 · 恢复策略',opt_dam_primary:'冻结主方案',opt_dam_multi:'多尺度双分支',opt_dam_complement:'新增恢复分支',graph:'图网络修复',guarded:'增补并保护锚点'});
+for(const [tag,label] of Object.entries({regular:'普通微调',appearance:'外观扰动',gaps:'局部缺口监督',both:'两因素合用'})){
+ for(const [op,mode] of Object.entries({real:'仅恢复',union:'并集',transferred:'原图网络'}))names[tag+'_'+op]=label+' · '+mode;
+}
+for(const [a,arm] of Object.entries({multi:'多尺度',native:'常规微调'})){
+ for(const [b,name] of Object.entries({bicubic:'双三次',real:'仅恢复',union:'并集',geometry:'几何接续',transferred:'迁移图',adapted:'重训图',expanded:'图与增补',expanded_no_graph:'仅增补'}))names[a+'_'+b]=arm+' · '+name;
+}
+for(const a of ['regular','appearance','gaps','both'])for(const b of ['real','union','transferred'])names['comp_'+a+'_'+b]='恢复分支 · '+names[a+'_'+b];
+names.comp_adapted='恢复分支 · 重训图';
+Object.assign(names,{opt_sensor_full:'原图尺寸 · ×4 分块',opt_sensor_native:'原生观测 · 128 分块',standard_bicubic:'整张缩放 · 双三次',standard_crackpath:'整张缩放 · CrackPath',standard_union:'整张缩放 · 并集',direct512:'原生观测 · 512 直接分割'});
+Object.assign(names,{guard_drop:'整块排除跨分量区',guard_forest:'仅保护分量',guard_expand:'图决策后保护锚点',fixed_expand:'图决策后固定匹配范围',guard_base:'基础分割后保护锚点',fixed_base:'基础分割后固定匹配范围'});
+const definitions={default:'原定义',at_anchor:'精确匹配',snap2:'匹配半径 2 px',snap6:'匹配半径 6 px',thin0:'覆盖不膨胀',thin1:'膨胀 1 px',wide3:'膨胀 3 px',cover50:'覆盖至少 50%',cover90:'覆盖至少 90%',cover100:'覆盖 100%',four_neighbors:'预测四邻域',two_pixels:'两个匹配像素不同',margin8:'负对间距 >8 px',margin12:'负对间距 >12 px',margin24:'负对间距 >24 px',strict:'组合收紧'};
+Object.assign(names,{route:'输入分支选择',val:'源验证 · 新增扰动',dev:'CFD 开发 · 新增扰动',
+  budget_crackpath:'预算头 · 图修复',budget_real:'预算头 · 仅恢复',budget_route:'预算头 · 输入分支选择',
+  direct_gain_crackpath:'直接回归 · 图修复',direct_gain_real:'直接回归 · 仅恢复',direct_gain_route:'直接回归 · 输入分支选择',
+  shift_rgb4:'独立噪声 SD 4',shift_rgb7:'独立噪声 SD 7',shift_rgb14:'独立噪声 SD 14',shift_gray10:'共用噪声 SD 10',
+  shift_correlated10:'相关噪声 SD 10',shift_poisson:'泊松计数',shift_jpeg75:'独立噪声 SD 10 加 JPEG 75'});
+function titleOf(k){
+ if(k.startsWith('definition_'))return definitions[k.slice(11)];
+ if(names[k])return names[k];
+ if(k.includes('|'))return k.split('|').map(x=>levels[x]||x).join(' · ');
+ if(k.includes('_zoom')){
+  const [kind,z]=k.split('_zoom');
+  return (kind==='sensor_grid'?'原生网格':'合成 ×4')+' · '+(z==='all'?'所有倍率':'拍摄 '+z+'×')
+ }
+ if(k.includes('_x')){
+  let [m,f,d,r]=k.split('_');
+  let tag={plain:['grid','noise_switch'].includes(page)?'仅降采样':'',noise:'噪声',blur:'模糊',dark:'低照度',motion:'运动模糊',compound:'复合退化',jpeg:'JPEG 压缩'}[d];
+  if(r==='swin')tag='SwinIR-S';
+  return (m==='segformer'?(tag||'主干'):(names[m]||m))+' ×'+f.slice(1);
+ }
+ return k;
+}
+function options(id,values,namer,desired){
+ let select=$(id),prev=select.value;
+ select.innerHTML=values.map(v=>'<option value="'+esc(v)+'">'+esc(namer(v))+'</option>').join('');
+ if(values.map(String).includes(String(desired)))select.value=desired;
+ else if(values.map(String).includes(prev))select.value=prev;
+}
+function unit(k,diff=false){return unt.has(k)?(k==='utility'?'':' px'):(diff?' 个百分点':'%')}
+function digits(k,diff=false){return k==='utility'?(diff?5:4):unt.has(k)?2:(diff?3:2)}
+function scale(k){return unt.has(k)?1:100}
+function fmt(value,k,signed=false,show=false){
+ if(!finite(value))return '—';
+ let n=value*scale(k),d=digits(k,signed);
+ if(Math.abs(n)<.5*10**(-d))n=0;
+ return (signed&&n>0?'+':'')+n.toFixed(d).replace('-','−')+(show?unit(k,signed):'');
+}
+function signClass(n,k){
+ if(!finite(n)||Math.abs(n)<.5e-9)return '';
+ return (n>0)!==opposite.has(k)?'good':'bad';
+}
+function stats(x){
+ let a=x.filter(finite),n=a.length;
+ if(!n)return {mean:null,lo:null,hi:null,sd:null,n:0};
+ let m=avg(a),sd=n>1?Math.sqrt(a.reduce((v,z)=>v+(z-m)**2,0)/(n-1)):null;
+ let h=n>1?sd*(n===2?12.706204736:4.30265273)/Math.sqrt(n):null;
+ return {mean:m,sd,n,lo:h===null?null:m-h,hi:h===null?null:m+h};
+}
+function paired(x,y){return x.map((v,i)=>finite(v)&&finite(y[i])?v-y[i]:null)}
+function collect(rows,key){
+ let i=DATA.metrics.indexOf(key)+9,out={};
+ for(let r of rows){
+  let method=r[3];if(!out[method])out[method]={name:method,samples:[],counts:[],support:[],values:DATA.seeds.map(()=>null)};
+  let a=out[method];a.values[DATA.seeds.indexOf(r[4])]=r[i];
+  a.samples.push(r[5]);a.counts.push(r[6]);a.support.push([r[7],r[8]]);
+ }
+ for(let a of Object.values(out))Object.assign(a,stats(a.values));
+ return out;
+}
+
+function kpis(){
+ const rows=DATA.pages.repair.entries.filter(r=>r[0]==='ALL');
+ let first=rows[0];
+ $('count').textContent=cn.format(first[5])+' 张图 · '+cn.format(first[6])+' 个场景组 · '+(DATA.preview?'内部预览，只含种子 3407':DATA.seeds.length+' 个种子');
+ let a='';
+ for(let k of ['iou','connected','false_link','utility']){
+  let v=collect(rows,k),cp=v.crackpath,b=v.bicubic,d=stats(paired(cp.values,b.values));
+  let tag=k==='utility'?'':k==='false_link'?' · 越低越好':' · 越高越好';
+  a+='<div class="kpi"><span>'+label[k]+tag+'</span><strong>'+fmt(cp.mean,k,false,true)+'</strong><small class="'+signClass(d.mean,k)+'">较基础分割 '+fmt(d.mean,k,true,true)+'</small></div>';
+ }
+ $('metrics').innerHTML=a;
+ $('intro').textContent='参照为同种子双三次上采样分割。接通率覆盖 '+cn.format(first[7])+' 张有正路径的图，误连率覆盖 '+cn.format(first[8])+' 张有负路径的图。无合格路径的图保留在像素指标中。CFD 仅用于开发，PaveCrack1300 单列。';
+}
+let page='repair',exportData=[];
+const defaults={grid:'bicubic',complement:'regular_transferred',dam:'bicubic',sensor:'bicubic',tolerance:'bicubic',guard:'crackpath',repair:'bicubic',segmentation:'segformer',policies:'random',factors:'S0G0D0',whole:'bicubic',strata:'bicubic',post_branch:'crackpath',observed:'crackpath',fp:'bicubic',uav:'bicubic',online:'cached',context:'crackpath',risk_sweep:'crackpath',gap_filter:'bicubic',dense_paths:'bicubic',exhaustive:'crackpath',support:'crackpath',confirm:'crackpath',scale:'bicubic'};
+const mainMethods=['graph','crackpath','budget','S1G1D1','crackpath100','specialized_standard','local_counts','expanded','adapted','adapted_budget'];
+function tabs(){
+ $('tabs').innerHTML='';
+ for(let [key,p] of Object.entries(DATA.pages)){
+  let b=document.createElement('button');b.textContent=p.name;b.setAttribute('aria-pressed',String(page===key));
+  b.onclick=()=>{page=key;tabs();controls(true)};$('tabs').append(b);
+ }
+}
+function controls(init=false){
+ if(init){
+  const visible=page==='tolerance'?keys.filter(k=>['connected','false_link','new_break','recovered','new_false','false_removed','micro_connected','micro_false_link'].includes(k)):keys;
+  options('metric',visible,k=>label[k]+(opposite.has(k)?' ↓':' ↑'),page==='dam'?'micro_iou':$('metric').value);
+ }
+ let r=DATA.pages[page].entries;
+ let dom=DATA.groups.filter(d=>r.some(a=>a[0]===d));
+ options('domain',dom,titleOf,dom.includes($('domain').value)?$('domain').value:dom[0]);
+ r=r.filter(a=>a[0]===$('domain').value);
+ const levels=unique(r.map(a=>a[1]));$('psub').hidden=levels.length===1&&levels[0]==='common';options('subset',levels,titleOf);
+ r=r.filter(a=>a[1]===$('subset').value);
+ let quotas=unique(r.map(a=>a[2])).sort((a,b)=>a-b);$('pquota').hidden=quotas.length===1||page==='sensor';
+ options('budget',quotas,v=>v+'%',init?(['post_branch','observed','guard','dam','complement','grid','noise_switch'].includes(page)?100:50):$('budget').value);
+ if(page!=='sensor')r=r.filter(a=>a[2]===Number($('budget').value));
+ $('pref').hidden=page==='transfer';
+ const ref=page==='noise_switch'?{0:'bicubic',100:'crackpath'}[$('budget').value]||'budget_crackpath':defaults[page];
+ options('reference',unique(r.map(a=>a[3])).filter(v=>!v.startsWith('ideal_')),titleOf,init?ref:$('reference').value);
+ render();
+}
+function plotRange(values){
+ let ok=values.filter(finite);
+ if(!ok.length)return [0,1];
+ let min=Math.min(...ok),max=Math.max(...ok),d=(max-min)||Math.abs(min)*.1||.01;
+ return [min-d*.07,max+d*.07];
+}
+function render(){
+ const ds=$('domain').value,k=$('metric').value,b=Number($('budget').value),f=$('subset').value;
+ const conf=DATA.pages[page],diff=page==='transfer';
+ let rows=conf.entries.filter(a=>a[0]===ds&&a[1]===f&&(page==='sensor'||a[2]===b));
+ let byMethod=collect(rows,k),data=Object.values(byMethod);
+ if(!data.length)return;
+ let controls=byMethod[$('reference').value];
+ let range=plotRange(data.flatMap(a=>[a.mean,a.lo,a.hi]).concat(diff?[0]:[]));
+ let pos=x=>100*clip((x-range[0])/(range[1]-range[0]));
+ let inverse=opposite.has(k);
+ if($('sort').value==='best')data.sort((a,b)=>{
+  let idealA=a.name.startsWith('ideal_'),idealB=b.name.startsWith('ideal_');
+  if(idealA!==idealB)return Number(idealA)-Number(idealB);
+  if(!finite(a.mean)||!finite(b.mean))return Number(!finite(a.mean))-Number(!finite(b.mean));
+  return (inverse?1:-1)*(a.mean-b.mean);
+ });
+ let n=unique(data.flatMap(a=>a.samples)),low=Math.min(...n),high=Math.max(...n);
+ let count=low===high?cn.format(low):cn.format(low)+'–'+cn.format(high);
+ $('compareText').textContent=titleOf(ds)+' · '+count+' 张图。'+conf.note;
+ let unitLabel=diff?(unt.has(k)?unit(k):'（百分点）'):unit(k);
+ let html='<thead><tr><th>'+(page==='transfer'?'输入条件':'方法')+'</th><th>'+(diff?'变化':'均值')+unitLabel+'</th><th class="chart"><div class="axis"><span>'+fmt(range[0],k,diff)+'</span><span>95% CI</span><span>'+fmt(range[1],k,diff)+'</span></div></th><th>标准差</th><th>95% 置信区间</th>';
+ if(!diff)html+='<th>较参照变化'+(unt.has(k)?unit(k):'（百分点）')+'</th>';
+ html+='<th>样本数</th></tr></thead><tbody>';
+ exportData=[['类别','范围','分层','预算百分比','方法','指标','参照','均值','标准差','区间下限','区间上限','差值','种子数',...DATA.seeds.map(s=>'seed_'+s)]];
+ for(let a of data){
+  let delta=diff?a:stats(paired(a.values,controls.values));
+  let isRef=!diff&&a.name===controls.name;
+  let value=fmt(a.mean,k,diff);
+  let color=mainMethods.includes(a.name)?'#007a70':a.name.startsWith('ideal_')?'#9b6115':isRef?'#365f9d':'#687e8a';
+  let status=isRef?'reference':mainMethods.includes(a.name)?'focus':a.name.startsWith('ideal_')?'oracle':'';
+  let marker=diff&&range[0]<0&&range[1]>0?'<em style="left:'+pos(0)+'%"></em>':'';
+  if(finite(a.lo))marker+='<i style="left:'+pos(a.lo)+'%;width:'+(pos(a.hi)-pos(a.lo))+'%"></i>';
+  if(finite(a.mean))marker+='<b style="left:'+pos(a.mean)+'%"></b>';
+  let tip=DATA.seeds.map((s,i)=>s+'　'+fmt(a.values[i],k,diff)).join('　/　');
+  let lohi=finite(a.lo)?fmt(a.lo,k,diff)+' 至 '+fmt(a.hi,k,diff):'—';
+  let size=unique(a.samples);
+  if(['connected','false_link'].includes(k))size=unique(a.support.map(t=>t[k==='connected'?0:1]));
+  let sizeText=cn.format(Math.min(...size))+(size.length>1?'–'+cn.format(Math.max(...size)):'');
+  html+='<tr class="'+status+'" title="'+esc(tip)+'"><td>'+esc(titleOf(a.name))+(isRef?'<span class="ref">参照</span>':'')+'</td><td class="'+(diff?signClass(a.mean,k):'')+'">'+value+'</td><td class="mark"><div class="linearea" style="color:'+color+'">'+marker+'</div></td><td>'+fmt(a.sd,k)+'</td><td>'+lohi+'</td>';
+  if(!diff)html+='<td class="'+signClass(delta.mean,k)+'">'+(isRef?'—':fmt(delta.mean,k,true))+'</td>';
+  html+='<td>'+sizeText+'</td></tr>';
+  exportData.push([conf.name,ds,f,((page==='whole'||page==='sensor')?(a.name==='crackpath50'?50:['bicubic','standard_bicubic','direct512'].includes(a.name)?0:100):['dam','grid'].includes(page)&&a.name==='bicubic'?0:b),a.name,k,diff?'bicubic':controls.name,a.mean,a.sd,a.lo,a.hi,delta.mean,a.n,...a.values]);
+ }
+ $('results').innerHTML=html+'</tbody>';
+ let note=label[k]+(inverse?' 越低越好。':' 越高越好。')+'点和横线为种子均值与 Student t 区间。下载 CSV 中的比例按 0 到 1 计。悬停查看各次结果。空值以“—”表示。';
+ if(!['connected','false_link'].includes(k))note+='样本数为该分层总图数，条件指标仅对可计算的图求均值。';
+ if(page==='exhaustive')note+='棕色各行只代表可达到的诊断值。';
+ if(diff)note+='每个种子先作差再计算区间。';
+ $('compareNote').textContent=note;
+ mixSetup(ds);
+}
+let mixScope='',mixWeight=null;
+function mixSetup(scope){
+ const rows=DATA.blank_mix.filter(r=>r.scope===scope);
+ $('mixPanel').hidden=page!=='transfer'||!rows.length;
+ if($('mixPanel').hidden){mixScope='';return}
+ if(mixScope!==scope){
+   mixScope=scope;mixWeight=null;
+   options('mixMethod',unique(rows.map(r=>r.setting)),titleOf,$('mixMethod').value||'unet_x4_plain_real');
+ }
+ mixDraw();
+}
+function mixDraw(){
+ if(!mixScope)return;
+ const code=$('mixMethod').value;
+ const d=DATA.blank_mix.filter(r=>r.scope===mixScope&&r.setting===code);
+ const {total,empty}=d[0],raw=empty/total,p=mixWeight===null?raw:mixWeight;
+ const calc=z=>stats(d.map(r=>(1-z)*r.positive+z*r.blank));
+ const v=calc(p),a=calc(0),b=calc(1);
+ const crossing=a.mean*b.mean<0?a.mean/(a.mean-b.mean):null;
+ const fmtPP=u=>fmt(u,'iou',true);
+ const percent=z=>(100*z).toFixed(2)+'%';
+ const added=d.reduce((k,r)=>k+r.added,0), removed=d.reduce((k,r)=>k+r.removed,0);
+ $('mixPct').value=p*100;
+ $('mixPct').setAttribute('aria-valuetext',percent(p));
+ $('mixShare').textContent=percent(p);
+ $('mixExplain').textContent=titleOf(mixScope)+'共 '+cn.format(total)+' 张图，其中 '+empty+' 张标注为空。这些图若预测全空，IoU 为 1，有误报则为 0。下方按两类图像占比重算 IoU 差，独立于上表的指标选择。';
+ $('mixScore').textContent=fmtPP(v.mean);$('mixScore').className=signClass(v.mean,'iou');
+ $('mixInterval').textContent='种子 95% 区间　'+fmtPP(v.lo)+' 至 '+fmtPP(v.hi);
+ $('mixDetail').textContent='有裂缝图和空白图分别变化 '+fmtPP(a.mean)+' 和 '+fmtPP(b.mean)+' 个百分点。三个种子合计，空白图新增误报 '+added+' 次，清零 '+removed+' 次。';
+ $('mixConclusion').textContent='原占比为 '+percent(raw)+'，对应均值差 '+fmtPP(calc(raw).mean)+' 个百分点。'+(crossing===null?'两个端点之间的均值差没有正负反转。':'按三种子均值线性重加权，差值在占比约 '+percent(crossing)+' 时变号。')+'空白样本全部来自 S2DS，推演只说明样本构成对分数的影响。';
+ const mobile=$('mixFigure').clientWidth<470,W=mobile?354:592,H=mobile?224:240,L=62,R=11,T=32,B=42;
+ let ends=[0,a.hi,a.lo,b.hi,b.lo];
+ let [lo,hi]=plotRange(ends),X=u=>L+(W-L-R)*u,Y=u=>H-B-(H-B-T)*(u-lo)/(hi-lo);
+ const xy=(x,y)=>X(x)+','+Y(y);
+ let graph='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="重加权后的逐图 IoU 变化及三种子置信区间" xmlns="http://www.w3.org/2000/svg"><g font-size="12" fill="#496572">';
+ graph+='<text x="3" y="16">变化，百分点</text><rect x="'+(W-105)+'" y="6" width="16" height="10" fill="#cfe8e5"/><text x="'+(W-83)+'" y="16">95% 区间</text>';
+ for(let i=0;i<5;i++){
+  let u=lo+(hi-lo)*i/4;
+  graph+='<path stroke="#e6eeef" d="M'+xy(0,u)+' L'+xy(1,u)+'"/><text text-anchor="end" x="'+(L-7)+'" y="'+(Y(u)+4)+'">'+(u*100).toFixed(hi-lo>.08?1:2).replace('-','−')+'</text>';
+  graph+='<text x="'+X(i/4)+'" y="'+(H-B+18)+'" text-anchor="'+(i===4?'end':'middle')+'">'+(i*25)+'%</text>';
+ }
+ let z=Array.from({length:101},(_,i)=>[i/100,calc(i/100)]);
+ let upper=z.map(([u,t])=>xy(u,t.hi)),lower=z.map(([u,t])=>xy(u,t.lo)).reverse();
+ graph+='<polygon fill="#cfe8e5" fill-opacity=".85" points="'+upper.concat(lower).join(' ')+'"/>';
+ graph+='<path stroke="#5c7280" stroke-dasharray="4 3" d="M'+xy(0,0)+' L'+xy(1,0)+'"/>';
+ graph+='<path stroke="#007a70" stroke-width="2.4" d="M'+xy(0,a.mean)+' L'+xy(1,b.mean)+'"/>';
+ if(crossing!==null)graph+='<circle cx="'+X(crossing)+'" cy="'+Y(0)+'" r="3.8" fill="white" stroke="#a24131" stroke-width="1.5"/>';
+ graph+='<path stroke="#163548" stroke-dasharray="3 3" d="M'+X(p)+','+T+' L'+X(p)+','+(H-B)+'"/><circle cx="'+X(p)+'" cy="'+Y(v.mean)+'" r="5.7" fill="#163548" stroke="white" stroke-width="1.5"/>';
+ graph+='<text text-anchor="middle" x="'+X(.5)+'" y="'+(H-4)+'">假设的空白图占比</text></g></svg>';
+ $('mixFigure').innerHTML=graph;
+}
+$('mixMethod').onchange=mixDraw;
+$('mixPct').oninput=()=>{mixWeight=+$('mixPct').value/100;mixDraw()};
+$('mixReset').onclick=()=>{mixWeight=null;mixDraw()};
+window.addEventListener('resize',()=>{if(mixScope)mixDraw()});
+function download(){
+ let csv=exportData.map(row=>row.map(v=>v===null?'':typeof v==='string'?'"'+v.replaceAll('"','""')+'"':String(v)).join(',')).join('\r\n');
+ let url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download='CrackPath_'+page+'_'+$('domain').value+'_'+$('metric').value+'_raw.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+}
+let isolate=null;
+const colors={budget:'#007970',direct_gain:'#a86520',global_entropy:'#365f9d',local_entropy:'#775b99',low_confidence:'#a24131',random:'#617581'};
+function curve(){
+ let ds=$('qd').value,key=$('qm').value;
+ let q=[0,25,50,75,100],series=[];
+ let v=q.map(n=>collect(DATA.pages.policies.entries.filter(r=>r[0]===ds&&r[2]===n),key));
+ let order=['random','low_confidence','global_entropy','local_entropy','direct_gain','budget'];
+ for(let m of order)series.push({m,values:v.map(t=>stats(paired(t[m].values,t.random.values)).mean)});
+ let [min,max]=plotRange(series.flatMap(a=>a.values).concat([0]));
+ let left=95,right=858,top=22,bot=233;
+ let x=i=>left+(right-left)*i/4,y=v=>bot-(bot-top)*clip((v-min)/(max-min));
+ let txt='<svg viewBox="0 0 912 284" role="img" aria-label="五档恢复预算的均值差曲线">';
+ for(let i=0;i<5;i++){
+  let v=min+(max-min)*i/4,py=y(v);
+  txt+='<path d="M'+left+' '+py+'H'+right+'" stroke="#dce6e8"/><text x="78" y="'+(py+4)+'" font-size="12" fill="#506977" text-anchor="end">'+fmt(v,key,true)+'</text>';
+  txt+='<text x="'+x(i)+'" y="256" font-size="13" fill="#425967" text-anchor="middle">'+q[i]+'%</text>';
+ }
+ txt+='<text x="477" y="279" font-size="12" fill="#506977" text-anchor="middle">恢复预算</text>';
+ for(let [j,s] of series.entries()){
+  let m=s.m,c=colors[m];
+  let d=s.values.map((v,i)=>finite(v)?((i&&finite(s.values[i-1])?'L':'M')+x(i)+' '+y(v)):'').join(' ');
+  txt+='<g opacity="'+(isolate&&isolate!==m?'.1':'1')+'"><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(m==='budget'?3:1.8)+'" stroke-dasharray="'+['5 5','9 3 2 3','3 2','6 3','10 4','none'][j]+'"/>';
+  for(let i=0;i<q.length;i++){
+   let z=s.values[i];if(!finite(z))continue;
+   txt+='<circle cx="'+x(i)+'" cy="'+y(z)+'" r="'+(m==='budget'?4.8:3.5)+'" stroke="white" fill="'+c+'"><title>'+titleOf(m)+' · '+q[i]+'%　'+fmt(z,key,true,true)+'</title></circle>';
+   if(isolate===m&&i>0&&i<q.length-1)txt+='<text x="'+x(i)+'" y="'+(y(z)-10)+'" font-weight="600" text-anchor="middle" font-size="12" fill="'+c+'">'+fmt(z,key,true)+'</text>';
+  }
+  txt+='</g>';
+ }
+ $('curve').innerHTML=txt+'</svg>';
+ let legend=$('legend');legend.replaceChildren();
+ for(let m of order){
+  let btn=document.createElement('button');
+  btn.style.borderLeft='5px solid '+colors[m];btn.setAttribute('aria-pressed',String(isolate===m));
+  btn.textContent=titleOf(m);btn.onclick=()=>{isolate=isolate===m?null:m;curve()};legend.append(btn);
+ }
+ let zx=isolate||'budget',z=series.find(a=>a.m===zx).values[2];
+ $('costNote').textContent=titleOf(ds)+' · '+label[key]+(unt.has(key)?unit(key):'（百分点）')+'　'+(finite(z)?'50% 预算时，'+titleOf(zx)+'相对随机选择的差值为 '+fmt(z,key,true,true)+'。':'此范围内缺少适用的路径。')+'同数量并不保证同耗时，等时间与等神经网络运算量的结果见 equal_cost_summary.csv。';
+}
+
+let current,bits=0,arrays,focusNode=0,labelXY=[];
+const tagNames={trace:'决策追踪',connect:'接通路径',break:'新建断裂',false:'新增误连',miss:'未修复的漏检'};
+function setCase(){
+ current=DATA.cases.find(a=>a.key===$('casepick').value);
+ let raw=atob(current.values);
+ arrays=new Float32Array(Uint8Array.from(raw,x=>x.charCodeAt(0)).buffer);
+ if(arrays.length!==9*current.plans)throw Error('区域数据长度异常');
+ $('caseNote').textContent=current.id+'　/　种子 '+current.seed+'。共有 '+current.positive_paths+' 条正路径和 '+current.negative_paths+' 条负路径。图中为模型掩码，未显示原始照片。';
+ focusNode=Math.max(0,current.sign.findIndex((v,j)=>current.cp&(1<<j)));
+ $('zoom').disabled=current.n===0;
+ setBits(current.cp);
+}
+function setBits(v){
+ if(!Number.isInteger(v)||v<0||v>=current.plans)return;
+ bits=v;draw();
+ $('nodeHeadline').textContent=current.n+' 个区域 · '+current.e+' 条图边 · '+cn.format(current.plans)+' 个组合';
+ $('regions').replaceChildren();$('plans').replaceChildren();
+ for(let j=0;j<current.n;j++){
+  let b=document.createElement('button'),check=Boolean(bits&(1<<j)),add=current.sign[j]>0;
+  b.className=add?'plus':'minus';b.textContent=(add?'+':'−')+(j+1);
+  b.title=(add?'添加':'删除')+' '+current.pixels[j].length+' 个像素，单点预测 ΔU '+fmt(current.node[j],'utility',true);
+  b.setAttribute('aria-pressed',String(check));b.setAttribute('aria-label',(add?'添加':'删除')+'区域 '+(j+1));b.onclick=()=>{focusNode=j;setBits(bits^(1<<j));$('regions').children[j].focus({preventScroll:true})};$('regions').append(b);
+ }
+ for(let [text,val] of [['基础分割',0],['独立评分',current.independent],['双点搜索',current.pair],['CrackPath',current.cp],['真值效用上界',current.best]]){
+  let b=document.createElement('button');b.textContent=text;b.setAttribute('aria-pressed',String(bits===val));b.onclick=()=>setBits(val);$('plans').append(b);
+ }
+ let chosen=current.sign.map((_,j)=>j+1).filter(j=>bits&(1<<(j-1)));
+ $('tagline').textContent='位掩码 '+bits+'　/　'+(chosen.length?'选中区域 '+chosen.join('、'):'当前无编辑')+'。同一选择会同时高亮。';
+ let fields=[['utility','效用 U',0],['iou','IoU',1],['connected','接通率',3],['false_link','误连率',4],['longest_gap','最长缺口',6],['fp','误报像素',7],['fn','漏检像素',8]];
+ let html='<thead><tr><th>指标</th><th>基础</th><th>当前</th><th>变化</th></tr></thead><tbody>';
+ for(let [k,lab,j] of fields){
+  let a=arrays[j],z=arrays[bits*9+j],ok=(j===0||a>=0&&z>=0);
+  const cell=(x,sign=false)=>!ok?'—':(k==='fp'||k==='fn')?(sign&&x>0?'+':'')+Math.round(x):fmt(x,k,sign,!sign);
+  html+='<tr><td>'+lab+'</td><td>'+cell(a)+'</td><td>'+cell(z)+'</td><td class="'+(ok?signClass(z-a,k):'')+'">'+cell(z-a,true)+'</td></tr>';
+ }
+ $('changes').innerHTML=html+'</tbody>';
+ let gain=arrays[bits*9]-arrays[0],single=chosen.reduce((s,j)=>s+arrays[(1<<(j-1))*9]-arrays[0],0);
+ $('message').textContent=current.n?'单点实测收益相加为 '+fmt(single,'utility',true)+'，组合实测收益为 '+fmt(gain,'utility',true)+'，差值为 '+fmt(gain-single,'utility',true)+'。差值包含各阶交互和非线性重叠效应。比例变化以百分点计。':'两次分割之间没有可用的候选区域，唯一的方案保留原结果。';
+}
+function draw(){
+ const ctx=$('image').getContext('2d'),d=ctx.createImageData(512,512);
+ let b=new Uint32Array(d.data.buffer);
+ b.fill(0xfff6f4f1);
+ for(let idx of current.base)b[idx]=0xff4a3c21;
+ for(let j=0;j<current.n;j++)if(bits&(1<<j)){
+  const color=current.sign[j]>0?0xff707a00:0xff3346b9;
+  for(let idx of current.pixels[j])b[idx]=color;
+ }
+ let ox=0,oy=0,side=512;
+ if(current.n&&$('zoom').value!=='all'){
+  let xx=current.position.map(q=>q[0]),yy=current.position.map(q=>q[1]),mx=(Math.max(...xx)+Math.min(...xx))/2,my=(Math.max(...yy)+Math.min(...yy))/2;
+  side=clip(Math.ceil(Math.max(Math.max(...xx)-Math.min(...xx),Math.max(...yy)-Math.min(...yy)))+60,128,512);
+  if($('zoom').value==='node'){side=128;[mx,my]=current.position[focusNode]}
+  ox=clip(Math.round(mx-side/2),0,512-side);oy=clip(Math.round(my-side/2),0,512-side);
+ }
+ let raw=document.createElement('canvas');raw.width=raw.height=512;raw.getContext('2d').putImageData(d,0,0);
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(raw,ox,oy,side,side,0,0,512,512);
+ let xy=current.position.map(([x,y])=>[(x-ox)*512/side,(y-oy)*512/side]);
+ let visible=([x,y])=>x>=0&&y>=0&&x<512&&y<512;
+ labelXY=xy.map(p=>p.slice());
+ const g=$('diagram').getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,512,512);
+ if(!$('showGraph').checked)return;
+ for(let k=0;k<22;k++)for(let i=0;i<xy.length;i++)if(visible(xy[i])){
+  let a=labelXY[i];
+  for(let j=0;j<i;j++)if(visible(xy[j])){
+   let b=labelXY[j],dx=a[0]-b[0],dy=a[1]-b[1],d=Math.hypot(dx,dy);
+   if(d>=22)continue;
+   let sx=d?(22-d)*dx/(2*d):10,sy=d?(22-d)*dy/(2*d):0;
+   a[0]+=sx;a[1]+=sy;b[0]-=sx;b[1]-=sy;
+  }
+  a[0]=clip(a[0],11,501);a[1]=clip(a[1],11,501);
+ }
+ for(let [a,b] of current.pairs){
+  g.beginPath();g.moveTo(...xy[a]);g.lineTo(...xy[b]);g.strokeStyle='rgba(64,97,117,.45)';g.lineWidth=.95;g.stroke();
+ }
+ const order=Array.from({length:current.n},(_,i)=>i).sort((a,b)=>Number(!!(bits&(1<<a)))-Number(!!(bits&(1<<b))));
+ for(let j of order){
+  if(!visible(xy[j]))continue;
+  const [x,y]=labelXY[j],on=Boolean(bits&(1<<j)),c=current.sign[j]>0?'#007a70':'#b94633';
+  g.beginPath();g.moveTo(...xy[j]);g.lineTo(x,y);g.strokeStyle=c;g.lineWidth=1;g.stroke();
+  g.beginPath();g.arc(x,y,on?9.2:7.4,0,Math.PI*2);g.fillStyle=on?c:'#ffffff';g.fill();g.strokeStyle=on?'#ffffff':c;g.lineWidth=1.4;g.stroke();
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle=on?'white':c;g.font='bold 10px Segoe UI, sans-serif';g.fillText(String(j+1),x,y+.4);
+ }
+}
+$('diagram').onclick=e=>{
+ let r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)*512/r.width,y=(e.clientY-r.top)*512/r.height;
+ let i=-1,dist=19;
+ for(let j=0;j<current.n;j++){
+  let a=labelXY[j],d=Math.hypot(a[0]-x,a[1]-y);
+  if(d<dist){i=j;dist=d;}
+ }
+ if(i>=0){focusNode=i;setBits(bits^(1<<i))}
+};
+function gallery(){
+ const titles={'00':'单图决策与路径状态','01':'恢复前后的状态转移','02':'基础分割与跨域比较','03':'恢复和区域修复','04':'五档预算与硬件成本','05':'跨条件迁移','06':'消融与模块组合','07':'分层分析','08':'成功与失败案例','09':'未标注实景的预测变化','10':'双点交互的路径证据','11':'整图工程与运行成本','12':'穷举诊断与交互分解','13':'同误报与同成本比较','14':'恢复分支和风险损失','15':'航拍原生分辨率与拍摄倍率','16':'状态预测与收益误差','17':'在线选择与离线重放','18':'风险控制与几何对照','19':'局部观测与像素计数','20':'候选覆盖和增补区域','21':'独立来源与场景敏感性','22':'多尺度训练与恢复适配','23':'三十种方案的同误报比较','24':'锚点匹配与路径判定的敏感性','25':'受约束的区域增补与误连','26':'单点、边与高阶交互的分解','27':'实拍照片的输入尺度复查'};
+ for(let name of DATA.plots){
+  if(!/^[a-zA-Z0-9_]+$/.test(name))continue;
+  let prefix='../results/plots/'+name,k=name.slice(0,2),t=titles[k]||name.replaceAll('_',' ');
+  let article=document.createElement('article');
+  article.innerHTML='<a href="'+prefix+'.png" target="_blank" rel="noopener"><img alt="'+t+'" loading="lazy" src="'+prefix+'.png"></a><h3>'+k+'　'+t+'</h3><div class="row"><a href="'+prefix+'.pdf">PDF</a><a href="'+prefix+'.svg">SVG</a><a href="'+prefix+'_source.csv">数据 CSV</a></div>';
+  $('atlas').append(article);
+ }
+}
+
+function benchInit(){
+ if(!DATA.performance?.length)return;
+ $('runtime').hidden=false;
+ $('benchAnchor').hidden=false;
+ options('benchType',unique(DATA.performance.map(a=>a.series)),v=>v==='online'?'在线真实恢复 · 五档配额':'完整流程 · 不同模型','online');
+ options('benchScore',['iou','dice','precision','recall','cldice','boundary_f1','apls','connected','false_link','utility','fp','fn','longest_gap'],v=>label[v]+(opposite.has(v)?' ↓':' ↑'),'iou');
+ $('benchType').onchange=benchOptions;
+ $('benchSize').onchange=benchDraw;
+ $('benchScore').onchange=benchDraw;
+ $('benchCost').onchange=()=>{$('benchLimit').value='';benchDraw()};
+ $('benchLimit').oninput=benchDraw;
+ benchOptions();
+}
+const unitsCost={ms:'耗时 (ms/图)',peak:'显存 (MiB)',flops:'计算量 (GFLOP)',params:'参数量 (M)'};
+const benchUnit={ms:'ms',peak:'MiB',flops:'GFLOP',params:'M'};
+function benchOptions(){
+ const online=$('benchType').value==='online';
+ options('benchSize',online?[4,8]:[1,4],v=>v,4);
+ options('benchCost',online?['ms','peak']:Object.keys(unitsCost),v=>unitsCost[v],'ms');
+ $('benchLimit').value='';
+ $('runtimeN').textContent=online?'逐数据集调用恢复器 · 4,502 张测试图':'同一验证输入计时 · 每个种子 128 张';
+ $('benchNote').textContent=online?'耗时和精度均来自在线运行，预算百分比按测试集分别取整。资源上限按三种子的平均值筛选。':'耗时采用同一组验证图测得，精度来自六个正式测试集的离线结果。高分辨率参考需要原尺寸输入，单列在表尾。';
+ benchDraw();
+}
+function benchDraw(){
+ let type=$('benchType').value,size=Number($('benchSize').value),metric=$('benchScore').value,cost=$('benchCost').value;
+ const maxVal=$('benchLimit').value.trim()===''?Infinity:Number($('benchLimit').value);
+ const ids=['ms','fps','peak','flops','params'];
+ const pick=DATA.performance.filter(t=>t.series===type&&t.bs===size);
+ const mode=type==='online';
+ let rows=unique(pick.map(t=>t.method)).map(tag=>{
+   let records=pick.filter(r=>r.method===tag),score=stats(records.map(z=>z[metric]));
+   let row={tag:tag,title:mode?tag.slice(6)+'% 恢复':titleOf(tag),score:score};
+   for (let k of ids)row[k]=stats(records.map(r=>r[k])).mean;
+   return row;
+ });
+ rows.sort((a,b)=>Number(a.tag==='upper_hr')-Number(b.tag==='upper_hr')||(mode?Number(a.tag.slice(6))-Number(b.tag.slice(6)):a[cost]-b[cost]));
+ let cols=mode?ids.slice(0,3):ids;
+ let contenders=rows.filter(t=>t[cost]<=maxVal&&finite(t.score.mean)&&t.tag!=='upper_hr');
+ let direction=opposite.has(metric)?-1:1;
+ contenders.sort((a,b)=>direction*(b.score.mean-a.score.mean)||a[cost]-b[cost]);
+ let best=contenders[0];
+ let text='<thead><tr><th>'+(mode?'恢复比例':'模型或方法')+'</th><th>'+esc(label[metric])+unit(metric)+'</th><th>种子 95% 区间</th>';
+ let headers={ms:'毫秒 / 图',peak:'显存 MiB',params:'参数 M',flops:'GFLOP',fps:'FPS'};
+ for (let id of cols)text+='<th>'+(id===cost?'↓ ':'')+headers[id]+'</th>';
+ text+='</tr></thead><tbody>';
+ for(let a of rows){
+   let active=a[cost]<=maxVal,chosen=a===best;
+   text+='<tr class="'+(!active?'dimmed':chosen?'focus':a.tag==='upper_hr'?'reference':'')+'"><td>'+esc(a.title)+'</td><td>'+fmt(a.score.mean,metric)+'</td><td>'+fmt(a.score.lo,metric)+' 至 '+fmt(a.score.hi,metric)+'</td>';
+   for (let id of cols)text+='<td class="'+(id===cost?'checkcost':'')+'">'+(finite(a[id])?a[id].toFixed(id==='peak'?1:2):'—')+'</td>';
+   text+='</tr>';
+ }
+ $('benchRows').innerHTML=text+'</tbody>';
+ $('benchVerdict').textContent=best?'在当前范围内，'+best.title+' 的'+label[metric]+'均值'+(direction<0?'最低':'最高')+'，为 '+fmt(best.score.mean,metric,false,true)+'。对应资源用量 '+best[cost].toFixed(2)+' '+benchUnit[cost]+'。该排序按观测均值计算，不代表差异显著。':'该上限内暂无符合条件的配置。可提高上限或清空输入框。';
+}
+
+const events=[['始终断裂','恢复接通','新增断裂','始终连通'],['保持分离','新增误连','消除误连','始终误连']];
+function routeInit(){
+ let count=DATA.trace.counts;
+ $('pathCount').textContent=count.cases+' 张图 · '+count.outputs+' 个方法输出 · '+cn.format(count.forward_expanded)+' 条参考路径记录';
+ options('pathCase',Object.keys(DATA.trace.cases),k=>tagNames[k]+' · '+DATA.trace.cases[k].ds,'connect');
+ $('pathCase').onchange=()=>routePrepare(false);
+ $('pathMethod').onchange=()=>routePrepare(true);
+ for(const el of ['pathRoute','pathView','pathZoom','pathOverlay'])$(el).onchange=routeDraw;
+ for(const [id,delta] of [['pathBack',-1],['pathNext',1]])$(id).onclick=()=>{
+  let s=$('pathRoute');s.selectedIndex=(s.selectedIndex+delta+s.length)%s.length;routeDraw();
+ };
+ routePrepare(false);
+}
+function routePrepare(keep){
+ const t=DATA.trace.cases[$('pathCase').value];
+ if(!keep)options('pathMethod',Object.keys(t.alias),titleOf,'crackpath');
+ let z=t.masks[t.alias[$('pathMethod').value]].data;
+ options('pathRoute',z.map((r,j)=>j),j=>'#'+j+'　'+(j<t.positive?'正':'负')+' · '+events[+(j>=t.positive)][z[j][0]],keep?$('pathRoute').value:t.focus);
+ routeDraw();
+}
+function routeDraw(){
+ const t=DATA.trace.cases[$('pathCase').value],m=$('pathMethod').value,i=Number($('pathRoute').value);
+ const key=t.alias[m],pred=t.masks[key],base=t.masks[t.alias.bicubic],a=base.data[i],b=pred.data[i];
+ const [s,e,len,neg]=t.routes[i],event=events[neg][b[0]],xy=j=>[j%512,Math.floor(j/512)];
+ const col=b[0]===1||b[0]===2?((b[0]===1)!==Boolean(neg)?'good':'bad'):'';
+ $('pathEvent').innerHTML='路径 #'+i+'　<span class="'+col+'">'+event+'</span>　'+Math.floor(b[0]/2)+' → '+b[1];
+ $('pathInfo').textContent=(neg?'负路径 · 两点直线间距 ':'正路径 · 标注骨架长度 ')+len.toFixed(2)+' px。A ('+xy(s).join(', ')+')，B ('+xy(e).join(', ')+')。';
+ const fields=[['锚点位于同一预测分量',5],['接通判定',1]];
+ if(!neg)fields.push(['路径覆盖率',2],['最长缺口 (px)',3],['缺口数',4],['预测骨架最短路 (px)',6],['该路径的 APLS 分数',7]);
+ const fmtField=(x,k)=>x<0?'—':k===5||k===1?(x?'是':'否'):k===2?(x*100).toFixed(2)+'%':k===4?String(x):x.toFixed(k===7?4:2);
+ let h='<thead><tr><th>观测量</th><th>基础</th><th>所选方法</th></tr></thead><tbody>';
+ for(const [title,k] of fields){
+  const change=(a[k]!==b[k]);
+  h+='<tr '+(change?'class="focus"':'')+'><td>'+title+'</td><td>'+fmtField(a[k],k)+'</td><td>'+fmtField(b[k],k)+'</td></tr>';
+ }
+ $('pathValues').innerHTML=h+'</tbody>';
+ $('pathRule').textContent=neg?'标注将两处裂缝分开。若两个锚点都匹配到同一个预测连通分量，记为误连。图中只标锚点，负路径不计算覆盖和缺口。':'正路径要求两端在 4 px 内匹配到同一预测连通分量，且标注骨架覆盖率达到 70%。覆盖按 2 px 椭圆膨胀计算。APLS 单独在骨架上比对长度。';
+ const reason=z=>neg?(z[1]?'错误相连':'保持分离'):z[1]?'满足两项接通条件':[z[5]?'':'两端未匹配到同一分量',z[2]>=.7?'':'覆盖率不足'].filter(Boolean).join('且');
+ $('pathExplain').textContent='基础分割'+reason(a)+'。'+titleOf(m)+reason(b)+'。'+(m!==key?'该输出与 '+titleOf(key)+' 的掩码相同，逐路径表共用一组记录。':'');
+ $('pathRef').textContent=t.id+'　/　种子 '+t.seed+'　/　key = '+key+'　/　direction = gt　/　route = '+i;
+ const view=$('pathView').value,overlay=$('pathOverlay').checked;
+ const data=atob(view==='true'?t.truth:view==='base'?base.mask:pred.mask);
+ const line=neg?[s,e]:t.coords[i],x=line.map(v=>v%512),y=line.map(v=>Math.floor(v/512));
+ const minX=Math.min(...x),maxX=Math.max(...x),minY=Math.min(...y),maxY=Math.max(...y);
+ const side=$('pathZoom').checked?clip(Math.max(maxX-minX,maxY-minY)+68,100,512):512;
+ const ox=clip(Math.floor((minX+maxX-side)/2),0,512-side),oy=clip(Math.floor((minY+maxY-side)/2),0,512-side);
+ const cx=$('pathCanvas').getContext('2d'),raw=document.createElement('canvas');
+ raw.width=raw.height=side;
+ const sub=raw.getContext('2d'),image=sub.createImageData(side,side),buf=new Uint32Array(image.data.buffer);
+ buf.fill(0xfff6f4f1);
+ const one=(bits,j)=>bits.charCodeAt(j>>3)&(1<<(j&7));
+ for(let dy=0;dy<side;dy++)for(let dx=0;dx<side;dx++)if(one(data,(oy+dy)*512+ox+dx))buf[dy*side+dx]=0xff4a3c21;
+ sub.putImageData(image,0,0);cx.setTransform(2,0,0,2,0,0);cx.imageSmoothingEnabled=false;cx.drawImage(raw,0,0,512,512);
+ const pt=j=>[((j%512)-ox+.5)*512/side,(Math.floor(j/512)-oy+.5)*512/side];
+ const labels=[['#213c4a',view==='true'?'标注骨架':view==='base'?'基础分割':'所选方法']];
+ if(overlay){
+  if(!neg){
+   const covered=atob((view==='base'?a:b)[8]);
+   labels.push(['#008875','已覆盖'],['#d46621','缺口']);
+   if(view==='true')labels[0][1]+=' · 按所选方法着色';
+   line.forEach((j,n)=>{
+    const [xx,yy]=pt(j),size=Math.max(2.9,512/side);
+    cx.fillStyle=one(covered,n)?'#008875':'#d46621';cx.fillRect(xx-size/2,yy-size/2,size+.1,size+.1);
+   });
+  }
+  labels.push(['#305ba3','锚点']);
+  for(const [j,tag,dir] of [[s,'A',-1],[e,'B',1]]){
+   const [xx,yy]=pt(j);
+   cx.beginPath();cx.arc(xx,yy,7.2,0,2*Math.PI);cx.strokeStyle='#ffffff';cx.lineWidth=4.6;cx.stroke();cx.strokeStyle='#305ba3';cx.lineWidth=2.2;cx.stroke();
+   let tx=clip(xx+dir*15,9,503),ty=clip(yy+dir*14,11,501);
+   cx.font='bold 15px Segoe UI, sans-serif';cx.textBaseline='middle';cx.textAlign='center';cx.strokeStyle='white';cx.lineWidth=3.4;cx.strokeText(tag,tx,ty);cx.fillStyle='#204687';cx.fillText(tag,tx,ty);
+  }
+ }
+ $('pathKey').innerHTML=labels.map(([color,lab])=>'<span><i style="background:'+color+'"></i>'+lab+'</span>').join('')+'<span>'+side+' × '+side+' px</span>';
+}
+
+const keys=DATA.metrics;
+options('metric',keys,k=>label[k]+(opposite.has(k)?' ↓':' ↑'),'iou');
+options('qm',keys,k=>label[k]+(opposite.has(k)?' ↓':' ↑'),'utility');
+options('qd',DATA.groups.filter(k=>DATA.pages.policies.entries.some(r=>r[0]===k)),titleOf,'ALL');
+for(let id of ['metric','sort','reference'])$(id).onchange=render;
+for(let id of ['budget','subset','domain'])$(id).onchange=()=>controls();
+for(let id of ['qd','qm'])$(id).onchange=curve;
+options('casepick',DATA.cases.map(t=>t.key),k=>tagNames[k]+' · '+DATA.cases.find(a=>a.key===k).ds,'trace');
+$('casepick').onchange=setCase;
+$('showGraph').onchange=draw;
+$('zoom').onchange=draw;
+$('export').onclick=download;
+kpis();tabs();controls(true);curve();benchInit();setCase();routeInit();gallery();
+</script>
+</body>
+</html>

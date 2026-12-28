@@ -1,0 +1,44 @@
+{
+  "title": "Additional paired study of missed cracks after the original analysis. Never replace the registered result.",
+  "reason": "The two fixed thresholded masks impose a hard support limit. Compare restoration-aware fine-tuning with and without appearance randomisation and supervision on difficult curve cells.",
+  "design": "2 x 2, three paired seeds, SegFormer-B0 after Real-ESRGAN only. Pre-branch, restoration model and all scene assignments stay fixed.",
+  "status": "Exploratory on every prior test domain, even if newly evaluated predictions were sealed.",
+  "seeds": [
+    3407,
+    42,
+    2026
+  ],
+  "order": [
+    "regular",
+    "appearance",
+    "gaps",
+    "both"
+  ],
+  "reuse": "regular = six-epoch finetune. Same initial model, training examples, learning rate multipliers, batches, control augmentations and validation for all four.",
+  "control": "SegFormer-B0. Hold pre-restoration model and its source-selected threshold t0 fixed. Keep source validation micro-IoU threshold t1 for each post model. Use the original two-segment LUT for the post map.",
+  "protocol": "No changes to frozen baselines, to the original learned graph or to its ranking scores and inference parameters. Report each combination. Recover the explicitly predicted scores and masks in the transfer setting. For the additional refit, recompute operation graphs and retrain graph, budget, joint and direct heads on a single added arm chosen on development only.",
+  "train": {
+    "epochs": 6,
+    "BS": 4,
+    "accumulate": 4,
+    "lr_multiplier": 0.3333333333333333,
+    "input": 512,
+    "style_rate": 0.65,
+    "aux_weight": 0.2,
+    "cell_width": 16
+  },
+  "selection": {
+    "eligible_augmented": [
+      "appearance",
+      "gaps",
+      "both"
+    ],
+    "reference": "regular",
+    "start": "same restored view on 2431 training images only",
+    "arms": "Each of 4 arms evaluated with post-only, union, unchanged graph and their own source thresholds. Selection averages the graph and union, with equal weights. No test result enters this choice.",
+    "rule": "For each arm and seed average 0.5 J + 0.5 U (per image) over its union and transferred graph, compare to regular. Subtract 0.30 max(0, F-Fregular) for any rise in false links and 0.25 max(0, FP-FPregular)/T with summed false and true foreground counts per domain. Pool 0.55 val and 0.45 CFD. Rank by seed mean less 0.2 sample SD. Refit best additional arm even when its gain is negative, label that case. Ties use listed order.",
+    "relative_thresholds": "All thresholds selected using the same source-only validation rule as the reference. No target-specific thresholds."
+  },
+  "additional_refit": "Graph 18, budget 12, joint 6, direct gain 12. Original released search. Exact pre/post, union, transferred and refit, 50% random, learned and direct selection. All prior domains reported as exploratory.",
+  "integrity": "Seal the evaluation scripts and checkpoints before any scoring on non-development data in this extension. Keep predictions, per-path records, all seed summaries, development scores and model selections."
+}

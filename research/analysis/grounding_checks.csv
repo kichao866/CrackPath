@@ -1,0 +1,15 @@
+cohort,sample,reason,status
+six,s42_027,common component,pass
+six,s42_037,common component,pass
+six,s42_068,common component,pass
+six,s42_069,common clique,pass
+six,s42_071,common component,pass
+six,s3407_005,common component,pass
+six,s3407_020,common component,pass
+six,s2026_010,common component,pass
+six,s2026_032,missing contact,pass
+six,s2026_034,common component,pass
+Pave,s3407_000,common component,pass
+Pave,s3407_001,common component,pass
+Pave,s2026_000,common component,pass
+Pave,s2026_001,common component,pass

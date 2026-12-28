@@ -1,0 +1,146 @@
+{
+  "method": "crackpath",
+  "reference": "bicubic",
+  "images": 4502,
+  "groups": 1536,
+  "registered_metrics": [
+    "iou",
+    "connected",
+    "new_break",
+    "false_link",
+    "utility"
+  ],
+  "records": [
+    {
+      "seed": 42,
+      "all_image_records": 101232,
+      "primary_method_records": 72032,
+      "path_stream_records": 2278750,
+      "primary_reference_paths": 103499,
+      "checked_allocations": 135060
+    },
+    {
+      "seed": 3407,
+      "all_image_records": 101232,
+      "primary_method_records": 72032,
+      "path_stream_records": 2156474,
+      "primary_reference_paths": 103499,
+      "checked_allocations": 135060
+    },
+    {
+      "seed": 2026,
+      "all_image_records": 101232,
+      "primary_method_records": 72032,
+      "path_stream_records": 2297202,
+      "primary_reference_paths": 103499,
+      "checked_allocations": 135060
+    }
+  ],
+  "holm_family": 120,
+  "differences": {
+    "iou": {
+      "delta": 0.0032323301871157637,
+      "seed_sd": 0.0009091444542971392,
+      "ci95": [
+        0.0009738901627672834,
+        0.005490770211464244
+      ],
+      "paired_seed_p": 0.025370924419102492,
+      "original_groups": 1536,
+      "independent_pratt_p": 1.775133266313388e-97,
+      "reported_pratt_p": 1.775133266e-97,
+      "holm": 1.792884599e-95
+    },
+    "connected": {
+      "delta": 0.014426680985835586,
+      "seed_sd": 0.0016813488629802329,
+      "ci95": [
+        0.01024997886869733,
+        0.018603383102973842
+      ],
+      "paired_seed_p": 0.0044970146745781925,
+      "original_groups": 1478,
+      "independent_pratt_p": 2.756782975082695e-103,
+      "reported_pratt_p": 2.756785364e-103,
+      "holm": 2.811921071e-101
+    },
+    "new_break": {
+      "delta": 0.0027244652299816814,
+      "seed_sd": 0.0010382614161641077,
+      "ci95": [
+        0.000145280891432795,
+        0.005303649568530568
+      ],
+      "paired_seed_p": 0.045155700003006616,
+      "original_groups": 828,
+      "independent_pratt_p": 7.249267706452511e-08,
+      "reported_pratt_p": 7.249267706e-08,
+      "holm": 4.567038655e-06
+    },
+    "false_link": {
+      "delta": 0.010455349249651242,
+      "seed_sd": 0.002140819608662375,
+      "ci95": [
+        0.0051372585257177875,
+        0.015773439973584696
+      ],
+      "paired_seed_p": 0.01368901797167621,
+      "original_groups": 1295,
+      "independent_pratt_p": 5.278510211357904e-37,
+      "reported_pratt_p": 5.278510211e-37,
+      "holm": 4.645088986e-35
+    },
+    "utility": {
+      "delta": 0.006127357632446172,
+      "seed_sd": 0.000630298519559529,
+      "ci95": [
+        0.004561609310347747,
+        0.007693105954544597
+      ],
+      "paired_seed_p": 0.003508605332385062,
+      "original_groups": 1536,
+      "independent_pratt_p": 2.556243559813894e-119,
+      "reported_pratt_p": 2.55624356e-119,
+      "holm": 2.735180609e-117
+    },
+    "dice": {
+      "delta": 0.004964552563882889,
+      "seed_sd": 0.001102112050441219,
+      "ci95": [
+        0.002226754456807032,
+        0.007702350670958745
+      ],
+      "paired_seed_p": 0.016033426884652036,
+      "original_groups": 1536,
+      "independent_pratt_p": 1.4414280438163378e-103,
+      "reported_pratt_p": 1.441428044e-103,
+      "holm": 1.484670885e-101
+    },
+    "cldice": {
+      "delta": 0.004930743644846439,
+      "seed_sd": 0.001265070329309034,
+      "ci95": [
+        0.0017881347317930656,
+        0.008073352557899812
+      ],
+      "paired_seed_p": 0.02124559026119155,
+      "original_groups": 1536,
+      "independent_pratt_p": 4.4662043779958234e-70,
+      "reported_pratt_p": 4.466204378e-70,
+      "holm": 4.198232115e-68
+    },
+    "apls": {
+      "delta": 0.004970278848022734,
+      "seed_sd": 0.0011531713953384676,
+      "ci95": [
+        0.00210564229675034,
+        0.00783491539929513
+      ],
+      "paired_seed_p": 0.017474463747967017,
+      "original_groups": 1479,
+      "independent_pratt_p": 1.3768077925267163e-23,
+      "reported_pratt_p": 1.376807793e-23,
+      "holm": 1.101446234e-21
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "Post-primary methodological extension after seeing the first common-component audit and the earlier studies. Concrete400 and LSU have been indexed but not evaluated. No adjustment of any earlier model or result.",
+  "question": "Can a reference-free constraint on the rendered mask enforce zero new breaks and zero new false links under both route definitions? How much overlap and recovery, if any, remain?",
+  "baseline": "Frozen uniform-grid x4, full restoration. Eight constrained outputs from the same archived predictions. No re-estimation of thresholds, no ground-truth information, no training and no use of label-dependent subset tables to select a change.",
+  "preserve": "Preserve each component label attached to every nearest anchor with the original 4-pixel radius and row-major tie rule, each component's complete radius-four disc dilation on the finite image, and inclusion of each component's original 5 by 5 elliptical dilation in the final one. The final foreground component labels must correspond one-to-one with the initial ones. This is a sufficient condition for retention of each linked positive route and invariance of each linked negative pair given either original or common-component matching. Any occupancy gain requires coverage, not an endpoint merge. No statement about unseen physical continuity, other metrics, original reference quality or changes to annotation and input.",
+  "algorithm": "Use only A and a proposed mask. For each new pixel require an existing nearest owner. All witnesses within radius 4 must previously touch that owner. Wherever the new pixel would defeat the original nearest match its owner must be the same. Grow from existing pixels, using FIFO traversal, keeping only contacts with the correct component and suppressing inter-component contacts. Then visit requested deletions in row-major order. Keep the deletion only if its surviving 8-neighbours form a single nonempty local group and all 4-disc, nearest and elliptical witnesses remain valid. Reverse proposal order in a fixed sensitivity arm. Always allow abstention. No checks depend on the input annotation.",
+  "arms": {
+    "protect_cp": "crackpath",
+    "protect_add": "crackpath additions only",
+    "protect_reverse": "crackpath in reverse order",
+    "protect_independent": "independent",
+    "protect_real": "real",
+    "protect_union": "union",
+    "protect_geometry": "geometry",
+    "protect_fill": "all pixels, proposals include every background location, no restoration needed"
+  },
+  "controls": [
+    "bicubic",
+    "real",
+    "union",
+    "geometry",
+    "independent",
+    "crackpath"
+  ],
+  "populations": "Original six separately and combined, ID, OOD, PaveCrack1300 separately, then Concrete400_validation, LSU_test and diagnostic Concrete400_train individually. Three seeds throughout. Extra-site results for this methodological extension are independent of test-time tuning. No reuse of masks from acquisition when choosing the rule.",
+  "measures": "Keep full original per-image, per-path and decision records and bitsets for loose and common links. Report changes, TP, FP, counts, proportions of images and edits retained, both connectivity rates, false links, recovered and broken paths and timings of the extra CPU filter alone. Verify the universal mask certificate independently at all grid points and against original and common scoring of every test path. Separately replay every filtered mask from source predictions without using truth.",
+  "statistics": "Primary directional target for protect_cp on each of the two additional strata is improved pooled IoU and at least one retained recovery with no new break or false-link event under either rule. No pooling of the two sites. Include all comparators regardless of outcome. Show image means and three-start Student intervals. For each scope test all eight filtered outputs against bicubic, and protect_cp versus each of its seven alternatives plus unmodified crackpath and union on image IoU, C, common C, W, common W, FP, FN, utility by two-sided paired group-mean sign flips, exact up to 16 groups, otherwise 19999 random draws plus observed, seed 281571. Holm within scope. Directional check is descriptive. Common and original counts include all negative pairs at the original distance range."
+}

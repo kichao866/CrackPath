@@ -1,0 +1,41 @@
+{
+  "shape": [
+    512,
+    512
+  ],
+  "seconds": 0.031070437282323837,
+  "required": 2,
+  "grid": "8 x 8. Index = floor(8*y/height)*8 + floor(8*x/width), origin top left",
+  "objective": "Cover all changed nearest links between distinct anchors, plus all losses of sample coverage",
+  "interpretation": "View both endpoints in the full frame. This is a referral map and does not assess physical continuity.",
+  "colours": "Warm background marks selected blocks, darker for forced. Dark lines retained, teal added, red deleted.",
+  "masks": {
+    "base": "26a2cc7cd346a2136ea168ded190c2b24e8189c03411136163a3eacbb1022650",
+    "proposed": "a32f5187f28c08c35a7946a80967e0ac83f950755d0e9eb9428ce2ca266734ba"
+  },
+  "sets": {
+    "selected": [
+      20,
+      28
+    ],
+    "links": [
+      20,
+      28
+    ],
+    "forced": [
+      20,
+      28
+    ],
+    "loss": [],
+    "changed": [
+      20,
+      28
+    ],
+    "margin": [
+      20,
+      28
+    ]
+  },
+  "naive_fails": false,
+  "margin_fails": false
+}

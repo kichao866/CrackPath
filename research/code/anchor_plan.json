@@ -1,0 +1,27 @@
+{
+  "experiment": "Post-primary diagnostics on the role of explicit image connectivity and coherent area estimates",
+  "status": "Exploratory. All three primary test results had been seen before this study. No replacement of the primary analysis.",
+  "rationale": "Exact search scarcely changes mean observed utility. Investigate observation and score estimation at identical candidate sets.",
+  "fits": [
+    3407,
+    42,
+    2026
+  ],
+  "arms": [
+    "plain_score",
+    "local_score",
+    "plain_counts",
+    "local_counts"
+  ],
+  "conditions": {
+    "plain": "Use the base descriptors and global counts, zero-centre local patches and component descriptors after standardization.",
+    "local": "Add paired probability and appearance patches and counterfactual anchor connectivity.",
+    "score": "Direct regression of total utility changes at all three orders.",
+    "counts": "Add a coherent predicted overlap contribution to each order, with learned residuals and the same losses."
+  },
+  "source_fit": "2431 training samples only, same graph labels and 512 grid as fixed primary",
+  "weights": "Common initialization and permutation within seed, 18 last-epoch fits with AdamW, effective batch 16, BF16, LR 0.0006 cosine to 0.000072, weight decay 0.01, clip 1",
+  "decision": "Original search, 0.30 set weight, no auxiliary penalty. No threshold or bias refit. 100 percent restoration. Also report 50 percent with frozen original pre-only ranking.",
+  "comparisons": "All four cells vs primary and bicubic. Factor effects with 3-seed CIs, paired parent tests and Holm within experiment and scope. Local-counts vs single and pair-only scores. Include a fixed geometry-after rule as an exploratory comparison only. Raw masks and path outcomes for every prediction.",
+  "check": "Verify contraction by literal pixel relabelling. Confirm area identity against measured FP, FN, Dice and IoU on every valid training/validation candidate and CFD. Seal code and all weights before testing."
+}

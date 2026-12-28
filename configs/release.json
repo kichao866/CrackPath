@@ -1,0 +1,256 @@
+{
+  "protocol": 2,
+  "reason": "Masked padded edges, auxiliary pixel and risk supervision, joint rank loss.",
+  "link_extension": {
+    "params": {
+      "mix": 0.3,
+      "l2": 0.0,
+      "sign": 0.0,
+      "edge_scale": 1.0,
+      "safety": 0.0
+    },
+    "exploratory": true,
+    "max_links": 5,
+    "controls": [
+      "geometry",
+      "geometry_after",
+      "link_independent",
+      "crackpath",
+      "bicubic"
+    ]
+  },
+  "gap_filter": {
+    "exploratory": true,
+    "thresholds": [
+      0.0,
+      0.2
+    ],
+    "where": [
+      "pre",
+      "after crackpath"
+    ],
+    "uses": "mask, input LR luminance, segmentation probability"
+  },
+  "date_utc": "2026-12-18 20:49:49",
+  "development": [
+    "source validation",
+    "CFD development"
+  ],
+  "inference_networks": [
+    "SegFormer-B0",
+    "Real-ESRGAN",
+    "GINEConv",
+    "BudgetNet"
+  ],
+  "heldout": [
+    "test",
+    "external"
+  ],
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "source_train": 2431,
+  "source_val": 408,
+  "cfd": 118,
+  "source_test": 1454,
+  "external_test": 3048,
+  "external_datasets": [
+    "SZCrack",
+    "SegCODEBRIM",
+    "UAV-CrackX"
+  ],
+  "supplemental": {
+    "PaveCrack1300": 1299
+  },
+  "official_UAV_CrackX_public_train": "external testing only",
+  "official_UAV_CrackX_val": "300 unlabelled inference images only",
+  "search": {
+    "mix": 0.3,
+    "l2": 0.0,
+    "sign": 0.0,
+    "edge_scale": 1.0,
+    "safety": 0.0
+  },
+  "gate": {
+    "key": 3,
+    "weights": [
+      0.0,
+      0.005,
+      0.002,
+      0.0
+    ],
+    "mean": 0.0018759897879207295,
+    "score": 0.0017619560122706522,
+    "source_val": 0.0010098767058402916,
+    "cfd_dev": 0.0038969203127750857
+  },
+  "endpoints": [
+    "IoU",
+    "Dice",
+    "clDice",
+    "APLS",
+    "positive path connection",
+    "new break",
+    "false link",
+    "utility"
+  ],
+  "report_groups": [
+    "per dataset",
+    "ID",
+    "OOD",
+    "ALL"
+  ],
+  "quotas": [
+    0,
+    25,
+    50,
+    75,
+    100
+  ],
+  "basis": "round half up per data set by priority",
+  "segmentation": [
+    "segformer",
+    "unet",
+    "unetpp",
+    "fpn",
+    "deeplab",
+    "cldice",
+    "scnp",
+    "geo",
+    "facs",
+    "upper_hr",
+    "finetune"
+  ],
+  "modifiers": [
+    "no_state",
+    "no_I",
+    "matched",
+    "no_graph",
+    "plain",
+    "separate"
+  ],
+  "transfers": [
+    "x1",
+    "x2",
+    "x8",
+    "blur",
+    "noise",
+    "jpeg",
+    "dark",
+    "motion",
+    "compound",
+    "swin",
+    "unet",
+    "fpn",
+    "unetpp",
+    "deeplab"
+  ],
+  "treatment": "paired regional selection vs bicubic at 100 percent; policy comparison at 25/50/75 percent",
+  "development_criteria": "0.65 delta utility, 0.25 delta IoU, 0.10 delta Dice, averaged 70% source validation and 30% CFD, penalty 0.2 across-seed sd",
+  "replay": {
+    "candidates": {
+      "joint": {
+        "key": 3,
+        "weights": [
+          0.0,
+          0.005,
+          0.002,
+          0.0
+        ],
+        "mean": 0.0018759897879207295,
+        "score": 0.0017619560122706522,
+        "source_val": 0.0010098767058402916,
+        "cfd_dev": 0.0038969203127750857
+      },
+      "replay": {
+        "key": 3,
+        "weights": [
+          0.0,
+          0.005,
+          0.002,
+          0.0
+        ],
+        "mean": 0.0020040160165641927,
+        "score": 0.0018921830884893382,
+        "source_val": 0.0012276540636423996,
+        "cfd_dev": 0.003815527240048377
+      }
+    },
+    "minimum_delta": 1e-05,
+    "non_decreasing_both_domains": true,
+    "adopt": false,
+    "evaluation": "joint source-val/CFD metric, three seeds at 25/50/75%, no held-out data"
+  },
+  "hashes": {
+    "runs/segformer/42/best.pt": "b8c8105ef5cd80b0478c32adc502ef2f5d796c388c12ac185ae223e6d453e989",
+    "runs/fusion/42/best.pt": "255e9318f1bc90893fbd07ddb5fc602796d93d00ad043ba53e890a224d9df424",
+    "runs/crackpath2/42/full/joint.pt": "519de9bcc1d7ec2a46ff3329a532117e15e65b13698ef4d3ca7df99862c8c36b",
+    "runs/crackpath2/42/full/direct.pt": "4a0aa7fb8dff5808ec6a9d5d915d297d7bd0f50dcdd3e995bc4118cd74a69097",
+    "runs/direct_lr/42/calibration.json": "5b81a12327691b8f125c247982d097df7c4622380e0bb42cb4130ad203d52d85",
+    "runs/segformer/3407/best.pt": "a60dc9116389b904d2265c3f24838b535366d21df1735b387be7ef035262db64",
+    "runs/fusion/3407/best.pt": "a26db0bbb67e03d17700d30286b1fb1d93ffd1b53f759289c1da8911f08bbdbd",
+    "runs/crackpath2/3407/full/joint.pt": "da4f96c0229e7c3cbaf492539fff85408396c3dcae7b7cdc9045788b2cb6b009",
+    "runs/crackpath2/3407/full/direct.pt": "b7159f3bad7d787d02dd0f63de9a96d20d5542f1c8d29d5bceb21a232f6972be",
+    "runs/direct_lr/3407/calibration.json": "edb4dbbf9c4b943075c1678d23d0f45d6abd3d1a45d752e3ee90e4ec2a40e962",
+    "runs/segformer/2026/best.pt": "91c3c65ac873b51c281b9c0f999ae909f5755335d1a22ac4418d799188c226ba",
+    "runs/fusion/2026/best.pt": "40c3d10e0d485cbace3b307bb1baba47d154ea23bc9febeef0631d7ced31c730",
+    "runs/crackpath2/2026/full/joint.pt": "0064d0816c7fd0f794429e428ef458e9ca8844a46728baec7c9bdd22242ee74c",
+    "runs/crackpath2/2026/full/direct.pt": "e1320b463e727425f06f646c215ad352f271ff3d74b457822af39849e0118a8a",
+    "runs/direct_lr/2026/calibration.json": "137ec981dd79d7525deeb2988eb4c19d337882982b801855d1ffa2b9e2202209",
+    "data/index/manifest.json": "f24c210eb610a5bc4b0aa5c44efc76a2b2dd50e7fd35b4d3ab4307782e816651",
+    "code/policy.py": "9e060c35b70fc3816ce84024ef2094765bec3eca9b1d093d58bfb301b5ebc7e3",
+    "code/crackpath.py": "6d2e3d5af6b2a319563c4ab59c26bc91f5fccbbe620cfcfd9ec59d08fac3163d",
+    "code/operations.py": "f7203f2b11166795cc6df8cc7edce6813ae59f783f61866aa4d8a1e95830a9ff",
+    "code/paths.cpp": "3e83266624baf42c5b63f703dfdcca065a213fd150bbe83fcaa3a955f3d385c1",
+    "code/common.py": "d1a683163e5cb2ef62d42c7bc0893c6c644795339bce9aaf4b1d2cefa8e96258",
+    "code/calibrate.py": "d9c527e3bcf0ba7f8a267553dedf665b1b5c210c90144fe54cce0a8ab3c35215",
+    "code/gate_selection.py": "3e0fdb751e3ac773b3fa392f5dbcaa3dd8654b2e320fa6aff5eba7ca45525d74",
+    "code/metrics.py": "5ddc26cfaa537b1dc656510b790cb6c2c1f00f143c7c84b181cf553554be6797",
+    "code/split_lock.json": "6578c0ceed82e9e413bf26a0bbc4259db9a0e5934f1cc84e2c8c6d868d461891",
+    "code/learn.py": "795a8c3cb1e3d8a658cd063fe7988ae1a53b7bf8cfdd80035881107762f3988a",
+    "code/decision_replay.py": "489236fac2dd85559f04a3f0298dd8f0239f0f0b8bfcbdfd0f54914f1fc3ecad",
+    "code/eval_graph.py": "fe34a8f49c0deced1958624ae43b1697a0d8d07267359eca50c7ffeab06e0b0c",
+    "code/budgets.py": "0a6fffa632663e5850980e5617daa61ef25baaea808895adf744332a025ceef4",
+    "runs/crackpath2/replay_choice.json": "7a54f8531c083a391fe74caec62850e4afaa7a7fcbf51bc004a555fb1848e79d",
+    "runs/crackpath2/gate.json": "f7264d2312cd4bcc20a35bcfee1a5e2b5ab0b2c323a0801468863784b51da30c",
+    "runs/crackpath2/search.json": "67c869302f5a32aa805925af5639c6dc46ff8d3e4301b0b56fe56a3abb61c4a5",
+    "runs/crackpath2/42/full/replay/direct.pt": "11785e2e5f3f225635b6b3479f88a5530cb4da4aff7089d50e5d7c304b165a64",
+    "runs/crackpath2/42/full/replay/budget.pt": "d4d8f04559bc078dd593348a81898e0ed45d6ff47bceba87d67151fc103d7d7f",
+    "runs/crackpath2/3407/full/replay/direct.pt": "898e9ce630bc117629d66b7b85e51f3c0e7668d74c72c321e10d5766e0747977",
+    "runs/crackpath2/3407/full/replay/budget.pt": "798145f1ee3ee966b951851f2e13e573f80a268d6cf3bb76d623b8b19a2621c6",
+    "runs/crackpath2/2026/full/replay/direct.pt": "e678a7aa2cde2209d56f636587277246c5fdf1c293486c74b8e37b09ca22b5ec",
+    "runs/crackpath2/2026/full/replay/budget.pt": "29e79a8bad9c64db3eb2b958382310fd1b1efe791d818750d7540c03677812a9",
+    "code/link_graph.py": "2489a07341b2c9ea243680951b8886b9de0bbeff8b1d82c349fb85fa2c854c68",
+    "code/link_evaluation.py": "70b8a39b0766aaa169b8447a6670de06a98bb881510650546cd5ae3230cb23ca",
+    "code/raw.py": "85947c91572f149c2408cebdae0347d1e2c0c212691bd5df60d6e3d39cc76b2a",
+    "runs/extension/decision.json": "dfa0165dfef1700886cf5c9d26c4bf25d53b1057674bbe5f4cc2e69055f0956b",
+    "code/analysis_plan.json": "4589eaaf05239fa0b0b052b1acfbb0220b183f29b5cf852fe6ef0b44a3762094",
+    "code/operation_trace.py": "9246f212559c8acadb9d6bfb7205efe48e221bcd93c400b303f1aad7025ce203",
+    "code/operation_review.py": "15b5bc87ef85bbb4bb2976eadbf210937a15e733dcbf96827706c1327a032192",
+    "code/operation_stats.py": "168c65dc37c387ed07aa6e876c234f939c8bb9aaa6d63c451d068cd0547bd06c",
+    "code/networks.py": "6aca215cb2a4c18513805fcfa7d7e82a9bd0b62a7444e969a9c5444a4dd28ac3",
+    "code/paired.py": "c00ecd7f32371ffad67f71a2832386d2bf4f4a4fb4315a4291e26995f4aa7967",
+    "code/baseline_eval.py": "0760ddfa8eb074bdebbe782f642f1912c2da315e050fe5a20e9fb16d1b234154",
+    "code/restore.py": "5fefc4e77dc717609998207bcbc4871bd8a175af81751bad32c6223dea28bf79",
+    "code/train.py": "76d06343306600418f32d0ded1b3a419055415c7c7ab98c67777894fbf19b6f5",
+    "code/deployment.py": "f68cc3589d39f094c347ac31f990ad50cf033b79d67c6ed3137c464e6abba721",
+    "code/protocol.py": "1cc745ec0fb0893075885c4a0fb92e7322a32daeff90893c50b9760d8687b760",
+    "code/cluster_stats.py": "7ead49ed5ea71e56d125840a3e0f5b3b289f8a36bcfbfeec699b9d75524f041b",
+    "code/schedule.py": "4ddfbbccad26c2db0d8aa3ba2e49ff305dfbc8c0ba5840eafdab4b32b642430f",
+    "code/whole.py": "1dc865fcda1c7f45c364f7d4c43cc51740ca78a4bbc610436806731e35206201",
+    "code/field.py": "d9a248e86cd1e6ed5760f554727f4f8a4b1247c00bc0fd3b28473c01de9b0890",
+    "code/uav_native.py": "4229d76cc3bf236d3d4ea09be68e40ef4fa279e5bf63066805d0d6518acfd2e3",
+    "code/iso_topology.py": "8bd47b61545a60156ccfd6aa677d0aa2c53f1d5076cd6bbd6fab94f18b5bc1b7",
+    "code/analysis_tables.py": "6b0cd0ae0365b01c01e2b3fd70fbc08906ca2fe242d6f4601e38a99381aa08cb",
+    "code/gap_filter.py": "9443d2474edef449956c8118dbcb10226d2434561ada075941c303e533a25383",
+    "code/gap_evaluation.py": "06e44c8b2c121f8d61226fcbb7287ac74e93785e74dc3a2a1d92cd839e7cd3c4",
+    "runs/gap_filter/42/trees.npz": "65dcb61e89b6ba1dd5c0f2e870f73321742237f2a3973364e49378c510341fd4",
+    "runs/gap_filter/3407/trees.npz": "604c3d00709927667fc31fc384fcf4bac31676f65f445405b207001c99c84260",
+    "runs/gap_filter/2026/trees.npz": "98b8129f530ff36394bccdd95c6772d33279ac37ccec7a21f68e5b0a610f2f7e",
+    "runs/extension/42/net/graph.pt": "dffa816097daadb5015a38c7c13bfa63a922e369a7663b804f40990b3215a7c8",
+    "runs/extension/3407/net/graph.pt": "a5487e5d43ff9ff023906cab10a5196f58d261f3fb6bf2c3369f866d9ac2b934",
+    "runs/extension/2026/net/graph.pt": "a0ed4765e06ebe30babc17c2bc0c0f5323a606fef3d66ec78896e360c0026623"
+  }
+}

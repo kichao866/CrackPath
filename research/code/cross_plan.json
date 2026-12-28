@@ -1,0 +1,57 @@
+{
+  "status": "Exploratory stacked prediction study. Earlier negative results of the matched refits, scoring and omission studies, and exact coverage fills are known. All earlier studies on the evaluation material retain their original status. No new holdout claimed here. This does not change the primary model or its comparisons.",
+  "question": "Does the downstream editor learn more transferable decisions when its training disagreements come from a segmenter that has never fitted the same scene? Compare the same three segmenters used on seen vs held-out groups, separately from changes to the decomposition of utility. Also compare both with the full-training segmenter. This is an ablation of the method of producing training examples, not target adaptation.",
+  "arms": [
+    "full",
+    "seen",
+    "held"
+  ],
+  "targets": [
+    "isolated",
+    "context"
+  ],
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "folds": "Group the same 2,431 training images into three deterministic folds. Split original scene groups within dataset by descending size with a stable digest tie-break, balancing the image counts within class of source dataset and in total. Never split a group or reuse a validation or test group. The model leaving out group fold f predicts it in held. In seen the model leaving out (f+1) mod 3 predicts it. Each segmenter therefore contributes both in-sample and out-of-sample predictions for a different subset. All use the same 408 source-validation images and no CFD training labels. Full takes the archived original full-training maps. Validation examples for training all downstream models are from the single archived full-training segmenter, as are all deployment, development and test pairs. Reuse the original per-image restore cost targets to exclude time variation across the supervised arms.",
+  "source_networks": "Original train.py, MiT-B0 image initialisation, seed and optimizer, 16 epochs on the assigned two folds, 512 grid at x4, unmodified Real-ESRGAN, highest pooled validation IoU and its probability cutoff from the 13..243 scan. Retain both thresholds and weights of all nine models. Apply a segmenter's cutoff to both its maps.",
+  "training": {
+    "epochs": [
+      18,
+      12,
+      6
+    ],
+    "rates": [
+      0.0006,
+      0.0006,
+      0.00015
+    ],
+    "stages": [
+      "graph",
+      "budget",
+      "joint"
+    ],
+    "optim": "AdamW",
+    "batch": 4,
+    "accumulation": 4,
+    "precision": "BF16 AMP",
+    "weight_decay": 0.01,
+    "clip": 1,
+    "cosine_min": 0.12,
+    "selection": "Same validation loss minus 3.5 times the realised mean gain for graph updates and minus twice the realised half-budget gain when applicable, as CP2. Match init order and sample order. Preserve the CP2 local search (mix 0.3, no extra penalties)."
+  },
+  "labels": "Use refit_labels.one. Execute all cases for all training and validation images to check ordinary interactions and compute context coefficients at p=0.25. For the full arm verify against the frozen primary graph tables. Fixed validation pairs, epochs, initial weights, example order, optimizer and choice rule across six training arms within a seed. Graph inputs derive only from the input image, its segmentation and restoration. Neither the fold id nor dataset identifier is a feature.",
+  "evaluate": "Use the same archived primary SegFormer and the same Real-ESRGAN for all methods. Generate standard predictions and keep full rows, masks, paths, searched actions, and allocation decisions. Repeat for all 6,327 original nontraining images and 852 previously seen extra evaluation images at 512 and x4. Keep each source separate and combine the primary groups only as ID, OOD and ALL. Include bicubic, union, primary CrackPath and the six fits. For each fit take the full-quota graph, independent actions and the 50 percent budget with its learned allocator. Half-quota decisions are counterfactual replays. Keep the original full graph threshold, local score configuration, and rank weights throughout. For evaluation plots keep transfer and within-domain results visible. Proxy costs remain uncalibrated for human inspection.",
+  "metrics": [
+    "iou",
+    "utility",
+    "connected",
+    "false_link",
+    "fp",
+    "fn"
+  ],
+  "contrasts": "For each target and each of the three actions (full, independent, half) compare held-seen, held-full, seen-full. For each training source and each action compare context-isolated. For the graph vs independent difference compare held vs seen per target. Also compare all six unrestricted graphs to each of the primary graph, union and bicubic. In total 47 contrasts x six metrics per scope. Use three paired seed differences, Student intervals with df=2, scene-grouped paired random sign tests, exact up to 16 groups, else 19,999 with common signs, fixed random seed 172932. Adjust Holm across 282 tests per scope. Availability fixed by reference for these metrics.",
+  "report": "The central contrast is held vs seen at full quota with the original isolated targets. Require gain in U and J and no reduction in C or increase in W for a directional success on ALL, ID and OOD separately. Also test whether the full-quota difference in U between graph and independent scores is positive and greater under held than seen. Describe the gap between the distribution of training and evaluation opportunities using average oracle gains, counts and transition rates. Do not select a new setting by inspecting the test data."
+}

@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CrackPath · 路径复核</title>
+<style>
+:root{color-scheme:light;--text:#172f34;--line:#d4dfdc;--muted:#526b6f;--teal:#00675c;--blue:#2763ac;--red:#b94029;--bg:#f4f6f3;--cream:#fff1d4;--warm:#8b5306;--soft:#e2f4ee;--paper:#fff;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--bg);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+nav,main,footer{max-width:1370px;margin:auto;padding:0 3vw}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+nav,nav div,.flex,.actions,.series,.choice,.key{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+nav{min-height:66px;justify-content:space-between}
+nav strong{font-size:22px;letter-spacing:-.03em}
+nav span,.quiet,.hint,footer,p{color:var(--muted)}
+nav span{border-left:1px solid var(--line);padding-left:13px;margin-left:5px}
+.grow{flex:1}
+.small,.hint,.key,small,footer{font-size:13px}
+button,select,input,textarea,.file,a{font:inherit;color:inherit}
+button,select,.file{cursor:pointer;background:#fff;border:1px solid #bdcdca;border-radius:7px;min-height:35px;padding:6px 12px;max-width:100%}
+button:not(:disabled):hover,.file:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+button:focus-visible,select:focus-visible,input:focus-visible,.file:focus-within,canvas:focus-visible{outline:3px solid #e59527;outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.42;cursor:default}
+nav button{font-size:14px;border:1px solid transparent}
+.file{position:relative;display:inline-flex;align-items:center;max-width:100%}
+.file input{width:1px;opacity:0;height:1px;position:absolute}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.25vw,33px);line-height:1.35;letter-spacing:-.02em}
+h2{font-size:18px}
+h3{font-size:15px}
+p+p{margin-top:8px}
+section{padding:22px 0 14px}
+.lead{margin:5px 0 17px;max-width:78em}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(330px,1fr);gap:16px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
+.stack{display:grid;gap:12px;min-width:0}
+.tools{padding:10px 14px;border-radius:var(--r);border:1px solid var(--line);background:white;margin:0 0 12px}
+.tools label,.tools button,.choice label,.choice button,.actions{font-size:14px}
+#loading{margin-top:6px;font-size:13px;min-height:1.6em;color:var(--muted);overflow-wrap:anywhere}
+#error,#warnings{color:var(--red);font-size:14px}
+#error:not(:empty),#warnings:not(:empty){padding:8px 0}
+#sceneName{font-weight:650;overflow-wrap:anywhere}
+#proof{border:1px solid var(--line);background:#fcfdfb;display:block;width:min(100%,72vh);aspect-ratio:1/1;margin:10px auto;touch-action:manipulation;cursor:crosshair}
+#detail{display:block;border:1px solid var(--line);max-width:270px;width:100%;height:auto;margin:10px auto}
+#sceneFoot{min-height:3em}
+.tag{display:inline-flex;gap:4px;align-items:center;font-size:13px;padding:3px 7px;background:var(--soft);color:var(--teal);border-radius:5px;overflow-wrap:anywhere}
+.tag.warn{color:var(--warm);background:var(--cream)}
+.key{gap:6px 14px}
+.key span{display:inline-flex;gap:6px;align-items:center}
+.key i{display:inline-block;width:14px;height:5px;background:currentColor;border-radius:1px}
+.key .area{width:12px;height:12px;background:#fbe3a6;border:1px solid #ae7019}
+.key .ring{background:#ffd24d;border:1.5px solid #21393c;width:10px;height:10px;border-radius:50%}
+.metrics{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px;margin:12px 0 6px}
+.metrics div{background:#f4f7f5;border-radius:7px;padding:9px}
+.metrics span{display:block;font-size:12px;color:var(--muted)}
+.metrics b{font-size:clamp(16px,1.7vw,24px)}
+#roi,#pairs,#queue{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+#roi,#queue{max-height:140px;overflow:auto}
+#roi button,#queue button{padding:4px 8px;font-size:14px;min-width:38px;min-height:32px}
+#roi .marked{border-style:dashed;border-color:var(--teal)}
+#roi .done{background:var(--soft);color:var(--text)}
+textarea{resize:vertical;width:100%;border:1px solid #b8cac7;border-radius:6px;padding:8px;min-height:64px}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details>div{margin:10px 0}
+label>span{font-size:13px;display:block;font-weight:600}
+label,input{min-width:0}
+input[type=file]{max-width:100%}
+input[type=range]{accent-color:var(--teal);min-width:120px;flex:1}
+input[type=checkbox]{accent-color:var(--teal)}
+select{min-width:0}
+#capOut{font-size:19px;min-width:4em;font-weight:650;color:var(--teal)}
+#trend{width:100%;display:block;height:310px;margin-top:8px}
+#cost .card{margin-bottom:14px}
+#summary{padding:9px 12px;border-left:3px solid var(--teal);background:#ecf6f2;margin-top:12px}
+#decision{max-width:100%}
+.scroll{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px;margin:10px 0}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{text-align:right;color:var(--muted);background:#f3f7f5;font-weight:550}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:#fff;font-weight:600}
+tbody tr:first-child td,tbody tr:first-child td:first-child{background:#e6f5ee}
+#cost .flex{gap:16px}
+#cost .actions{margin-top:10px}
+footer{padding:12px 3vw 30px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:930px){.grid{grid-template-columns:1fr}.stack{gap:10px}.card{padding:14px}#proof{max-width:620px}.tools{gap:9px}.tools>*{min-width:0}.tools .grow{display:none}}
+@media(max-width:600px){body{font-size:14px}nav{padding-top:9px;padding-bottom:9px}nav strong{font-size:19px}.card{padding:12px}#cost .flex{gap:10px}select,button,.file{padding:6px 9px;min-height:38px}.lead{margin-bottom:12px}#trend{height:280px}.metrics{gap:5px}.metrics div{padding:7px}section{padding-top:14px}.grid{gap:12px}input[type=range]{max-width:56vw}}
+@media print{body{background:white}.tools,nav button,footer,.actions,.hideprint{display:none!important}.card{break-inside:avoid}#proof{max-width:14cm}#detail{max-width:6cm}.grid{display:block}.scroll{overflow:visible}table{font-size:9px}td,th{padding:4px}}
+</style>
+</head>
+<body>
+<header><nav aria-label="工作区"><div><strong>CrackPath</strong><span>离线复核</span></div>
+<div><button id="tabScene" aria-pressed="true">逐图查看</button><button id="tabCost" aria-pressed="false">复核工作量</button></div></nav></header>
+<main>
+<noscript>请在支持 JavaScript 的浏览器中打开此离线文件。</noscript>
+<section id="scene">
+<h1>哪些连接需要复核？</h1>
+<p class="lead">先查看连接发生变化的端点，再沿整图核对可能的桥接位置。着色区给出需要查看的最少网格，未着色区域也可能存在原有误差。</p>
+<div class="tools">
+<div class="flex">
+<select id="example" aria-label="示例"><option value="0">SZCrack 1325 · 块内误连</option><option value="1">SZCrack 704 · 跨块误连</option><option value="2">合成示例 · 增加与删除</option><option value="3" hidden>本地文件</option></select>
+<label class="file">载入复核文件<input id="files" multiple type="file" accept=".png,.json,.csv"></label>
+<button id="custom">自选掩码</button><div class="grow"></div>
+<label class="file">载入记录<input id="import" type="file" accept=".json"></label>
+<button id="save" class="primary">导出记录</button>
+</div>
+<div id="pairForm" hidden><hr>
+<div class="flex">
+<label><span>原预测 · 二值 PNG</span><input id="oldFile" type="file" accept="image/png"></label>
+<label><span>修复后 · 二值 PNG</span><input id="newFile" type="file" accept="image/png"></label>
+<button id="compute" class="primary">计算最小复核区</button></div></div>
+<div id="loading" role="status"></div><div id="error" role="alert"></div>
+<details><summary>本地文件与适用条件</summary>
+<div class="small"><p>在同一文件夹中多选 inspection.py 导出的 before.png、after.png。可一并选择 review.json 和 blocks.csv，页面会重新计算掩码哈希、最小覆盖和关联边，并核对所选文件。也可以从“自选掩码”指定任意文件名。</p>
+<p>使用尺寸一致、无透明度的 8 位灰度 PNG，像素取 0/1 或 0/255。单幅上限 4,194,304 像素，任一边至多 16,384 像素。半径固定为图上的 4 像素。变更分辨率会改变物理尺度。网格编号从左上角 0 起，按行递增至 63。</p>
+<p>所有计算在当前浏览器内完成。页面不联网，不写入本地存储。切换文件前请主动导出记录，备注仅保存在导出的文件里。载入记录时需先打开同一对掩码。</p></div>
+</details>
+</div>
+<div class="grid" id="desk" hidden>
+<div class="card">
+<div class="flex"><h2 id="sceneName"></h2><div class="grow"></div><span class="tag" id="shape"></span></div>
+<div class="choice" style="margin-top:10px">
+<select id="display" aria-label="底图"><option value="diff">叠加差异</option><option value="old">原预测</option><option value="new">修复后</option><option value="truth">人工标注</option></select>
+<select id="overlay" aria-label="复核区"><option value="selected">最小复核区</option><option value="margin">编辑区外扩 4 像素</option><option value="changed">编辑所在块</option><option value="links">仅覆盖新增连接</option><option value="none">隐藏标记</option></select>
+<label><input id="grid" type="checkbox" checked> 网格</label>
+<label><input id="points" type="checkbox" checked> 端点</label>
+<label><input id="trace" type="checkbox" checked> 追踪路径</label>
+</div>
+<div class="choice hideprint" style="margin-top:8px">
+<label class="file">叠加实拍底图<input id="photo" type="file" accept="image/png,image/jpeg"></label>
+<button id="removePhoto" hidden>移除底图</button>
+<label id="opacity" hidden>掩码浓度 <input type="range" id="visibility" min="0" max="100" value="68"></label>
+<span class="hint" id="picStatus"></span>
+</div>
+<canvas width="1024" height="1024" tabindex="0" aria-label="掩码对照图，点击或使用方向键定位网格" id="proof"></canvas>
+<div class="key"><span><i style="color:#193236"></i>保留或单层</span><span><i style="color:#c24126"></i>增加</span><span><i style="color:#2763ac"></i>删除</span><span><i class="area"></i>当前标记区</span><span><i class="ring"></i>所选端点或位置</span><span><i style="color:#008374"></i>前景路径</span></div>
+<hr><p id="sceneFoot" class="small"></p><div class="actions"><button id="route">定位标注误连</button><button id="prev">上一待查块</button><button id="next">下一待查块</button><button id="toPng">导出叠加图</button></div>
+</div>
+<div class="stack">
+<div class="card">
+<div class="flex"><h2>最小复核区</h2><div class="grow"></div><span id="coverage" class="tag"></span></div>
+<div class="metrics"><div><span>需查看块数</span><b id="count"></b></div><div><span>增加像素</span><b id="adds"></b></div><div><span>删除像素</span><b id="dels"></b></div></div>
+<div class="small quiet" id="totals"></div>
+<div id="roi"></div><p class="hint">实线框为必选块，虚线框为本次最小解中的其他块。标记区至少覆盖每对变化端点的一端，以及所有失去覆盖的位置。</p>
+</div>
+<div class="card">
+<div class="flex"><h2 id="current"></h2><div class="grow"></div><span class="tag" id="priority"></span></div>
+<div class="small quiet" id="region"></div>
+<canvas id="detail" width="540" height="540" aria-label="局部放大"></canvas>
+<p id="relation" class="small"></p><div id="pairs"><select id="witness" aria-label="查看块间关系"></select><button id="swap">看另一端</button></div>
+<p id="chain" class="small"></p><p class="hint">每类块对仅展示一组像素作为例证。两点之间的虚线仅用于定位。绿线沿匹配前景追踪一条步数最少的路径，红点指示途经的修改像素。连接判定采用八邻域和半径 4 内最近分量，覆盖判定采用 5 × 5 椭圆核。</p>
+<hr><div class="flex"><h3>人工复核</h3><div class="grow"></div><span class="tag" id="progress"></span></div>
+<div class="actions"><select id="decision" aria-label="人工记录"><option value="pending">待查看</option><option value="agree">支持修改</option><option value="reject">建议保留原预测</option><option value="uncertain">需现场核查</option></select></div>
+<label><span style="margin:8px 0 4px">当前块备注</span><textarea id="memo" maxlength="2048" placeholder="记录证据和待查事项"></textarea></label>
+<div id="warnings" role="alert"></div>
+</div>
+</div>
+</div>
+</section>
+<section id="cost" hidden>
+<h1>每张图最多查看多少块？</h1>
+<p class="lead">按每张图允许的上限筛选修复建议。超出上限时沿用原预测。零块也可能接受修改。这里重放已经算好的建议，无法据此推断节省的推理时间或人工工时。</p>
+<div class="card">
+<div class="flex"><label><span>数据范围</span><select id="domain"></select></label>
+<label><span>对照</span><select id="rival"></select></label><label><span>纵轴</span><select id="metric"></select></label></div>
+<hr><div class="flex"><label for="limit">单图上限</label><input id="limit" type="range" min="0" max="64" step="1" value="4"><output id="capOut" for="limit"></output>
+<div class="actions" style="margin:0" id="preset"></div></div>
+<div id="summary"></div>
+<canvas id="trend" aria-label="三种子均值随上限的变化，图下列出当前数据"></canvas>
+<div class="key" id="trendKey"></div>
+</div>
+<div class="card"><div class="flex"><h2>各方法的实际用量与效果</h2><div class="grow"></div><button id="csv">导出 65 档均值</button></div>
+<div class="scroll"><table id="matrix"><thead></thead><tbody></tbody></table></div>
+<p class="hint">横向滚动可查看全部指标。列“接受”含无需复核的建议，“有标记图”为至少查看一块的帧占比。FP 与 FN 为每图像素均值。事件列为全组累计次数的三种子均值。无合格路径以横线表示。后两行使用保持保护条件的过滤方案。</p>
+</div>
+<div class="card"><h2>如何解读</h2>
+<p>每个数据点为三个随机种子在同一批图像上的均值。测试六集合并时按图像计算，未把三个预测当成独立样本。两条曲线使用相同的每图上限，实际总工作量可以不同。</p>
+<p>匹配期望总块数、匹配期望图片数，以及优先接纳少量标记块的结果见 results/stats/workload_matched.csv 和 workload_effects.csv。它们来自事后分析。这里的计数反映屏幕上的复核区域，无法替代实地核验。</p></div>
+</section>
+</main>
+<footer>CrackPath · 研究用工具。示例选自 SZCrack 中外扩法漏标的两次误连。所有标记均由预测生成，示例标注仅用于事后核验。系统无法判断结构安全。</footer>
+<script type="application/json" id="archive">@@ARCHIVE@@</script>
+<script id="engine">
+"use strict";
+/* Stand-alone browser implementation. Foreground components use 8 neighbours.
+   One witness is kept per changed block pair and per block with lost coverage. */
+function findChanges(a,b,w,h){
+  const n=w*h;
+  if(!Number.isSafeInteger(n)||w<1||h<1||n>4194304||n!==a.length||n!==b.length)throw Error("掩码尺寸无效");
+  const every=Array.from({length:64},(_,i)=>i),bit=every.map(i=>1n<<BigInt(i));
+  const list=z=>every.filter(i=>Boolean(z&bit[i]));
+  const board=new Uint8Array(n),disc=[],ellipse=[];
+  for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++){
+    const d=x*x+y*y;
+    if(d<=16)disc.push([d,y,x,y*w+x]);
+    if(Math.abs(x)<=2&&(Math.abs(y)<2||Math.abs(y)===2&&!x))ellipse.push([d,y,x,y*w+x]);
+  }
+  disc.sort((u,v)=>u[0]-v[0]||u[1]-v[1]||u[2]-v[2]);
+  function closest(arr,p,x,y,area){
+    const middle=x>=4&&y>=4&&x<w-4&&y<h-4;
+    for(let j=0;j<area.length;j++){
+      const u=area[j];
+      if(!middle&&(x+u[2]<0||x+u[2]>=w||y+u[1]<0||y+u[1]>=h))continue;
+      if(arr[p+u[3]])return arr[p+u[3]];
+    }
+    return 0;
+  }
+  const stack=new Int32Array(n);
+  function labels(mask){
+    const cc=new Int32Array(n);
+    let count=0;
+    for(let j=0;j<n;j++){
+      if(!mask[j]||cc[j])continue;
+      cc[j]=++count;
+      let m=1;stack[0]=j;
+      while(m){
+        const p=stack[--m],x=p%w,y=(p-x)/w;
+        for(let v=Math.max(0,y-1);v<=Math.min(h-1,y+1);v++){
+          for(let r=v*w+Math.max(0,x-1),end=v*w+Math.min(w-1,x+1);r<=end;r++){
+            if(!mask[r]||cc[r])continue;
+            cc[r]=count;stack[m++]=r;
+          }
+        }
+      }
+    }
+    const owners=new Int32Array(n);
+    for(let p=0;p<n;p++)owners[p]=cc[p]||closest(cc,p,p%w,Math.floor(p/w),disc);
+    return [count,owners];
+  }
+  const [ka,old]=labels(a),[kb,now]=labels(b);
+  let changed=0n,margin=0n,loss=0n,added=0,deleted=0,prior=0;
+  const delta=new Uint8Array(n),lost=Array(64).fill(-1);
+  for(let p=0;p<n;p++){
+    const x=p%w,y=(p-x)/w;
+    if(a[p]>1||b[p]>1)throw Error("掩码只能包含 0 与 1");
+    const j=Math.floor(y*8/h)*8+Math.floor(x*8/w);board[p]=j;
+    prior+=a[p];
+    if(a[p]!==b[p]){
+      changed|=bit[j];delta[p]=1;
+      if(a[p])deleted++;else added++;
+    }
+    if(lost[j]===-1&&closest(a,p,x,y,ellipse)&&!closest(b,p,x,y,ellipse)){
+      loss|=bit[j];lost[j]=p;
+    }
+  }
+  for(let p=0;p<n;p++)if(closest(delta,p,p%w,Math.floor(p/w),disc))margin|=bit[board[p]];
+  function compare(left,right,count){
+    const top=new Int32Array(count+1).fill(-1);
+    for(let p=n-1;p>=0;p--){
+      if(!left[p])continue;
+      stack[p]=top[left[p]];top[left[p]]=p;
+    }
+    const g=every.map(()=>0n),examples=[],first=new Int32Array(64).fill(-1),second=new Int32Array(64).fill(-1),active=[];
+    for(let id=1;id<=count;id++){
+      // For a fixed left component, two representatives suffice per block.
+      // They must disagree on the right, or be distinct and both unmatched.
+      for(let p=top[id];p>=0;p=stack[p]){
+        const i=board[p];
+        if(first[i]===-1){first[i]=p;active.push(i)}
+        else if(second[i]===-1&&(!right[p]||right[p]!==right[first[i]]))second[i]=p;
+      }
+      for(const i of active)for(const j of active){
+        if(i>j||g[i]&bit[j])continue;
+        let p=first[i],q=first[j];
+        if(i===j)q=second[i];
+        else if(right[p]&&right[p]===right[q]){
+          if(second[i]!==-1)p=second[i];else q=second[j];
+        }
+        if(p===-1||q===-1)continue;
+        if(p===q||!left[p]||left[p]!==left[q]||right[p]&&right[p]===right[q])throw Error("关系校验失败");
+        g[i]|=bit[j];g[j]|=bit[i];examples.push([i,j,p,q]);
+      }
+      for(const i of active){first[i]=-1;second[i]=-1}
+      active.length=0;
+    }
+    return [g,examples.sort((x,y)=>x[0]-y[0]||x[1]-y[1])];
+  }
+  const [plus,newLinks]=compare(now,old,kb),[minus,broken]=compare(old,now,ka);
+  const graph=every.map(i=>plus[i]|minus[i]);
+  const forced=every.reduce((z,i)=>z|(graph[i]&bit[i]),loss);
+  const pop=z=>{let k=0;while(z){k++;z&=z-1n}return k};
+  function solve(g,must){
+    const cache=new Map();
+    for(const i of every)must|=g[i]&bit[i];
+    function search(mask){
+      if(cache.has(mask))return cache.get(mask);
+      let v=-1,live=0n,degree=0;
+      for(const i of every){
+        if(!(mask&bit[i]))continue;
+        const k=pop(mask&g[i]);
+        if(k>degree){v=i;degree=k}
+        if(k)live|=bit[i];
+      }
+      if(!live)return 0n;
+      if(mask!==live)return search(live);
+      let seen=bit[v],old;
+      do{
+        old=seen;
+        for(const i of every)if(seen&bit[i])seen|=mask&g[i];
+      }while(old!==seen);
+      let best;
+      if(seen!==mask)best=search(seen)|search(mask^seen);
+      else{
+        const neighbours=g[v]&mask;
+        const x=bit[v]|search(mask^bit[v]);
+        const y=neighbours|search(mask^(bit[v]|neighbours));
+        best=pop(x)<pop(y)||pop(x)===pop(y)&&x<y?x:y;
+      }
+      cache.set(mask,best);return best;
+    }
+    const selected=must|search(((1n<<64n)-1n)^must);
+    if(every.some(i=>!(selected&bit[i])&&(g[i]&~selected)))throw Error("覆盖检验失败");
+    return selected;
+  }
+  const selected=solve(graph,forced),links=solve(plus,0n);
+  const fails=z=>Boolean(loss&~z)||every.some(i=>!(z&bit[i])&&(graph[i]&~z));
+  if(fails(selected))throw Error("覆盖校验失败");
+  return {shape:[h,w],components:[ka,kb],added,deleted,prior,required:pop(selected),lost,
+    sets:{selected:list(selected),links:list(links),forced:list(forced),loss:list(loss),changed:list(changed),margin:list(margin)},
+    naive_fails:fails(changed),margin_fails:fails(margin),newLinks,broken};
+}
+
+// A pixel path witnesses a shared nearest label. Only the linked mask is traced.
+function traceRoute(a,b,w,h,xy,after){
+  const n=w*h,mask=after?b:a;
+  function near([x,y]){
+    let best=17,p=-1;
+    for(let v=Math.max(0,y-4);v<=Math.min(h-1,y+4);v++){
+      for(let u=Math.max(0,x-4);u<=Math.min(w-1,x+4);u++){
+        const d=(u-x)**2+(v-y)**2;
+        if(d<best&&mask[v*w+u]){best=d;p=v*w+u}
+      }
+    }
+    if(p<0)throw Error("所选位置没有匹配分量");
+    return p;
+  }
+  const [s,t]=xy.map(near);
+  const pred=new Int32Array(n).fill(-1),q=new Int32Array(n);
+  q[0]=s;pred[s]=s;
+  let j=0,m=1;
+  while(j<m&&pred[t]===-1){
+    const p=q[j++],x=p%w,y=(p-x)/w;
+    for(let v=Math.max(0,y-1);v<=Math.min(h-1,y+1);v++){
+      for(let u=Math.max(0,x-1);u<=Math.min(w-1,x+1);u++){
+        const z=v*w+u;
+        if(pred[z]===-1&&mask[z]){pred[z]=p;q[m++]=z}
+      }
+    }
+  }
+  if(pred[t]===-1)throw Error("端点路径验证失败");
+  const positions=[],edits=[],blocks=new Set();
+  for(let p=t;;p=pred[p]){
+    positions.push(p);
+    if(a[p]!==b[p]){
+      blocks.add(Math.floor(Math.floor(p/w)*8/h)*8+Math.floor(p%w*8/w));
+      edits.push(p);
+    }
+    if(p===s)break;
+  }
+  return {after,positions:positions.reverse(),edits:edits.reverse(),blocks:Array.from(blocks).sort((u,v)=>u-v)};
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),put=(id,s)=>{$(id).textContent=s};
+const D=JSON.parse($('archive').textContent);
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const check=(v,s)=>{if(!v)throw Error(s||'文件校验失败')};
+const on=(id,event,func)=>$(id).addEventListener(event,func);
+const btn=(parent,text,fn,cls='')=>{let b=document.createElement('button');b.textContent=text;b.className=cls;b.onclick=fn;$(parent).append(b);return b};
+const opt=(id,name,value)=>$(id).add(new Option(name,value));
+const list=(n=64)=>Array.from({length:n},(_,i)=>i);
+const tag=(id,text,warn)=>{put(id,text);$(id).classList.toggle('warn',!!warn)};
+const statuses=['pending','agree','reject','uncertain'];
+const val=id=>$(id).value,mark=id=>$(id).checked;
+const show=(id,flag)=>{$(id).hidden=!flag};
+const sizes=(j,w,h)=>[Math.ceil(j%8*w/8),Math.ceil(Math.floor(j/8)*h/8),Math.ceil((j%8+1)*w/8),Math.ceil((Math.floor(j/8)+1)*h/8)];
+const hash=async x=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',x)),n=>n.toString(16).padStart(2,'0')).join('');
+const download=(name,blob)=>{
+  const url=URL.createObjectURL(blob),link=document.createElement('a');
+  link.download=name;link.href=url;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+function packed(s){
+  const raw=atob(s),data=new Uint8Array(raw.length*8);
+  for(let j=0;j<data.length;j++)data[j]=raw.charCodeAt(j>>3)>>(j%8)&1;
+  return data;
+}
+function example(which){
+  if(which<2){
+    const c=D.cases[which];
+    return {name:'SZCrack '+c.id.split('_').pop()+' · 种子 '+c.seed,w:512,h:512,pair:c.bits.map(packed),sample:c};
+  }
+  const a=new Uint8Array(512*512);
+  for(let i=0;i<a.length;i++){
+    const y=i>>9,x=i&511;
+    if(y>=241&&y<245&&(x>=13&&x<251||x>=259&&x<488)||x>=57&&x<61&&y>=51&&y<453)a[i]=1;
+  }
+  const b=a.slice();
+  for(let y=241;y<245;y++)b.fill(1,y*512+251,y*512+259);
+  for(let y=144;y<156;y++)b.fill(0,y*512+57,y*512+61);
+  return {name:'合成示例 · T 形支路',w:512,h:512,pair:[a,b]};
+}
+async function decode(file){
+  check(file&&file.size<=16777216,'请选择不超过 16 MiB 的 PNG 文件');
+  const head=new Uint8Array(await file.slice(0,33).arrayBuffer());
+  check(head.length===33&&eq(Array.from(head.slice(0,8)),[137,80,78,71,13,10,26,10])&&head[24]===8&&head[25]===0,'仅支持 8 位灰度 PNG');
+  const view=new DataView(head.buffer),w=view.getUint32(16),h=view.getUint32(20);
+  check(w>=1&&h>=1&&w*h<=4194304&&Math.max(w,h)<=16384,'单幅上限为 4,194,304 像素，任一边至多 16,384 像素');
+  let image;
+  try{image=await createImageBitmap(file,{colorSpaceConversion:'none',premultiplyAlpha:'none',imageOrientation:'none'})}
+  catch{throw Error('读取 PNG 失败')}
+  check(image.width===w&&image.height===h,'请先移除掩码方向标签');
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const ctx=c.getContext('2d');ctx.drawImage(image,0,0);image.close();
+  const raw=ctx.getImageData(0,0,w,h).data,bits=new Uint8Array(w*h);
+  let white=0;
+  for(let i=0;i<bits.length;i++){
+    const v=raw[i*4];
+    check(v===raw[i*4+1]&&v===raw[i*4+2]&&raw[i*4+3]===255,'请使用无透明度的灰度 PNG');
+    if(v===0)continue;
+    if(!white)white=v;
+    check(white===v&&(v===1||v===255),'掩码的像素应取 0/1 或 0/255');
+    bits[i]=1;
+  }
+  return {w,h,bits};
+}
+async function localInput(f,g,report,csv){
+  check(f&&g,'请同时选择 before.png 与 after.png，或使用“自选掩码”');
+  const a=await decode(f),b=await decode(g);
+  check(a.w===b.w&&a.h===b.h,'请使用尺寸相同的两张掩码');
+  check((!report||report.size<1000000)&&(!csv||csv.size<1000000),'辅助文件过大');
+  return {w:a.w,h:a.h,pair:[a.bits,b.bits],name:f.name+' → '+g.name,
+    report:report?JSON.parse(await report.text()):null,csv:csv?await csv.text():null};
+}
+function solve(x){
+  const js=$('engine').textContent+'\nonmessage=e=>{try{postMessage(findChanges(...e.data))}catch(error){postMessage({error:error.message})}}';
+  const url=URL.createObjectURL(new Blob([js],{type:'text/javascript'}));
+  return new Promise((resolve,reject)=>{
+    const worker=new Worker(url);
+    function finish(){clearTimeout(timeout);worker.terminate();URL.revokeObjectURL(url)}
+    const timeout=setTimeout(()=>{finish();reject(Error('本次求解超过两分钟，请在本地运行 inspection.py'))},120000);
+    worker.onerror=()=>{finish();reject(Error('本地计算失败，请使用支持离线 Web Worker 的新版浏览器'))};
+    worker.onmessage=e=>{finish();if(e.data.error)reject(Error(e.data.error));else resolve(e.data)};
+    worker.postMessage([x.pair[0],x.pair[1],x.w,x.h]);
+  });
+}
+function neighbour(edges,i){
+  return edges.filter(([u,v])=>u===i||v===i).map(([u,v])=>u===i?v:u).sort((a,b)=>a-b);
+}
+function verify(x){
+  const {report:r,csv,sample:c,ans:d,masks}=x,s=d.sets;
+  const notes=[];
+  if(c){
+    check(eq(masks,c.masks)&&eq(s.selected,c.minimum)&&eq(s.forced,c.forced)&&eq(s.changed,c.edit)&&eq(s.margin,c.padded)&&d.margin_fails,'示例自检未通过');
+    notes.push('已核对示例掩码与复核区');
+  }
+  if(r){
+    check(eq(r.shape,d.shape)&&d.required===r.required&&masks.base===r.masks.base&&masks.proposed===r.masks.proposed,'review.json 与掩码不匹配');
+    for(const k of Object.keys(s))check(eq(s[k],r.sets[k]),'复核区不一致 · '+k);
+    check(d.naive_fails===r.naive_fails&&d.margin_fails===r.margin_fails,'覆盖检验不一致');
+    notes.push('已核对 review.json');
+  }
+  if(csv!==null&&csv!==undefined){
+    const lines=csv.trim().split(/\r?\n/);
+    check(lines.length===65&&lines[0]==='block,row,column,review,forced,lost_coverage,new_link_to,lost_link_to','blocks.csv 结构不匹配');
+    for(let j=0;j<64;j++){
+      const ref=[j,Math.floor(j/8),j%8,...['selected','forced','loss'].map(k=>+s[k].includes(j)),...[d.newLinks,d.broken].map(e=>neighbour(e,j).join(' '))].join(',');
+      check(lines[j+1]===ref,'块 '+j+' 与 blocks.csv 不一致');
+    }
+    notes.push('已核对 blocks.csv');
+  }
+  return notes.join(' · ')||'已按掩码重新计算';
+}
+let photo=null,routePath=null;
+function setPhoto(img){
+  if(photo)photo.close();
+  photo=img;
+  show('opacity',!!img);show('removePhoto',!!img);
+  if(img){$('visibility').value='68';put('picStatus','已加载同尺寸底图。请确认两者严格配准。')}
+  else put('picStatus','');
+}
+on('removePhoto','click',()=>{setPhoto(null);redraw()});
+on('visibility','input',redraw);
+on('photo','change',async()=>{
+  const f=$('photo').files[0],active=scene;$('photo').value='';
+  if(!f||!active)return;
+  try{
+    check(f.size<=25000000,'底图应为 25 MB 以内的 PNG 或 JPEG');
+    const data=new Uint8Array(await f.arrayBuffer()),dv=new DataView(data.buffer);
+    let w=0,h=0;
+    if(data[0]===137&&data[1]===80&&data[2]===78&&data[3]===71){w=dv.getUint32(16);h=dv.getUint32(20)}
+    if(data[0]===255&&data[1]===216){
+      for(let j=2;j+9<data.length;){
+        if(data[j]!==255)break;
+        if(data[j+1]===255){j++;continue}
+        const type=data[j+1],len=dv.getUint16(j+2);
+        if([192,193,194].includes(type)){h=dv.getUint16(j+5);w=dv.getUint16(j+7);break}
+        if(type===218||len<2)break;
+        j+=len+2;
+      }
+    }
+    check(w===active.w&&h===active.h,'底图须为与掩码尺寸一致的 PNG 或 JPEG');
+    const img=await createImageBitmap(f,{imageOrientation:'none'});
+    if(active!==scene||img.width!==scene.w||img.height!==scene.h){img.close();throw Error('底图方向或尺寸有差异，请先完成配准')}
+    setPhoto(img);put('error','');redraw();
+  }catch(e){put('error',e.message)}
+});
+let scene=null,selected=0,choice=null,records=[],dirty=false,busy=false,original='0',relations=[];
+const emptyRecords=()=>list().map(()=>({state:'pending',note:''}));
+const confirmReset=()=>!dirty||confirm('尚有未导出的记录。继续将清空当前记录，是否继续？');
+async function start(read,which){
+  if(busy||!confirmReset()){$('example').value=original;return}
+  busy=true;put('error','');put('loading','正在本地计算连接关系与最小复核区…');
+  const locked=Array.from(document.querySelectorAll('.tools button,.tools input,.tools select'));
+  locked.forEach(el=>el.disabled=true);$('desk').inert=true;
+  try{
+    const x=await read();
+    check(!!crypto.subtle,'请用新版浏览器直接打开本地 HTML 文件');
+    const [d,base,proposed]=await Promise.all([solve(x),hash(x.pair[0]),hash(x.pair[1])]);
+    Object.assign(x,{ans:d,masks:{base,proposed}});
+    const note=verify(x);
+    scene=x;original=which;records=emptyRecords();dirty=false;setPhoto(null);
+    $('example').value=which;$('example').options[3].hidden=which!=='3';
+    $('display').options[3].disabled=!x.sample;$('display').value='diff';$('overlay').value='selected';
+    $('points').checked=true;$('grid').checked=true;$('trace').checked=true;show('route',!!x.sample);
+    put('sceneName',x.name);put('shape',x.w+' × '+x.h);
+    put('count',d.required+' / 64');put('adds',d.added);put('dels',d.deleted);
+    put('totals','连通分量 '+d.components.join(' → ')+' · 必选 '+d.sets.forced.length+' 块 · 覆盖减少 '+d.sets.loss.length+' 块');
+    show('desk',true);
+    selectBlock(x.sample?d.sets.selected.find(j=>x.sample.endpoints.includes(j)):(d.sets.selected[0]??d.sets.changed[0]??0),x.sample?'truth':null);
+    put('loading',note+' · 原掩码 '+base.slice(0,12)+' · 修复后 '+proposed.slice(0,12));
+  }catch(e){
+    put('error',e.message);put('loading',scene?'仍显示上次载入的掩码。':'请检查文件后重试。');$('example').value=original;
+  }finally{
+    busy=false;locked.forEach(el=>el.disabled=false);$('desk').inert=false;$('save').disabled=!scene;
+  }
+}
+on('example','change',()=>{const v=val('example');if(v!=='3')start(()=>example(+v),v)});
+on('custom','click',()=>show('pairForm',$('pairForm').hidden));
+on('compute','click',()=>start(()=>localInput($('oldFile').files[0],$('newFile').files[0]),'3'));
+on('files','change',()=>{
+  const f=Array.from($('files').files);
+  if(f.length)start(()=>{
+    function pick(name){const hits=f.filter(x=>x.name.toLowerCase()===name);check(hits.length<=1,'请只选择同一对掩码');return hits[0]}
+    return localInput(pick('before.png'),pick('after.png'),pick('review.json'),pick('blocks.csv'));
+  },'3');
+  $('files').value='';
+});
+function repaintList(){
+  const s=scene.ans.sets;
+  $('roi').replaceChildren();
+  for(const j of s.selected){
+    const b=btn('roi',String(j),()=>selectBlock(j));
+    b.classList.toggle('marked',!s.forced.includes(j));b.setAttribute('aria-pressed',String(j===selected));
+    b.classList.toggle('done',records[j].state!=='pending'&&j!==selected);
+    b.title='块 '+j+' · '+$('decision').options[statuses.indexOf(records[j].state)].text;
+  }
+  if(!s.selected.length)put('roi','所有关系受保护，无需标记。');
+  put('progress',s.selected.filter(j=>records[j].state!=='pending').length+' / '+s.selected.length+' 已标记');
+  $('prev').disabled=$('next').disabled=!s.selected.length;
+}
+function selectBlock(j,wanted=null){
+  const {w,h,ans:d,sample}=scene,s=d.sets;
+  selected=j;
+  const [x0,y0,x1,y1]=sizes(j,w,h);
+  put('current','块 '+j+' · 第 '+(Math.floor(j/8)+1)+' 行 '+(j%8+1)+' 列');
+  put('region',x1>x0&&y1>y0?'横坐标 '+x0+'–'+(x1-1)+' · 纵坐标 '+y0+'–'+(y1-1):'空网格');
+  tag('priority',s.forced.includes(j)?'必选':s.selected.includes(j)?'已选':'未选',s.selected.includes(j));
+  $('memo').value=records[j].note;$('decision').value=records[j].state;put('warnings',dirty?'当前记录尚未导出。':'');
+  repaintList();relations=[];
+  if(sample&&sample.endpoints.includes(j))relations.push({id:'truth',after:true,label:'实测误连 · 路径 '+sample.route,xy:sample.xy});
+  if(d.lost[j]>=0)relations.push({id:'loss'+j,label:'失去覆盖',xy:[point(d.lost[j])]});
+  for(const [label,edges] of [['新增连接',d.newLinks],['消失连接',d.broken]])for(const [u,v,p,q] of edges){
+    if(u!==j&&v!==j)continue;
+    relations.push({id:label+u+'_'+v,after:edges===d.newLinks,label:label+' · '+(u===v?'块内':'块 '+u+' ↔ '+v),xy:[point(p),point(q)]});
+  }
+  $('witness').replaceChildren();
+  for(const item of relations)opt('witness',item.label,item.id);
+  if(wanted&&relations.some(t=>t.id===wanted))$('witness').value=wanted;
+  show('pairs',!!relations.length);
+  selectWitness();
+}
+const point=p=>[p%scene.w,Math.floor(p/scene.w)];
+const block=([x,y])=>Math.floor(y*8/scene.h)*8+Math.floor(x*8/scene.w);
+function selectWitness(){
+  choice=relations.find(t=>t.id===val('witness'));
+  routePath=null;
+  if(choice&&choice.xy.length===2){
+    routePath=traceRoute(scene.pair[0],scene.pair[1],scene.w,scene.h,choice.xy,choice.after);
+    const v=routePath;
+    put('chain',(v.after?'修复后':'原预测')+'共走 '+(v.positions.length-1)+' 步。'+(v.edits.length?
+      '这条路径经过 '+v.edits.length+' 个修改像素，位于块 '+v.blocks.join('、')+'。':
+      '路径未经过修改像素，请核对最近分量的变化。'));
+  }else put('chain','');
+  const mate=choice?.xy.find(x=>block(x)!==selected);
+  $('swap').disabled=!mate;
+  put('relation',choice?choice.label+'　'+choice.xy.map(x=>'('+x.join(', ')+')').join(' 与 '):'此块未发现连接变化或失去覆盖的位置。');
+  redraw();
+}
+function goNext(k){
+  const s=scene.ans.sets.selected;
+  if(!s.length)return;
+  let pos=s.indexOf(selected);
+  if(pos<0)pos=k===1?-1:0;
+  selectBlock(s[(pos+k+s.length)%s.length]);
+}
+on('prev','click',()=>goNext(-1));on('next','click',()=>goNext(1));
+on('witness','change',selectWitness);
+on('swap','click',()=>selectBlock(block(choice.xy.find(x=>block(x)!==selected)),choice.id));
+on('route','click',()=>{$('points').checked=true;selectBlock(scene.ans.sets.selected.find(j=>scene.sample.endpoints.includes(j)),'truth')});
+on('decision','change',record);on('memo','input',record);
+function record(){
+  records[selected]={state:val('decision'),note:val('memo')};dirty=true;repaintList();
+  put('warnings','当前记录尚未导出。');
+}
+on('save','click',()=>{
+  if(!scene)return;
+  const {name,masks,ans}=scene;
+  const data={format:'CrackPath inspection 1',name,masks,shape:ans.shape,created:new Date().toISOString(),sets:ans.sets,
+    newLinks:ans.newLinks,broken:ans.broken,lost:ans.lost,records,
+    convention:'Zero-based row-major blocks on an 8 by 8 grid. One [i,j,p,q] witness per changed block pair. Pixel offset p = y * width + x. Missing loss = -1. Decisions apply to review records only.'};
+  download('inspection_'+masks.base.slice(0,12)+'_'+masks.proposed.slice(0,12)+'.json',new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  dirty=false;put('warnings','');
+});
+on('import','change',async()=>{
+  const f=$('import').files[0];$('import').value='';
+  if(!f)return;
+  try{
+    check(scene&&f.size<=2e6,'请先打开对应掩码，记录大小上限为 2 MB');
+    const o=JSON.parse(await f.text());
+    check(o.format==='CrackPath inspection 1'&&eq(o.masks,scene.masks)&&eq(o.shape,scene.ans.shape)&&eq(o.sets,scene.ans.sets),'记录与当前掩码不匹配');
+    for(const key of ['newLinks','broken','lost'])check(eq(o[key],scene.ans[key]),'记录中的关系证据有差异');
+    check(Array.isArray(o.records)&&o.records.length===64&&o.records.every(r=>statuses.includes(r.state)&&typeof r.note==='string'&&r.note.length<=2048),'记录格式不符');
+    if(!confirmReset())return;
+    records=o.records.map(r=>({state:r.state,note:r.note}));dirty=false;put('error','');
+    selectBlock(selected,choice?.id);put('loading','已核对两张掩码并加载复核记录。');
+  }catch(e){put('error',e.message)}
+});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+let hit=null,bitmap=null,bitmapKey=null;
+function drawMap(canvas,zoom){
+  const {w,h,ans:d}=scene,s=d.sets;
+  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+  ctx.fillStyle='#f4f7f5';ctx.fillRect(0,0,W,H);
+  const [x0,y0,x1,y1]=sizes(selected,w,h);
+  const scale=zoom?Math.min(W,H)/(Math.max(x1-x0,y1-y0,1)*1.9):Math.min(W/w,H/h);
+  const left=W/2-(zoom?x0+x1:w)*scale/2,top=H/2-(zoom?y0+y1:h)*scale/2;
+  if(!zoom)hit={scale,left,top};
+  ctx.save();ctx.beginPath();ctx.rect(left,top,w*scale,h*scale);ctx.clip();
+  ctx.fillStyle='#fbfcfa';ctx.fillRect(0,0,W,H);
+  if(photo){ctx.drawImage(photo,left,top,w*scale,h*scale);ctx.globalAlpha=.34}
+  const rect=(i,fill,stroke,thick)=>{
+    const [x,y,u,v]=sizes(i,w,h);
+    if(!((u-x)*(v-y)))return;
+    const box=[left+scale*x,top+scale*y,(u-x)*scale,(v-y)*scale];
+    if(fill){ctx.fillStyle=fill;ctx.fillRect(...box)}
+    if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=thick;ctx.strokeRect(...box)}
+  };
+  if(mark('grid'))for(const j of list())rect(j,null,'#d2ddd9',1.1);
+  for(const j of s[val('overlay')]||[])rect(j,'#fbe5ad','#bd8737',1.5);
+  ctx.globalAlpha=photo?+val('visibility')/100:1;
+  ctx.imageSmoothingEnabled=scale<1;ctx.drawImage(bitmap,left,top,w*scale,h*scale);
+  ctx.globalAlpha=1;
+  if(mark('trace')&&routePath){
+    const xy=p=>[left+(p%w+.5)*scale,top+(Math.floor(p/w)+.5)*scale];
+    ctx.beginPath();ctx.lineJoin=ctx.lineCap='round';
+    for(const p of routePath.positions)ctx.lineTo(...xy(p));
+    ctx.lineWidth=zoom?6:4.5;ctx.strokeStyle='#fff';ctx.stroke();
+    ctx.lineWidth=zoom?3:2.5;ctx.strokeStyle='#008374';ctx.stroke();
+    ctx.fillStyle='#cb4222';
+    for(const p of routePath.edits){ctx.beginPath();ctx.arc(...xy(p),zoom?3.5:2.35,0,2*Math.PI);ctx.fill()}
+  }
+  rect(selected,null,'#006a5e',zoom?3.2:4);
+  if(choice&&mark('points')){
+    let pts=choice.xy.map(([x,y])=>[left+(x+.5)*scale,top+(y+.5)*scale]);
+    if(pts.length===2){
+      ctx.beginPath();ctx.moveTo(...pts[0]);ctx.lineTo(...pts[1]);
+      ctx.lineWidth=2;ctx.strokeStyle='#665614';ctx.setLineDash([5,5]);ctx.stroke();ctx.setLineDash([]);
+    }
+    for(const [x,y] of pts){
+      ctx.beginPath();ctx.arc(x,y,zoom?6.4:7,0,Math.PI*2);
+      ctx.fillStyle='#ffd24d';ctx.fill();ctx.lineWidth=2.4;ctx.strokeStyle='#183536';ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+function redraw(){
+  if(!scene)return;
+  const {w,h,pair:[a,b,c],ans:d,sample:z}=scene;
+  if(bitmapKey!==scene||bitmap?.layer!==val('display')){
+    const layer=val('display');bitmapKey=scene;
+    bitmap=document.createElement('canvas');bitmap.width=w;bitmap.height=h;bitmap.layer=layer;
+    const ctx=bitmap.getContext('2d'),info=ctx.createImageData(w,h),v=info.data;
+    const removed=[39,99,172,255],added=[194,65,38,255],dark=[25,50,54,255];
+    for(let j=0;j<a.length;j++){
+      if(layer==='diff'&&a[j]!==b[j])v.set(a[j]?removed:added,4*j);
+      else if((layer==='truth'?c:layer==='new'?b:a)[j])v.set(dark,4*j);
+    }
+    ctx.putImageData(info,0,0);
+  }
+  const overlay=val('overlay'),active=d.sets[overlay]||[];
+  let failed=d.sets.loss.some(i=>!active.includes(i))||[...d.newLinks,...d.broken].some(([i,j])=>!active.includes(i)&&!active.includes(j));
+  tag('coverage',overlay==='none'?'已隐藏标记':active.length+' 块 · '+(failed?'覆盖不足':'覆盖完整'),overlay!=='none'&&failed);
+  let msg='仅计算两张预测之间的数字连接变化。';
+  if(z){
+    const found=z.endpoints.some(i=>active.includes(i));
+    msg='标注路径 '+z.route+' 的两端属于不同分量，修复后落入同一分量。';
+    if(overlay!=='none')msg+='当前标记'+(found?'覆盖了至少一端。':'漏掉了两端。');
+    msg+=' 外扩法未覆盖块 '+z.endpoints.join(' 和 ')+' 中的端点。';
+  }else msg+='核对两端及中间路径后，再记录处理意见。';
+  put('sceneFoot',msg);
+  drawMap($('proof'),false);drawMap($('detail'),true);
+}
+for(const id of ['display','overlay','grid','points','trace'])on(id,'change',redraw);
+on('proof','click',e=>{
+  const c=$('proof'),box=c.getBoundingClientRect(),{left,top,scale}=hit;
+  const x=Math.floor(((e.clientX-box.left-c.clientLeft)*c.width/c.clientWidth-left)/scale);
+  const y=Math.floor(((e.clientY-box.top-c.clientTop)*c.height/c.clientHeight-top)/scale);
+  if(x>=0&&x<scene.w&&y>=0&&y<scene.h)selectBlock(block([x,y]));
+});
+on('proof','keydown',e=>{
+  const diff={ArrowRight:selected%8<7?1:0,ArrowLeft:selected%8?-1:0,ArrowUp:selected>=8?-8:0,ArrowDown:selected<56?8:0};
+  if(Object.hasOwn(diff,e.key)){e.preventDefault();selectBlock(selected+diff[e.key])}
+});
+on('toPng','click',()=>$('proof').toBlob(blob=>download('mask_'+scene.masks.proposed.slice(0,12)+'_block_'+selected+'.png',blob),'image/png'));
+
+const methodNames=['CrackPath','掩码并集','独立区域','几何接续','恢复后分割','原预测','过滤 CrackPath','过滤填充'];
+const header=['接受','块 / 图','有标记图','IoU','接通率','误连率','FP / 图','FN / 图','接通数','新增断裂','新增误连','消除误连'];
+const groups={ALL:'六集汇总',ID:'域内三集',OOD:'外部三集',Concrete400_validation:'河内 · 验证',LSU_test:'LSU · 测试',Concrete400_train:'河内 · 训练分区',source_val:'源域验证集'};
+const pct=[0,2,3,4,5],fmt=(x,j)=>x===null?'—':(pct.includes(j)?(x*100).toFixed(2)+'%':x.toFixed(j===1?2:1));
+D.scopes.forEach(s=>opt('domain',groups[s]||s,s));
+D.methods.slice(1).forEach((s,i)=>opt('rival',methodNames[i+1],String(i+1)));
+header.forEach((s,i)=>opt('metric',s,String(i)));$('metric').value='3';
+for(const k of [0,1,4,8,16,32,64])btn('preset',String(k),()=>{$('limit').value=k;recalc()});
+const tableHead=$('matrix').tHead.insertRow();
+for(const v of ['方法',...header]){const el=document.createElement('th');el.scope='col';el.textContent=v;tableHead.append(el)}
+function trend(){
+  if($('cost').hidden)return;
+  const s=D.groups[val('domain')],j=+val('metric'),k=+val('limit'),r=+val('rival');
+  const series=[s.caps[0],s.caps[r],Array(65).fill(s.base[0])].map(q=>q.map(u=>u[j]===null?null:u[j]*(pct.includes(j)?100:1)));
+  const colors=['#00675c','#bd4b2c','#718089'],styles=[[],[7,3],[2,4]],keys=[0,r,5];
+  const can=$('trend'),w=can.clientWidth,h=can.clientHeight;
+  can.width=w*2;can.height=h*2;
+  const ctx=can.getContext('2d');
+  ctx.scale(2,2);ctx.font='12px system-ui,"Microsoft YaHei"';
+  const values=series.flat().filter(Number.isFinite);
+  $('trendKey').replaceChildren();
+  for(let i=0;i<3;i++){
+    const span=document.createElement('span'),bar=document.createElement('i');
+    bar.style.color=colors[i];span.append(bar,methodNames[keys[i]]+'　'+fmt((keys[i]===5?s.base[0]:s.caps[keys[i]][k])[j],j));$('trendKey').append(span);
+  }
+  if(!values.length){ctx.fillStyle='#526b6f';ctx.fillText('本组没有合格路径。',10,28);return}
+  let lo=Math.min(...values),hi=Math.max(...values),pad=hi>lo ? .09*(hi-lo) : Math.max(.01,.02*Math.abs(hi));
+  lo=Math.max(0,lo-pad);hi=hi+pad;
+  if(pct.includes(j))hi=Math.min(100,hi);
+  const digits=(hi-lo)<.001?6:(hi-lo)<.1?4:(hi-lo)<1?3:(hi-lo)<12?2:(hi-lo)<70?1:0;
+  const left=Math.max(46,ctx.measureText(hi.toFixed(digits)).width+14),right=w-14,top=25,bottom=h-36;
+  const X=v=>left+v/64*(right-left),Y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top);
+  ctx.fillStyle='#42595c';ctx.fillText(header[j]+(pct.includes(j)?'  (%)':''),3,13);
+  ctx.textAlign='right';
+  for(let i=0;i<=4;i++){
+    const v=lo+(hi-lo)*i/4;
+    ctx.fillText(v.toFixed(digits),left-7,Y(v)+4);
+    ctx.strokeStyle='#dce5e0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,Y(v));ctx.lineTo(right,Y(v));ctx.stroke();
+  }
+  ctx.textAlign='center';
+  for(let j=0;j<=64;j+=w<460?16:8)ctx.fillText(String(j),X(j),bottom+16);
+  ctx.fillText('每张图最多接受的标记块数',(left+right)/2,bottom+33);
+  ctx.strokeStyle='#976007';ctx.beginPath();ctx.moveTo(X(k),top);ctx.lineTo(X(k),bottom);ctx.stroke();
+  for(let id=2;id>=0;id--){
+    const q=series[id];let contiguous=false;
+    ctx.strokeStyle=ctx.fillStyle=colors[id];ctx.lineWidth=id===2?1.5:2.2;ctx.setLineDash(styles[id]);ctx.beginPath();
+    q.forEach((v,i)=>{
+      if(v===null){contiguous=false;return}
+      if(contiguous)ctx.lineTo(X(i),Y(v));else ctx.moveTo(X(i),Y(v));
+      contiguous=true;
+    });
+    ctx.stroke();ctx.setLineDash([]);
+    if(q[k]!==null){ctx.beginPath();ctx.arc(X(k),Y(q[k]),4,0,Math.PI*2);ctx.fill()}
+  }
+}
+function recalc(){
+  const s=D.groups[val('domain')],k=+val('limit'),r=+val('rival'),j=+val('metric');
+  put('capOut',k+' / 64');
+  for(const el of $('preset').children)el.setAttribute('aria-pressed',String(+el.textContent===k));
+  const v=s.caps[0][k],u=s.caps[r][k];
+  const effect=v[j]===null?'无合格路径':(v[j]>=u[j]?'+':'−')+(Math.abs(v[j]-u[j])*(pct.includes(j)?100:1)).toFixed(3)+(pct.includes(j)?' 个百分点':'');
+  put('summary',s.n.toLocaleString()+' 张图 · CrackPath 平均标记 '+fmt(v[1],1)+' 块，'+methodNames[r]+' 平均标记 '+fmt(u[1],1)+' 块。'+header[j]+' 差值为 '+effect+'。');
+  const body=$('matrix').tBodies[0];body.replaceChildren();
+  [...s.caps.map(q=>q[k]),...s.base].forEach((q,i)=>{
+    const row=body.insertRow();row.insertCell().textContent=methodNames[i];
+    q.forEach((v,j)=>{row.insertCell().textContent=fmt(v,j)});
+  });
+  trend();
+}
+on('csv','click',()=>{
+  const key=val('domain'),s=D.groups[key],lines=[['scope','n','method','cap',...D.metrics].join(',')];
+  for(const [i,q] of s.caps.entries())for(const [k,row] of q.entries())lines.push([key,s.n,D.methods[i],k,...row].join(','));
+  for(const [i,q] of s.base.entries())lines.push([key,s.n,D.controls[i],'',...q].join(','));
+  download('workload_'+key+'.csv',new Blob([lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));
+});
+for(const key of ['domain','metric','rival'])on(key,'change',recalc);
+on('limit','input',recalc);window.addEventListener('resize',trend);
+function changeTab(cost){
+  show('scene',!cost);show('cost',cost);
+  $('tabCost').setAttribute('aria-pressed',String(cost));$('tabScene').setAttribute('aria-pressed',String(!cost));
+  if(cost)recalc();
+}
+on('tabScene','click',()=>changeTab(false));on('tabCost','click',()=>changeTab(true));
+start(()=>example(0),'0');
+</script>
+</body>
+</html>

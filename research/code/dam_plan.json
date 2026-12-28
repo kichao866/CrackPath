@@ -1,0 +1,44 @@
+{
+  "title": "Post-study evaluation at a previously unscored concrete dam site",
+  "purpose": "One independent, wholly descriptive check of transfer after the earlier exploratory analyses. No tuning or selection here. Keep separate from every existing experiment.",
+  "source": "Gharehbaghi and Li, DamCrack, doi:10.5281/zenodo.17274707. Damage Segmentaion.zip, published MD5 f193ad7c45c7a7ee31786562513f76ce.",
+  "exposure": "Protocol written during initial transfer of archive. Article, archive metadata and initial filenames known. No model predictions or eligible-outcome information from this site at the time of design.",
+  "eligibility": "Use all annotated segmentation patches with valid image-mask pairing if unsplit. In case of provided partitions prefer test, otherwise validation. Include blank masks. If and only if class IDs can be verified use the crack class as foreground. If binary damage mixes cracks and spalling, report as mixed damage only; never infer classes from predicted shapes. Document raw class counts, mapping and exclusions.",
+  "grouping": "Decoded RGB and normal/reflected pHash + SIFT registration under the previous supplement rule. Exclude prior overlaps at component level. Keep the lexicographically first of near-duplicates. Retain multiple non-identical views, record inferred visual components. No claims that component IDs recover original views. This is a single site.",
+  "lock": "Freeze selection plan before examining labels, seal selected complementary branch, fitted models and scoring code before DamCrack predictions. No model selection, threshold adjustment, performance-conditioned exclusions or updates on this set.",
+  "seeds": [
+    3407,
+    42,
+    2026
+  ],
+  "observation": "Published grid to standard 512, box downsample to 128, no synthetic noise. Bicubic or Real-ESRGAN restore to 512. Matched inputs, identical official x4 weights and 8-bit operating rules. Mini-batches of up to 8.",
+  "families": [
+    "primary",
+    "multi",
+    "complement"
+  ],
+  "family_definitions": [
+    "Frozen two-arm primary CrackPath with common segmenter",
+    "Aligned mixed-scale input specialists with their refitted graph",
+    "Original base plus validation/CFD-selected complementary post specialist with its refitted graph"
+  ],
+  "methods": [
+    "bicubic",
+    "real",
+    "union",
+    "graph",
+    "expanded",
+    "guarded"
+  ],
+  "method_definitions": [
+    "Unrestored arm",
+    "Restored arm",
+    "Mask union",
+    "Family-specific fitted CrackPath",
+    "Existing support expansion from graph",
+    "Existing support expansion with predicted-component guard from graph"
+  ],
+  "outcome": "Compare graph to its own bicubic branch and to its own union on pooled foreground IoU, mean connectivity and false-link rates. For a favourable graph claim require all three differences to have favourable or equal signs and IoU gain >0. Report all differences and each seed without using this rule for method selection. Other quantities are descriptive.",
+  "additional": "Report original primary base compared to each output, empty-image sensitivity, pixel-micro and image-macro, graph versus union, half-budget deterministic random, direct gain and learned ranking over all eligible inputs; empirical half-exposure via replay only. Break rates use each family's distinct base and are only directly comparable within a family.",
+  "inference": "Three seed-paired values; 95% Student t intervals across seeds, two-sided paired t test descriptive and exact sign-swap sensitivity where defined. No population-level site claims, no i.i.d. tile tests. Retain standard per-image and per-path data, operating histograms, masks and decision rows."
+}

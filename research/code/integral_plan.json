@@ -1,0 +1,85 @@
+{
+  "status": "Exploratory after joint SR and inspection studies, before observing any new loss, training curves or comparative outcomes. All previous datasets have been used in earlier evaluation. No new holdout claims. All main experiments stay frozen. The objective follows the threshold integral of a finite set function (Lovasz extension up to its constant). Maximin path learning, persistence, CAPE and related losses predate this experiment. No claim to priority for those ideas.",
+  "question": "Can we train the restoration and segmentation weights through the same discrete event used at evaluation? Test whether exact nearest-anchor changes at multiple thresholds differ from a zero-radius control and whether weighting the four transitions helps. Keep a paired no-topology and centreline control.",
+  "arms": [
+    "pixel",
+    "skeleton",
+    "centre",
+    "nearest",
+    "transition"
+  ],
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "schedule": {
+    "reference": "code/journal_plan.json design and the existing runs/journal/joint. Same data, image order and augmentation digests at each epoch. Pixel is that archived end-to-end joint SR control. Every new arm restarts at the same initial weights used in that study, official general x4 Real-ESRGAN and corresponding validation-selected SegFormer-B0. All arms update seg and restoration together.",
+    "epochs": 6,
+    "optimizer": "AdamW, 512 output, B=4 accumulated 4 steps, BF16 segmentation, straight-through 8-bit round and TF32-enabled restoration, 5% warm-up then cosine reduction. Separate norm clips at 1. Same dropout streams without forcing bitwise kernel determinism.",
+    "lr": [
+      0.00002,
+      0.0002,
+      0.00001
+    ],
+    "weight_decay": 0.01,
+    "base": "0.5 positive weighted BCE + 0.5 Dice + 0.5 Charbonnier",
+    "lambda": 0.1,
+    "temperature": 2,
+    "selection": "Source validation pooled IoU as in journal_fit, independent 8-bit thresholds within 13..243, first maximum. Secondary source-FP point matched to original bicubic target. Neither CFD nor any test annotations enter training or selection."
+  },
+  "target": "Recreate the original routes on each transformed source label, independent of model output. Sort all 512 by 512 pixels in descending p=sigmoid(segmentation logit / 2), breaking ties by flattened row-major index. For each shared threshold t uniform on (0,1), foreground means p>=t. Use 8-connected components. The nearest and transition arms use the original nearest foreground match within four, with row-major ties. The centre arm requires the foreground at each exact anchor, radius zero. Both require positive routes to cover >=70 percent of skeleton samples within the original 5 by 5 ellipse on the pooled mask. Negative routes test endpoint links alone.",
+  "loss": "For each class, mean error integrated over t, equal to one minus link probability on positive routes and link probability on negatives. Average the two class means with missing classes zero. Then average images. Add weight 0.10 times the resulting term. Transition scales individual errors by 4/3 if the previous binary status was correct, 2/3 otherwise, before averaging. Previous predictions use the original frozen bicubic segmenter under identical training augmentation and its fixed validation threshold. Masks and route scores are detached for that previous status. Skeleton instead adds 0.10 times the official soft_cldice term as in the existing adapter, using raw sigmoid at temperature 1. No extra evaluation-time layers or calibration for the integrated losses.",
+  "computation": "Incremental components, threshold of sample coverage, and nearest-owner updates. Every actual route label jump supplies the signed coefficient on one pixel. Score ties follow one deterministic adjacent linear piece. Check the expression by direct enumeration, repeated ties, explicit nonmonotonicity, gradient tests and the primary raster scorer. During scoring measure all 255 nonempty quantisation levels for all post masks and the bicubic scores. Store the route labels as signed changes to reconstruct every one of those levels. Count repeated toggles at distinct positive levels. Include the 0 level separately as the all-foreground check. This diagnostic uses inference temperature 1.",
+  "methods": [
+    "sr",
+    "fp",
+    "union",
+    "transfer"
+  ],
+  "evaluation": "For each seed preserve the unchanged bicubic input. Eval on all 6327 source validation, CFD, six and PaveCrack1300 plus 852 added acquisition cases at standard grid, keeping provenance separated. Replay the four journal controls for pixel including the transferred frozen original graph. No updates to the graph or to the budget predictor. All post corrections use threshold alignment as in journal_eval. Check previous masks. Save actual outputs and per-path records. Report each source separately, ID, OOD and all six. Validation and CFD are separate diagnostics.",
+  "contrasts": [
+    [
+      "transition",
+      "pixel"
+    ],
+    [
+      "nearest",
+      "pixel"
+    ],
+    [
+      "centre",
+      "pixel"
+    ],
+    [
+      "skeleton",
+      "pixel"
+    ],
+    [
+      "transition",
+      "nearest"
+    ],
+    [
+      "nearest",
+      "centre"
+    ],
+    [
+      "nearest",
+      "skeleton"
+    ],
+    [
+      "transition",
+      "skeleton"
+    ]
+  ],
+  "metrics": [
+    "iou",
+    "utility",
+    "connected",
+    "false_link",
+    "fp",
+    "fn"
+  ],
+  "statistics": "Estimate each comparison on each of four outputs. Also compare each of five post masks to bicubic, and its transfer to post and union. Report seed means, corrected sample SD, paired 95% Student intervals, conditional on the images. Test paired means in scene groups for each metric with common signs within a scope, exact for up to 16 groups and 19,999 draws plus observation otherwise. Seed 335117. Adjust all 47 x 6 contrasts per scope by Holm. Missing endpoints excluded only in the relevant metric. Additional route-curve, micro IoU and event-count analyses are descriptive.",
+  "direction": "For transition versus pixel and nearest versus pixel, require higher mean IoU and utility, connectivity no lower and false-link proportion no higher at the selected cut. Also require lower mean integrated class-balanced path error across 255 cutoffs. Score these descriptive targets separately for ALL, Concrete400_validation and LSU_test. No post-hoc selection of thresholds or a winning dataset."
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "Post-primary development, fixed before any confirmation labels were scored",
+  "parent": "support",
+  "question": "Does protecting the component identities of matched sites prevent new path breaks and retain useful additions after graph editing?",
+  "radius": 4,
+  "connectivity": 8,
+  "tie": "nearest foreground in a Euclidean disk, row-major for equal distances",
+  "order": "restored probability descending, base probability descending, flat pixel ascending",
+  "modes": ["bicubic", "crackpath", "expanded", "expanded_no_graph", "guard_drop", "guard_forest", "guard_expand", "fixed_expand", "guard_base", "fixed_base"],
+  "freeze": "Use exactly the frozen support rule and full primary graph. No fitting, grid search or threshold changes.",
+  "prediction": "An expansion is additive. Pixel assignment never merges distinct earlier components. In guard mode it preserves the old identity of all previously matched sites. In fixed mode it also preserves the entire matchable set. Each constraint is relative to the input of the extra operator and applies only on the prediction grid before any tile blending or rescaling.",
+  "checks": ["Base mask subset of output and output subset of proposed expansion", "No original connected component merges in forest, guard or fixed", "No loss of any previously connected positive in guard or fixed", "No loss of a formerly connected negative pair in guard or fixed", "No new false link under fixed reach", "Check all old matched pixel identities on every output, independent of the sampled routes"],
+  "contrasts": {
+    "guard_expand": ["bicubic","crackpath","expanded","guard_drop","guard_forest","fixed_expand","guard_base"],
+    "fixed_expand": ["bicubic","crackpath","expanded","fixed_base"],
+    "guard_base": ["bicubic","expanded_no_graph"],
+    "fixed_base": ["bicubic","expanded_no_graph","guard_base"]
+  },
+  "metrics": ["iou","dice","cldice","apls","connected","false_link","new_break","utility","fp","fn"],
+  "budgets": [0,25,50,75,100],
+  "selector": "Original budget model and quotas, identical image IDs across all outputs. Reporting all budgets. Paired tests limited to full and half recovery.",
+  "scope": "The original 6 domains and supplemental paving data have been seen before. The two confirmation collections are reported separately with all 3 seeds, using no rule learned from them.",
+  "inference": "No new classes or ranking parameters. Main diagnostic guard_expand vs expanded and guard_expand vs crackpath. Fixed is the strict negative-control output. Report all predeclared contrasts with Holm correction within scope and quota. The supplement makes no exclusive superiority claim."
+}

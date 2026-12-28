@@ -1,0 +1,86 @@
+{
+  "status": "Post-primary, exploratory. Earlier aggregate results and unconstrained exhaustive enumeration already known. Uses labels. No fitted parameters and no change to any deployed mask or threshold.",
+  "population": "All three seeds and all labelled test and external images of the original enumeration, keeping PaveCrack1300 separate. Per image and seed enumerate exactly every subset of the original signed, disjoint, connected move regions. Empty set always feasible.",
+  "reference": "Initial bicubic-based mask for the same seed and image. Frozen main-path definitions, including ineligible paths. Track each of at most 24 positive and 12 negative routes, two occupancy bitsets per subset.",
+  "objective": "For each image maximize IoU, then repairs, then removed false links, then minimize breaks, new false links, number of moves and subset integer. Equality compared by pixel counts. Empty-empty IoU=1. As a separate objective maximize number of repairs under joint constraints, then IoU then above tie rules.",
+  "constraints": {
+    "unrestricted": "Any of the original subsets.",
+    "net": "At least as many connected positive routes, at most as many linked negative routes as before.",
+    "route": "Each positive connected before must stay connected and each negative unlinked before must stay unlinked.",
+    "pixel": "TP may not decrease and FP may not increase in the image. This is a constraint on counts, not individual pixel identities.",
+    "joint": "Both route and pixel constraints.",
+    "singleton": "Joint-feasible final masks built only from edits which are joint-feasible on their own.",
+    "sequence": "Joint-feasible masks reachable from empty by adding one edit per step, every prefix joint-feasible relative to the original state. Each edit used at most once.",
+    "all_orders": "Every subset of the solution, including itself, must be joint-feasible relative to the original state.",
+    "repairs": "Joint constraints with number of repaired routes as first objective."
+  },
+  "comparison": [
+    "bicubic",
+    "independent",
+    "pair",
+    "crackpath",
+    "veto"
+  ],
+  "veto": "Oracle that retains the entire CrackPath proposal only on joint-feasible images and otherwise keeps the base. It cannot propose any other subset.",
+  "inference": "Within the primary six, report image-mean IoU headroom, costs with route identity vs aggregate constraints and pixel constraints, gap between unrestricted joint selection and the veto, decreasing eligibility under single-edit screening, existence of a feasible order and every-order safety. Report count-space changes and route events. Rescore relevant outcomes restricted to images with both positive and negative routes. By-dataset, ID and OOD partitions and blank sensitivity. Paired training-seed intervals, Holm-corrected signed ranks of paired scene means by scope, population and outcome for named comparisons. Interpretation conditional on labels, candidate construction and sampled route definitions.",
+  "contrasts": [
+    [
+      "unrestricted",
+      "bicubic"
+    ],
+    [
+      "unrestricted",
+      "route"
+    ],
+    [
+      "net",
+      "route"
+    ],
+    [
+      "route",
+      "joint"
+    ],
+    [
+      "pixel",
+      "joint"
+    ],
+    [
+      "joint",
+      "bicubic"
+    ],
+    [
+      "joint",
+      "veto"
+    ],
+    [
+      "joint",
+      "singleton"
+    ],
+    [
+      "joint",
+      "sequence"
+    ],
+    [
+      "joint",
+      "all_orders"
+    ],
+    [
+      "sequence",
+      "all_orders"
+    ],
+    [
+      "repairs",
+      "joint"
+    ],
+    [
+      "crackpath",
+      "bicubic"
+    ],
+    [
+      "veto",
+      "crackpath"
+    ]
+  ],
+  "validation": "Save route bitsets and additive FP and FN sufficient statistics, check every U against the earlier float archive. Cross-check paths against the original scorer. Test order DP by explicit small examples. Independently reconstruct every optimal plan and each feasible count without CUDA, training data or original photographs.",
+  "distinction": "New error refers only to the sampled image-level endpoints. A path elsewhere, ground-truth label error or another definition of a connection could change the result."
+}

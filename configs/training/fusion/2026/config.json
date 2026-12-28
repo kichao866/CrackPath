@@ -1,0 +1,14 @@
+{
+  "seed": 2026,
+  "bs": 4,
+  "accumulation": 4,
+  "input": 512,
+  "epochs": 10,
+  "optimizer": "AdamW",
+  "lr": 0.0006,
+  "amp": "bf16",
+  "input_channels": [
+    "P_bicubic",
+    "P_real"
+  ]
+}

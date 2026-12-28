@@ -1,0 +1,2002 @@
+[
+  {
+    "img": "data/raw/testdata/20160222_080933.jpg",
+    "mask": "data/raw/testdata/20160222_080933_mask.png",
+    "id": "Full_20160222_080933",
+    "group": "CRACK500_20160222_080933",
+    "height": 2560,
+    "width": 1440,
+    "pixels": 59442,
+    "sha256": "981f811140ef3e1961edc285d8ded948ea3bb1aa81ff790ddece8827e916425a"
+  },
+  {
+    "img": "data/raw/testdata/20160222_081839.jpg",
+    "mask": "data/raw/testdata/20160222_081839_mask.png",
+    "id": "Full_20160222_081839",
+    "group": "CRACK500_20160222_081839",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 44657,
+    "sha256": "008725d85fef301684fa6ff0207cceb0bf5fde44a06b0eb505813b57d089dafa"
+  },
+  {
+    "img": "data/raw/testdata/20160222_114759.jpg",
+    "mask": "data/raw/testdata/20160222_114759_mask.png",
+    "id": "Full_20160222_114759",
+    "group": "CRACK500_20160222_114759",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 133556,
+    "sha256": "f14b040099f959b7ac130b58d5f64edc72bb4fa3ccc5bc6624fb98bfcedae2c9"
+  },
+  {
+    "img": "data/raw/testdata/20160222_115305.jpg",
+    "mask": "data/raw/testdata/20160222_115305_mask.png",
+    "id": "Full_20160222_115305",
+    "group": "CRACK500_20160222_115305",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 40718,
+    "sha256": "145e4e63742c4952dc86e20639e7f07ccb9cbdacb3c0c47c85ced9c0f2579602"
+  },
+  {
+    "img": "data/raw/testdata/20160222_163940.jpg",
+    "mask": "data/raw/testdata/20160222_163940_mask.png",
+    "id": "Full_20160222_163940",
+    "group": "CRACK500_20160222_163940",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 165334,
+    "sha256": "42bfd23af4a67c66d06405c834a4d855ad0f97d708ae7beefaf04f034f537154"
+  },
+  {
+    "img": "data/raw/testdata/20160222_164000.jpg",
+    "mask": "data/raw/testdata/20160222_164000_mask.png",
+    "id": "Full_20160222_164000",
+    "group": "CRACK500_20160222_164000",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 160958,
+    "sha256": "c36feb6c422bea8d2a10c822e8fa4548599dc27421a3a68e5ba0ec803c73e526"
+  },
+  {
+    "img": "data/raw/testdata/20160222_164141.jpg",
+    "mask": "data/raw/testdata/20160222_164141_mask.png",
+    "id": "Full_20160222_164141",
+    "group": "CRACK500_20160222_164141",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 256626,
+    "sha256": "64d78c97fe0a525f859b99ebf44e47c6a3b7fda7c00a0c63f62e23164aebc24b"
+  },
+  {
+    "img": "data/raw/testdata/20160222_165951.jpg",
+    "mask": "data/raw/testdata/20160222_165951_mask.png",
+    "id": "Full_20160222_165951",
+    "group": "CRACK500_20160222_165951",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 79721,
+    "sha256": "b861551dc85149c7586cf5b72f1e5664b98454fd3dfaa5460890132d671ae6ba"
+  },
+  {
+    "img": "data/raw/testdata/20160225_114514.jpg",
+    "mask": "data/raw/testdata/20160225_114514_mask.png",
+    "id": "Full_20160225_114514",
+    "group": "CRACK500_20160225_114514",
+    "height": 2560,
+    "width": 1440,
+    "pixels": 194542,
+    "sha256": "5a607337429b6f55e798b1e7221b6b5781148d5937e003d0f19f7f29bdbaf576"
+  },
+  {
+    "img": "data/raw/testdata/20160225_114531.jpg",
+    "mask": "data/raw/testdata/20160225_114531_mask.png",
+    "id": "Full_20160225_114531",
+    "group": "CRACK500_20160225_114531",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 77089,
+    "sha256": "1194cfd96cc7ebe42bf63b7deb0f2f2fcfc11ed8db019b8613c955a58bb22971"
+  },
+  {
+    "img": "data/raw/testdata/20160225_114535.jpg",
+    "mask": "data/raw/testdata/20160225_114535_mask.png",
+    "id": "Full_20160225_114535",
+    "group": "CRACK500_20160225_114535",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 99821,
+    "sha256": "e464d4998d1da3a6b7809eddb760493601b6ea5e9abab509996020fe422c5ced"
+  },
+  {
+    "img": "data/raw/testdata/20160302_155919.jpg",
+    "mask": "data/raw/testdata/20160302_155919_mask.png",
+    "id": "Full_20160302_155919",
+    "group": "CRACK500_20160302_155919",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 34740,
+    "sha256": "0715caf02414437f4913f2f1f91743fdb297babd72c039ab3116cb4afd3bf980"
+  },
+  {
+    "img": "data/raw/testdata/20160302_155925.jpg",
+    "mask": "data/raw/testdata/20160302_155925_mask.png",
+    "id": "Full_20160302_155925",
+    "group": "CRACK500_20160302_155925",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 49358,
+    "sha256": "54b4e20b154d9d00a111e461b7f905586320ecddfb588687ef54eb838bfd6489"
+  },
+  {
+    "img": "data/raw/testdata/20160302_160033.jpg",
+    "mask": "data/raw/testdata/20160302_160033_mask.png",
+    "id": "Full_20160302_160033",
+    "group": "CRACK500_20160302_160033",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 84355,
+    "sha256": "cddabdadf29ace3cb8039642ef87b7a5ee884bed801d68d41c253f99fbaea740"
+  },
+  {
+    "img": "data/raw/testdata/20160303_092627.jpg",
+    "mask": "data/raw/testdata/20160303_092627_mask.png",
+    "id": "Full_20160303_092627",
+    "group": "CRACK500_20160303_092627",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 27010,
+    "sha256": "4ffc99aa2a0c592154c4bfb5d592d38a208e02249bf44e01f328f335f055e233"
+  },
+  {
+    "img": "data/raw/testdata/20160303_092806.jpg",
+    "mask": "data/raw/testdata/20160303_092806_mask.png",
+    "id": "Full_20160303_092806",
+    "group": "CRACK500_20160303_092806",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 29227,
+    "sha256": "e82848f494a4781728d02a2fc624dacef0b2824e888510f7eab9658ea7c1623a"
+  },
+  {
+    "img": "data/raw/testdata/20160303_092839.jpg",
+    "mask": "data/raw/testdata/20160303_092839_mask.png",
+    "id": "Full_20160303_092839",
+    "group": "CRACK500_20160303_092839",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 65831,
+    "sha256": "b71c66b86a671c7d1f510cd8f74b45f0f7ad2fce6e5c2b2bcd70bf0452d71d11"
+  },
+  {
+    "img": "data/raw/testdata/20160303_093353.jpg",
+    "mask": "data/raw/testdata/20160303_093353_mask.png",
+    "id": "Full_20160303_093353",
+    "group": "CRACK500_20160303_093353",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 96530,
+    "sha256": "94cab3674c8812b7341531760dd41b7da311d8c6021a5693bde2bf02ca057dac"
+  },
+  {
+    "img": "data/raw/testdata/20160303_093400.jpg",
+    "mask": "data/raw/testdata/20160303_093400_mask.png",
+    "id": "Full_20160303_093400",
+    "group": "CRACK500_20160303_093400",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 81996,
+    "sha256": "f6c9238cf2ccfca04b7c08f5364bb5c5d90a535b4060ccccdfac297651986ac8"
+  },
+  {
+    "img": "data/raw/testdata/20160303_093527.jpg",
+    "mask": "data/raw/testdata/20160303_093527_mask.png",
+    "id": "Full_20160303_093527",
+    "group": "CRACK500_20160303_093527",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 106250,
+    "sha256": "e6bed61d1e37f36ac7aced5d6bcc5cb314ea8f0b98d51926c26e9764a95488c9"
+  },
+  {
+    "img": "data/raw/testdata/20160303_093537.jpg",
+    "mask": "data/raw/testdata/20160303_093537_mask.png",
+    "id": "Full_20160303_093537",
+    "group": "CRACK500_20160303_093537",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 98223,
+    "sha256": "4dc9ab1ea3e00c59ecfbed464d8be0c8a91579b73bb4512ae07eda5463986779"
+  },
+  {
+    "img": "data/raw/testdata/20160306_103613.jpg",
+    "mask": "data/raw/testdata/20160306_103613_mask.png",
+    "id": "Full_20160306_103613",
+    "group": "CRACK500_20160306_103613",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 73705,
+    "sha256": "39a7f82516066c6eadc8a2dd0a8e3c8a80b5212a58b4f72d340ea546fc719208"
+  },
+  {
+    "img": "data/raw/testdata/20160306_103632.jpg",
+    "mask": "data/raw/testdata/20160306_103632_mask.png",
+    "id": "Full_20160306_103632",
+    "group": "CRACK500_20160306_103632",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 30559,
+    "sha256": "5c90f3b0cd71094612b26ec9154fb75b5308daac25513eb69f473294d28be0dd"
+  },
+  {
+    "img": "data/raw/testdata/20160306_103638.jpg",
+    "mask": "data/raw/testdata/20160306_103638_mask.png",
+    "id": "Full_20160306_103638",
+    "group": "CRACK500_20160306_103638",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 46376,
+    "sha256": "06a5e55d8dd725567ba6d1510813c54082ef252759bdfe689e69a874a3ae875a"
+  },
+  {
+    "img": "data/raw/testdata/20160306_103657.jpg",
+    "mask": "data/raw/testdata/20160306_103657_mask.png",
+    "id": "Full_20160306_103657",
+    "group": "CRACK500_20160306_103657",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 70356,
+    "sha256": "d411feeee1be776fd4dd9a4cfaedcca4a70e77bf419e1eba93ccebfc9c939a24"
+  },
+  {
+    "img": "data/raw/testdata/20160306_103816.jpg",
+    "mask": "data/raw/testdata/20160306_103816_mask.png",
+    "id": "Full_20160306_103816",
+    "group": "CRACK500_20160306_103816",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 66610,
+    "sha256": "8c6a5248d1f8938316c70a52fae67fa593cdb0f88b913150d5653e05b183c051"
+  },
+  {
+    "img": "data/raw/testdata/20160306_103830.jpg",
+    "mask": "data/raw/testdata/20160306_103830_mask.png",
+    "id": "Full_20160306_103830",
+    "group": "CRACK500_20160306_103830",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 74942,
+    "sha256": "1ed9dd9f3bec48680a83858598712215caafaea2867b0135fb0cd64b59ad49d6"
+  },
+  {
+    "img": "data/raw/testdata/20160306_103903.jpg",
+    "mask": "data/raw/testdata/20160306_103903_mask.png",
+    "id": "Full_20160306_103903",
+    "group": "CRACK500_20160306_103903",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 144401,
+    "sha256": "f87a5481201bb2e087afc4301b37f64293ebaeea7e8e18bca8f888f5dc6f6764"
+  },
+  {
+    "img": "data/raw/testdata/20160306_104456.jpg",
+    "mask": "data/raw/testdata/20160306_104456_mask.png",
+    "id": "Full_20160306_104456",
+    "group": "CRACK500_20160306_104456",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 112077,
+    "sha256": "bd7968f7587a2b721a82f434f98ddebcf12afe72e428c779ca81858fcf3d9384"
+  },
+  {
+    "img": "data/raw/testdata/20160307_143827.jpg",
+    "mask": "data/raw/testdata/20160307_143827_mask.png",
+    "id": "Full_20160307_143827",
+    "group": "CRACK500_20160307_143827",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 5539,
+    "sha256": "e4de081f413030792cee0fafe5a93488a39ece975c20c824603c9e418cf6ecb9"
+  },
+  {
+    "img": "data/raw/testdata/20160307_144150.jpg",
+    "mask": "data/raw/testdata/20160307_144150_mask.png",
+    "id": "Full_20160307_144150",
+    "group": "CRACK500_20160307_144150",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 78953,
+    "sha256": "86d8cef73bb4db5a0412fd3f531ee192be9c7937343f08882e3a1f02a4d50489"
+  },
+  {
+    "img": "data/raw/testdata/20160307_144842.jpg",
+    "mask": "data/raw/testdata/20160307_144842_mask.png",
+    "id": "Full_20160307_144842",
+    "group": "CRACK500_20160307_144842",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 65957,
+    "sha256": "b40e4d5e932708dc42fdddcfb3bf9acf65e00fad836885ad22e322d55756a988"
+  },
+  {
+    "img": "data/raw/testdata/20160307_144916.jpg",
+    "mask": "data/raw/testdata/20160307_144916_mask.png",
+    "id": "Full_20160307_144916",
+    "group": "CRACK500_20160307_144916",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 59464,
+    "sha256": "3ab56c4296e7833be264e61e3d5509547a620de70dd640edc2882f2d3b63668e"
+  },
+  {
+    "img": "data/raw/testdata/20160307_162704.jpg",
+    "mask": "data/raw/testdata/20160307_162704_mask.png",
+    "id": "Full_20160307_162704",
+    "group": "CRACK500_20160307_162704",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 105955,
+    "sha256": "f5151eba494e7cd29419b8348f862bc5fcbb30b4918940cf8ff5b94886093ce6"
+  },
+  {
+    "img": "data/raw/testdata/20160307_163342.jpg",
+    "mask": "data/raw/testdata/20160307_163342_mask.png",
+    "id": "Full_20160307_163342",
+    "group": "CRACK500_20160307_163342",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 40501,
+    "sha256": "ab96e3d523125e17e547ab866b28fa629ea04b4b8769bfb812a6dbb0acf64825"
+  },
+  {
+    "img": "data/raw/testdata/20160307_163352.jpg",
+    "mask": "data/raw/testdata/20160307_163352_mask.png",
+    "id": "Full_20160307_163352",
+    "group": "CRACK500_20160307_163352",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 70366,
+    "sha256": "5b7d5adead12e97917fba5c7c59bb9d7dc5d6821fabed4de257a1af61afc40d1"
+  },
+  {
+    "img": "data/raw/testdata/20160307_163537.jpg",
+    "mask": "data/raw/testdata/20160307_163537_mask.png",
+    "id": "Full_20160307_163537",
+    "group": "CRACK500_20160307_163537",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 47771,
+    "sha256": "ee9803ef04a7f5227e2ad5259e4d0242834733c1cbaa56058b0834ef26dbb9bf"
+  },
+  {
+    "img": "data/raw/testdata/20160307_163552.jpg",
+    "mask": "data/raw/testdata/20160307_163552_mask.png",
+    "id": "Full_20160307_163552",
+    "group": "CRACK500_20160307_163552",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 49097,
+    "sha256": "24183a245ad80c846e93376bd87c811e31f0d8318f7ca685d362952f6a38e11c"
+  },
+  {
+    "img": "data/raw/testdata/20160307_163613.jpg",
+    "mask": "data/raw/testdata/20160307_163613_mask.png",
+    "id": "Full_20160307_163613",
+    "group": "CRACK500_20160307_163613",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 51051,
+    "sha256": "054872b343dc66a696ba06a9c60861642f30cf57ad740b49c8ccdd5b542a4e7e"
+  },
+  {
+    "img": "data/raw/testdata/20160307_163627.jpg",
+    "mask": "data/raw/testdata/20160307_163627_mask.png",
+    "id": "Full_20160307_163627",
+    "group": "CRACK500_20160307_163627",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 66063,
+    "sha256": "6f18bf159419dfc74051c64e1b47533e7c05acbdadcb6c61e23dbff9cf37e5b4"
+  },
+  {
+    "img": "data/raw/testdata/20160307_163641.jpg",
+    "mask": "data/raw/testdata/20160307_163641_mask.png",
+    "id": "Full_20160307_163641",
+    "group": "CRACK500_20160307_163641",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 40808,
+    "sha256": "2ed6930e44e59c45288149f377f39a7c13c4499fe87c8ebf9544dcaabe1443e2"
+  },
+  {
+    "img": "data/raw/testdata/20160307_164143.jpg",
+    "mask": "data/raw/testdata/20160307_164143_mask.png",
+    "id": "Full_20160307_164143",
+    "group": "CRACK500_20160307_164143",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 84317,
+    "sha256": "36c8353892a58a02840e22b0af1b3ea7fbd062e7a68e41efc0a2d261dd98cb04"
+  },
+  {
+    "img": "data/raw/testdata/20160307_164214.jpg",
+    "mask": "data/raw/testdata/20160307_164214_mask.png",
+    "id": "Full_20160307_164214",
+    "group": "CRACK500_20160307_164214",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 156764,
+    "sha256": "ceb088efd904e29b962ec1744beacd5acc331b0485e5d71a5432a3b55add34fd"
+  },
+  {
+    "img": "data/raw/testdata/20160307_164226.jpg",
+    "mask": "data/raw/testdata/20160307_164226_mask.png",
+    "id": "Full_20160307_164226",
+    "group": "CRACK500_20160307_164226",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 183409,
+    "sha256": "509dcd3243f978e0e3b1b0bdf280feab2b9c4ff863c6a976ba3307e7baa93710"
+  },
+  {
+    "img": "data/raw/testdata/20160307_164301.jpg",
+    "mask": "data/raw/testdata/20160307_164301_mask.png",
+    "id": "Full_20160307_164301",
+    "group": "CRACK500_20160307_164301",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 174030,
+    "sha256": "04412c1ff991c3c602d52f1824fb13ee8980eeef5d282fe49e27231dee345b74"
+  },
+  {
+    "img": "data/raw/testdata/20160307_164319.jpg",
+    "mask": "data/raw/testdata/20160307_164319_mask.png",
+    "id": "Full_20160307_164319",
+    "group": "CRACK500_20160307_164319",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 59635,
+    "sha256": "10aa74fda1fc54f31847eac5aa13c739f1662c3b84e54e2199f7cadc6a5bbc9a"
+  },
+  {
+    "img": "data/raw/testdata/20160307_164334.jpg",
+    "mask": "data/raw/testdata/20160307_164334_mask.png",
+    "id": "Full_20160307_164334",
+    "group": "CRACK500_20160307_164334",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 63837,
+    "sha256": "66b9970b81c6534ac3db1a048bd96c9ae98bab70f9b5962a208e43296e4774e6"
+  },
+  {
+    "img": "data/raw/testdata/20160307_164400.jpg",
+    "mask": "data/raw/testdata/20160307_164400_mask.png",
+    "id": "Full_20160307_164400",
+    "group": "CRACK500_20160307_164400",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 90931,
+    "sha256": "4b601b4e760c019abfb09ab4ec6837c5d3d54486b9c5ec2e22eb5c0689d4961f"
+  },
+  {
+    "img": "data/raw/testdata/20160307_164517.jpg",
+    "mask": "data/raw/testdata/20160307_164517_mask.png",
+    "id": "Full_20160307_164517",
+    "group": "CRACK500_20160307_164517",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 29729,
+    "sha256": "c5cd6b7798f11ec2a48b2b4d3c693027215f02a92f29e4cd79072acb249fb200"
+  },
+  {
+    "img": "data/raw/testdata/20160308_072824.jpg",
+    "mask": "data/raw/testdata/20160308_072824_mask.png",
+    "id": "Full_20160308_072824",
+    "group": "CRACK500_20160308_072824",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 110752,
+    "sha256": "045175dd1adb01b80a1b153d3ee48564196ca0286fa2274161e5b7a6f843d562"
+  },
+  {
+    "img": "data/raw/testdata/20160308_072921.jpg",
+    "mask": "data/raw/testdata/20160308_072921_mask.png",
+    "id": "Full_20160308_072921",
+    "group": "CRACK500_20160308_072921",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 94220,
+    "sha256": "4056d7448a45b93e008602348c10bc662571c492c8a98f45539cce5949b17fd5"
+  },
+  {
+    "img": "data/raw/testdata/20160308_072927.jpg",
+    "mask": "data/raw/testdata/20160308_072927_mask.png",
+    "id": "Full_20160308_072927",
+    "group": "CRACK500_20160308_072927",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 65678,
+    "sha256": "0425dac64f4f9cae7d881e83535583f9f90064dce1bafa199aa4710b31440279"
+  },
+  {
+    "img": "data/raw/testdata/20160308_072944.jpg",
+    "mask": "data/raw/testdata/20160308_072944_mask.png",
+    "id": "Full_20160308_072944",
+    "group": "CRACK500_20160308_072944",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 117086,
+    "sha256": "f733397b10bee6b947a2b15e4a480fede18585e7f8fcf9433d18f9240b76ff1b"
+  },
+  {
+    "img": "data/raw/testdata/20160308_072951.jpg",
+    "mask": "data/raw/testdata/20160308_072951_mask.png",
+    "id": "Full_20160308_072951",
+    "group": "CRACK500_20160308_072951",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 201182,
+    "sha256": "4e63a972949ab8ae24e6d83d25793e810589d93b162d1c59fe3d08c7292cd9de"
+  },
+  {
+    "img": "data/raw/testdata/20160308_073245.jpg",
+    "mask": "data/raw/testdata/20160308_073245_mask.png",
+    "id": "Full_20160308_073245",
+    "group": "CRACK500_20160308_073245",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 155492,
+    "sha256": "55ff37cb510e31704ffc7f249d538766202a34272bf9c54588cc2e87b243da09"
+  },
+  {
+    "img": "data/raw/testdata/20160308_073310.jpg",
+    "mask": "data/raw/testdata/20160308_073310_mask.png",
+    "id": "Full_20160308_073310",
+    "group": "CRACK500_20160308_073310",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 81507,
+    "sha256": "12fe4f887ab3dae4ef5181c9c4b7b6161eebda5268d76d0320d1f029a065d3fa"
+  },
+  {
+    "img": "data/raw/testdata/20160308_073406.jpg",
+    "mask": "data/raw/testdata/20160308_073406_mask.png",
+    "id": "Full_20160308_073406",
+    "group": "CRACK500_20160308_073406",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 101475,
+    "sha256": "8a9c1950bfad2de8ca5c8193d636a278720e66bf11b6a7ebae59ba8a81ce5319"
+  },
+  {
+    "img": "data/raw/testdata/20160308_073532.jpg",
+    "mask": "data/raw/testdata/20160308_073532_mask.png",
+    "id": "Full_20160308_073532",
+    "group": "CRACK500_20160308_073532",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 101158,
+    "sha256": "911bfc9b63dee2552da0ab565429dfc1a89f27c63f411ff13677d994337686d4"
+  },
+  {
+    "img": "data/raw/testdata/20160308_073736.jpg",
+    "mask": "data/raw/testdata/20160308_073736_mask.png",
+    "id": "Full_20160308_073736",
+    "group": "CRACK500_20160308_073736",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 87869,
+    "sha256": "6561f1727e65219b16f84a48d48da8670975c5c2d2bb340136b99b6d0fece69d"
+  },
+  {
+    "img": "data/raw/testdata/20160308_074101.jpg",
+    "mask": "data/raw/testdata/20160308_074101_mask.png",
+    "id": "Full_20160308_074101",
+    "group": "CRACK500_20160308_074101",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 39155,
+    "sha256": "229bc6f8050101a37849ce7d9faf155db44028a0f7243e569f2a8f4e41d57028"
+  },
+  {
+    "img": "data/raw/testdata/20160308_074134.jpg",
+    "mask": "data/raw/testdata/20160308_074134_mask.png",
+    "id": "Full_20160308_074134",
+    "group": "CRACK500_20160308_074134",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 246610,
+    "sha256": "c77a91cca0bda25c2dd824b0159186de87baa1320953709f187271363c4290d6"
+  },
+  {
+    "img": "data/raw/testdata/20160308_074321.jpg",
+    "mask": "data/raw/testdata/20160308_074321_mask.png",
+    "id": "Full_20160308_074321",
+    "group": "CRACK500_20160308_074321",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 79482,
+    "sha256": "faad4e358e4018eebe483fb8001434285bd08541d9cfb8e5dfcb696fb646191c"
+  },
+  {
+    "img": "data/raw/testdata/20160308_074330.jpg",
+    "mask": "data/raw/testdata/20160308_074330_mask.png",
+    "id": "Full_20160308_074330",
+    "group": "CRACK500_20160308_074330",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 87545,
+    "sha256": "a03f63d2bdc7c7b0b08f1bece287c0463936c2720003ad29f5a22bfd3ef15259"
+  },
+  {
+    "img": "data/raw/testdata/20160308_155516.jpg",
+    "mask": "data/raw/testdata/20160308_155516_mask.png",
+    "id": "Full_20160308_155516",
+    "group": "CRACK500_20160308_155516",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 258253,
+    "sha256": "d9ade47949fea383329230c93098c9b83809f6d2715f271af4fe69ee86e806ad"
+  },
+  {
+    "img": "data/raw/testdata/20160308_155537.jpg",
+    "mask": "data/raw/testdata/20160308_155537_mask.png",
+    "id": "Full_20160308_155537",
+    "group": "CRACK500_20160308_155537",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 53205,
+    "sha256": "064baca32868e974db860531569c256c57b007bef75f54497318ab845258019f"
+  },
+  {
+    "img": "data/raw/testdata/20160308_155731.jpg",
+    "mask": "data/raw/testdata/20160308_155731_mask.png",
+    "id": "Full_20160308_155731",
+    "group": "CRACK500_20160308_155731",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 105450,
+    "sha256": "04f63a230227cdca6af937ae2af3b61daa1ff5290e992e19502be04f3c0c3bc0"
+  },
+  {
+    "img": "data/raw/testdata/20160308_155737.jpg",
+    "mask": "data/raw/testdata/20160308_155737_mask.png",
+    "id": "Full_20160308_155737",
+    "group": "CRACK500_20160308_155737",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 118975,
+    "sha256": "c5abc92a6d2c03010db858ce65dc3f4a500d943ae0ff6d4f40b44cd697faf48d"
+  },
+  {
+    "img": "data/raw/testdata/20160308_155836.jpg",
+    "mask": "data/raw/testdata/20160308_155836_mask.png",
+    "id": "Full_20160308_155836",
+    "group": "CRACK500_20160308_155836",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 58063,
+    "sha256": "acfd5d66e308488a23bffaf367c63020dbaebf8becc0c6bd40eb17da01f4ec04"
+  },
+  {
+    "img": "data/raw/testdata/20160308_155847.jpg",
+    "mask": "data/raw/testdata/20160308_155847_mask.png",
+    "id": "Full_20160308_155847",
+    "group": "CRACK500_20160308_155847",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 64648,
+    "sha256": "9a0ba330099dc04c2880bb2e4c572a36e6ab60842cc31a59c381b02608e08599"
+  },
+  {
+    "img": "data/raw/testdata/20160308_160128.jpg",
+    "mask": "data/raw/testdata/20160308_160128_mask.png",
+    "id": "Full_20160308_160128",
+    "group": "CRACK500_20160308_160128",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 93201,
+    "sha256": "191beaeaec35746283ca9a054481857f485fba41b24a9af6fd33992d74785cc8"
+  },
+  {
+    "img": "data/raw/testdata/20160310_114418.jpg",
+    "mask": "data/raw/testdata/20160310_114418_mask.png",
+    "id": "Full_20160310_114418",
+    "group": "CRACK500_20160310_114418",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 96430,
+    "sha256": "674bf0aaa09e2780936fde356d412a4831863af9641cdaa9c110140eb900015e"
+  },
+  {
+    "img": "data/raw/testdata/20160310_114425.jpg",
+    "mask": "data/raw/testdata/20160310_114425_mask.png",
+    "id": "Full_20160310_114425",
+    "group": "CRACK500_20160310_114425",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 37294,
+    "sha256": "06e432e398dfebe43edd36ee29f515c0ba517d4f53cd5a74d1f26d1c521b172e"
+  },
+  {
+    "img": "data/raw/testdata/20160310_114429.jpg",
+    "mask": "data/raw/testdata/20160310_114429_mask.png",
+    "id": "Full_20160310_114429",
+    "group": "CRACK500_20160310_114429",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 23609,
+    "sha256": "629ead4860d396c1702f2de3126f33f52b55db276845b5188f5773fc45fa8c3c"
+  },
+  {
+    "img": "data/raw/testdata/20160310_114441.jpg",
+    "mask": "data/raw/testdata/20160310_114441_mask.png",
+    "id": "Full_20160310_114441",
+    "group": "CRACK500_20160310_114441",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 76506,
+    "sha256": "711462e5ced27492a85a9baba5f6007771839b1d90b1b3d1d4cee49a93a2f9a3"
+  },
+  {
+    "img": "data/raw/testdata/20160310_114459.jpg",
+    "mask": "data/raw/testdata/20160310_114459_mask.png",
+    "id": "Full_20160310_114459",
+    "group": "CRACK500_20160310_114459",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 29866,
+    "sha256": "c34fd6b1805488cf097bdd3d17edf2e436d6c9da3e0b9fc4015827dfb3e4bb78"
+  },
+  {
+    "img": "data/raw/testdata/20160310_114658.jpg",
+    "mask": "data/raw/testdata/20160310_114658_mask.png",
+    "id": "Full_20160310_114658",
+    "group": "CRACK500_20160310_114658",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 19807,
+    "sha256": "8d9444ed82b8fc2f3d83fb5d230d994b4f37e71da76236a5fa78867da45eee25"
+  },
+  {
+    "img": "data/raw/testdata/20160316_141736.jpg",
+    "mask": "data/raw/testdata/20160316_141736_mask.png",
+    "id": "Full_20160316_141736",
+    "group": "CRACK500_20160316_141736",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 65400,
+    "sha256": "7f75df13399fb964221c5ec34a2040bd0f9569081a5a127f896ed35793fd9112"
+  },
+  {
+    "img": "data/raw/testdata/20160316_142027.jpg",
+    "mask": "data/raw/testdata/20160316_142027_mask.png",
+    "id": "Full_20160316_142027",
+    "group": "CRACK500_20160316_142027",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 76221,
+    "sha256": "8b7bd51a69a8e046ab50c8208d3a3623c3e9a6bdf6dc03489671aca20701d6a4"
+  },
+  {
+    "img": "data/raw/testdata/20160316_142031.jpg",
+    "mask": "data/raw/testdata/20160316_142031_mask.png",
+    "id": "Full_20160316_142031",
+    "group": "CRACK500_20160316_142031",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 30310,
+    "sha256": "a11b313622c26c045f418f0e0b4978bf462225af36978416f030ef9b3996cefc"
+  },
+  {
+    "img": "data/raw/testdata/20160316_142035.jpg",
+    "mask": "data/raw/testdata/20160316_142035_mask.png",
+    "id": "Full_20160316_142035",
+    "group": "CRACK500_20160316_142035",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 18201,
+    "sha256": "523c7492e621f77b5d5b21d6dcc0047cca7a3552e419e769053bdf6d70a6e266"
+  },
+  {
+    "img": "data/raw/testdata/20160316_144230.jpg",
+    "mask": "data/raw/testdata/20160316_144230_mask.png",
+    "id": "Full_20160316_144230",
+    "group": "CRACK500_20160316_144230",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 161540,
+    "sha256": "233d486b94bfff4af42ac4f5612e622b8e54faaa439fbd912eec08feb586467a"
+  },
+  {
+    "img": "data/raw/testdata/20160316_144241.jpg",
+    "mask": "data/raw/testdata/20160316_144241_mask.png",
+    "id": "Full_20160316_144241",
+    "group": "CRACK500_20160316_144241",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 100520,
+    "sha256": "82bc1ea06e26e7b2686834cbe661f866c5b91a975e0b7d0b9251b6b9323a9d0a"
+  },
+  {
+    "img": "data/raw/testdata/20160316_144431.jpg",
+    "mask": "data/raw/testdata/20160316_144431_mask.png",
+    "id": "Full_20160316_144431",
+    "group": "CRACK500_20160316_144431",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 228054,
+    "sha256": "bc9e1cab48e8c8e53a537e8c6e8b87f5eb0aee2813de34986fc9e42dc04d5af2"
+  },
+  {
+    "img": "data/raw/testdata/20160318_084343.jpg",
+    "mask": "data/raw/testdata/20160318_084343_mask.png",
+    "id": "Full_20160318_084343",
+    "group": "CRACK500_20160318_084343",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 119090,
+    "sha256": "f721002e4a2f18162aa4b1d4cecf28f6795c25b5eae1840432be411b7256ff5e"
+  },
+  {
+    "img": "data/raw/testdata/20160318_181712.jpg",
+    "mask": "data/raw/testdata/20160318_181712_mask.png",
+    "id": "Full_20160318_181712",
+    "group": "CRACK500_20160318_181712",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 39088,
+    "sha256": "20a1f754b1eb818d50ea88c46c9839cfe43b09c7a98c51a9167e0dc8378947af"
+  },
+  {
+    "img": "data/raw/testdata/20160321_183909.jpg",
+    "mask": "data/raw/testdata/20160321_183909_mask.png",
+    "id": "Full_20160321_183909",
+    "group": "CRACK500_20160321_183909",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 81454,
+    "sha256": "1683b8d58d6efaf92a4e1c8376f422cf99c43a7d71c0924be6a88e442ec5ffc8"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154334.jpg",
+    "mask": "data/raw/testdata/20160328_154334_mask.png",
+    "id": "Full_20160328_154334",
+    "group": "CRACK500_20160328_154334",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 122477,
+    "sha256": "807e7e56189b044ab45ae02cf567d2b6bf1b8dfcea788966bd5b3883f846cf50"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154339.jpg",
+    "mask": "data/raw/testdata/20160328_154339_mask.png",
+    "id": "Full_20160328_154339",
+    "group": "CRACK500_20160328_154339",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 119364,
+    "sha256": "b861330650c5814ee4ac9dc2c975cdec0b51d9d97a561cce405aa7574eededd4"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154352.jpg",
+    "mask": "data/raw/testdata/20160328_154352_mask.png",
+    "id": "Full_20160328_154352",
+    "group": "CRACK500_20160328_154352",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 145399,
+    "sha256": "07e6893f5f1575411717bceef2c74389d462ab3e8df54aeef9abba1f3502605f"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154356.jpg",
+    "mask": "data/raw/testdata/20160328_154356_mask.png",
+    "id": "Full_20160328_154356",
+    "group": "CRACK500_20160328_154356",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 167346,
+    "sha256": "fc94d164b3be4df909080ef8660f6023842af656672d60da780a67500ed90f28"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154429.jpg",
+    "mask": "data/raw/testdata/20160328_154429_mask.png",
+    "id": "Full_20160328_154429",
+    "group": "CRACK500_20160328_154429",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 150104,
+    "sha256": "6ad8492d8289e83a785471f272a87cc47ab0096129ba3b4101a83e941dfdc696"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154452.jpg",
+    "mask": "data/raw/testdata/20160328_154452_mask.png",
+    "id": "Full_20160328_154452",
+    "group": "CRACK500_20160328_154452",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 158746,
+    "sha256": "07a71bf03ee43fcf40b5c57d481968b7eb5dcab12df7ec9ad64b0d6411033922"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154454.jpg",
+    "mask": "data/raw/testdata/20160328_154454_mask.png",
+    "id": "Full_20160328_154454",
+    "group": "CRACK500_20160328_154454",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 164345,
+    "sha256": "c78c8201626bf2b60f1bc30d6f24cc2372959e4879d300af24fa6e2869ee5681"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154535.jpg",
+    "mask": "data/raw/testdata/20160328_154535_mask.png",
+    "id": "Full_20160328_154535",
+    "group": "CRACK500_20160328_154535",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 119300,
+    "sha256": "695ba10ff0270b014c4ffcf7cb7d47fbf9e3247d7399a7d4f19086694b91e9ab"
+  },
+  {
+    "img": "data/raw/testdata/20160328_154540.jpg",
+    "mask": "data/raw/testdata/20160328_154540_mask.png",
+    "id": "Full_20160328_154540",
+    "group": "CRACK500_20160328_154540",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 137558,
+    "sha256": "4e1673c43bd90fed48973c509c84f21cf9036c7805fe8dfaad962ddd021ec433"
+  },
+  {
+    "img": "data/raw/testdata/20160329_093920.jpg",
+    "mask": "data/raw/testdata/20160329_093920_mask.png",
+    "id": "Full_20160329_093920",
+    "group": "CRACK500_20160329_093920",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 118519,
+    "sha256": "43fdbd3f24ce68afa9a95b22edcbe3711a43cb05fb8395475bb14cfdb3f4e1f4"
+  },
+  {
+    "img": "data/raw/testdata/20160329_093924.jpg",
+    "mask": "data/raw/testdata/20160329_093924_mask.png",
+    "id": "Full_20160329_093924",
+    "group": "CRACK500_20160329_093924",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 136074,
+    "sha256": "55bf4f2e805024d62a92763fc0df9b29c7d83ad871072ed93dad2253f4dff5bb"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094003.jpg",
+    "mask": "data/raw/testdata/20160329_094003_mask.png",
+    "id": "Full_20160329_094003",
+    "group": "CRACK500_20160329_094003",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 84023,
+    "sha256": "f4dc87d3a16aa470b122434c988925c2f0d6b25a4a3c9b7a4b011886ed6ad87f"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094006.jpg",
+    "mask": "data/raw/testdata/20160329_094006_mask.png",
+    "id": "Full_20160329_094006",
+    "group": "CRACK500_20160329_094006",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 113023,
+    "sha256": "2d77ce4cac12dd6bad201d9e3dc7d1c5defbb57d101fcb86cd0a119f233e73fb"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094010.jpg",
+    "mask": "data/raw/testdata/20160329_094010_mask.png",
+    "id": "Full_20160329_094010",
+    "group": "CRACK500_20160329_094010",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 69110,
+    "sha256": "d324d322be7c529ed4086f9c6249c85912123b4ddf92583e2b55318a34294484"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094016.jpg",
+    "mask": "data/raw/testdata/20160329_094016_mask.png",
+    "id": "Full_20160329_094016",
+    "group": "CRACK500_20160329_094016",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 152050,
+    "sha256": "758f7fa0a03339c5a250405d9ee15aa100147bb0d01c71089d966a878caaca6d"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094025.jpg",
+    "mask": "data/raw/testdata/20160329_094025_mask.png",
+    "id": "Full_20160329_094025",
+    "group": "CRACK500_20160329_094025",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 127521,
+    "sha256": "9970f5d2195b49b0044a7c8c656e304436fd179a89563f3661cef7efc3376440"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094055.jpg",
+    "mask": "data/raw/testdata/20160329_094055_mask.png",
+    "id": "Full_20160329_094055",
+    "group": "CRACK500_20160329_094055",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 74688,
+    "sha256": "b973189c84f56a4c9e16ed635c7505345090de48d246a3c4bdaa658c7e9c3333"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094452.jpg",
+    "mask": "data/raw/testdata/20160329_094452_mask.png",
+    "id": "Full_20160329_094452",
+    "group": "CRACK500_20160329_094452",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 234139,
+    "sha256": "4b34bf5403700f0d85cd6408f42c95e522f31197bec3aec3978a8f696062a0a0"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094459.jpg",
+    "mask": "data/raw/testdata/20160329_094459_mask.png",
+    "id": "Full_20160329_094459",
+    "group": "CRACK500_20160329_094459",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 200335,
+    "sha256": "a91711556a00b376e4e05d24a16b0c15f4323028f22564f9a59113d948e7cf2c"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094507.jpg",
+    "mask": "data/raw/testdata/20160329_094507_mask.png",
+    "id": "Full_20160329_094507",
+    "group": "CRACK500_20160329_094507",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 90728,
+    "sha256": "2a61323c9c3381f9101222bae53e972ccd2e5809fa619935f2742eb53a6b7575"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094512.jpg",
+    "mask": "data/raw/testdata/20160329_094512_mask.png",
+    "id": "Full_20160329_094512",
+    "group": "CRACK500_20160329_094512",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 155948,
+    "sha256": "01f4ea2ad41583330bd70fbeee7667065d27448a075e850d13eb8108b3c69b1a"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094527.jpg",
+    "mask": "data/raw/testdata/20160329_094527_mask.png",
+    "id": "Full_20160329_094527",
+    "group": "CRACK500_20160329_094527",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 69196,
+    "sha256": "ff5fe39d1f44ace80b2799085e1f0991c9c399b82d8bb380c999c628ccea8199"
+  },
+  {
+    "img": "data/raw/testdata/20160329_094632.jpg",
+    "mask": "data/raw/testdata/20160329_094632_mask.png",
+    "id": "Full_20160329_094632",
+    "group": "CRACK500_20160329_094632",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 61042,
+    "sha256": "a655211b3a22f4070fe71ac9075518da7afb0a86b50605385347509dda91413e"
+  },
+  {
+    "img": "data/raw/testdata/20160329_101342.jpg",
+    "mask": "data/raw/testdata/20160329_101342_mask.png",
+    "id": "Full_20160329_101342",
+    "group": "CRACK500_20160329_101342",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 59038,
+    "sha256": "343af9a44057b0bdc53ae181285f7ae5b456e3f7779d4378dec6c44e386f430a"
+  },
+  {
+    "img": "data/raw/testdata/20160329_101347.jpg",
+    "mask": "data/raw/testdata/20160329_101347_mask.png",
+    "id": "Full_20160329_101347",
+    "group": "CRACK500_20160329_101347",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 67540,
+    "sha256": "fc836dcc8b115c0ce5c4f2264ef4f18e3b40d844270eecc933a2f91772b6e793"
+  },
+  {
+    "img": "data/raw/testdata/20160329_101503.jpg",
+    "mask": "data/raw/testdata/20160329_101503_mask.png",
+    "id": "Full_20160329_101503",
+    "group": "CRACK500_20160329_101503",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 89840,
+    "sha256": "fb19c14ac3f2b390c90f2b0a1916f521ded6f3d72e0f050a9ec641bbcac3c44f"
+  },
+  {
+    "img": "data/raw/testdata/20160329_101507.jpg",
+    "mask": "data/raw/testdata/20160329_101507_mask.png",
+    "id": "Full_20160329_101507",
+    "group": "CRACK500_20160329_101507",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 72109,
+    "sha256": "c50d30b07685b1589b470ad40764e4b42aab8350232f2375aa5a850655f4777d"
+  },
+  {
+    "img": "data/raw/testdata/20160329_101511.jpg",
+    "mask": "data/raw/testdata/20160329_101511_mask.png",
+    "id": "Full_20160329_101511",
+    "group": "CRACK500_20160329_101511",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 87095,
+    "sha256": "6726160b4ae28046a3729cf17cad94fc8941236ff9b659e4101382891dd97a08"
+  },
+  {
+    "img": "data/raw/testdata/20160329_101514.jpg",
+    "mask": "data/raw/testdata/20160329_101514_mask.png",
+    "id": "Full_20160329_101514",
+    "group": "CRACK500_20160329_101514",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 88363,
+    "sha256": "561c00086a2e5bb163e0a64bc977c2d4b07e55ee9b00fd6c8111de12b74ff324"
+  },
+  {
+    "img": "data/raw/testdata/20160329_101520.jpg",
+    "mask": "data/raw/testdata/20160329_101520_mask.png",
+    "id": "Full_20160329_101520",
+    "group": "CRACK500_20160329_101520",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 89411,
+    "sha256": "2886002a95b0463816ec4208316b06964f8f19769b61dec001a4a9fdb03df911"
+  },
+  {
+    "img": "data/raw/testdata/20160329_101524.jpg",
+    "mask": "data/raw/testdata/20160329_101524_mask.png",
+    "id": "Full_20160329_101524",
+    "group": "CRACK500_20160329_101524",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 83495,
+    "sha256": "87a7fa0d4c4f35452ae83a7728a1b35bf5a55247fc271a6f266d2381d67c0bc7"
+  },
+  {
+    "img": "data/raw/testdata/20160329_103530.jpg",
+    "mask": "data/raw/testdata/20160329_103530_mask.png",
+    "id": "Full_20160329_103530",
+    "group": "CRACK500_20160329_103530",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 72722,
+    "sha256": "4853e5f8efd54af56b63c3f31c3c7fdb3dc3d9e39cd34f41cdc50bb80f9d9126"
+  },
+  {
+    "img": "data/raw/testdata/20160329_103609.jpg",
+    "mask": "data/raw/testdata/20160329_103609_mask.png",
+    "id": "Full_20160329_103609",
+    "group": "CRACK500_20160329_103609",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 82765,
+    "sha256": "fd1bd131c95f9e650d63f5f995c15c1afce82575d1b767245a6d9ff4d15c40b7"
+  },
+  {
+    "img": "data/raw/testdata/20160329_103626.jpg",
+    "mask": "data/raw/testdata/20160329_103626_mask.png",
+    "id": "Full_20160329_103626",
+    "group": "CRACK500_20160329_103626",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 84975,
+    "sha256": "5898e15713d85d4b475e39c9cfc78d67eccad1d889416604d0bdc22abfbd5737"
+  },
+  {
+    "img": "data/raw/testdata/20160329_103800.jpg",
+    "mask": "data/raw/testdata/20160329_103800_mask.png",
+    "id": "Full_20160329_103800",
+    "group": "CRACK500_20160329_103800",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 73304,
+    "sha256": "7adc09d5904f176d006ffb18cc0cc861dfb660334422767b536025ece242d77f"
+  },
+  {
+    "img": "data/raw/testdata/20160329_103807.jpg",
+    "mask": "data/raw/testdata/20160329_103807_mask.png",
+    "id": "Full_20160329_103807",
+    "group": "CRACK500_20160329_103807",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 86754,
+    "sha256": "a50a246821668773a0e019f4ad2468e6f8cf0ed50206762767535ec89ac52069"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104024.jpg",
+    "mask": "data/raw/testdata/20160329_104024_mask.png",
+    "id": "Full_20160329_104024",
+    "group": "CRACK500_20160329_104024",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 119073,
+    "sha256": "611b9783e66f0832a10c1353334aaec26e5a4432395b1472668002d3a2785f60"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104031.jpg",
+    "mask": "data/raw/testdata/20160329_104031_mask.png",
+    "id": "Full_20160329_104031",
+    "group": "CRACK500_20160329_104031",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 165327,
+    "sha256": "2da3a60caa09bc45c8287830beb126dd5d960c560dfd710bd01b1a3dffc195eb"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104035.jpg",
+    "mask": "data/raw/testdata/20160329_104035_mask.png",
+    "id": "Full_20160329_104035",
+    "group": "CRACK500_20160329_104035",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 186399,
+    "sha256": "7698f9a7d9e000d92e1f874268a97f3cac0b0355a215099ecd6ea34fd5c436da"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104038.jpg",
+    "mask": "data/raw/testdata/20160329_104038_mask.png",
+    "id": "Full_20160329_104038",
+    "group": "CRACK500_20160329_104038",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 138046,
+    "sha256": "def72ecbf7e289b025db56cb3469ba74a5d59b07e4bb01cec6a143997bfbc65e"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104100.jpg",
+    "mask": "data/raw/testdata/20160329_104100_mask.png",
+    "id": "Full_20160329_104100",
+    "group": "CRACK500_20160329_104100",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 146977,
+    "sha256": "a78ee5a8ba5fef642237f64adb460fa312022b73e94165ae68732dea658eaeaf"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104107.jpg",
+    "mask": "data/raw/testdata/20160329_104107_mask.png",
+    "id": "Full_20160329_104107",
+    "group": "CRACK500_20160329_104107",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 146891,
+    "sha256": "32a1823f827509fcb0711312280ac372a2ef7af5224b837286fc060c75daca44"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104111.jpg",
+    "mask": "data/raw/testdata/20160329_104111_mask.png",
+    "id": "Full_20160329_104111",
+    "group": "CRACK500_20160329_104111",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 126798,
+    "sha256": "51892875b6f407d2cb072a870fa8066a988e29a383f3e45c5541a96cd3512d69"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104117.jpg",
+    "mask": "data/raw/testdata/20160329_104117_mask.png",
+    "id": "Full_20160329_104117",
+    "group": "CRACK500_20160329_104117",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 95214,
+    "sha256": "9bcf4ad247e57f01aa87c86dee3d4c1da931de3543c14428a2fe43ea2ce14711"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104120.jpg",
+    "mask": "data/raw/testdata/20160329_104120_mask.png",
+    "id": "Full_20160329_104120",
+    "group": "CRACK500_20160329_104120",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 86930,
+    "sha256": "bb5941e58c8c6864ac89565d51879a61512770c115e428911d151e2e3cf2c058"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104133.jpg",
+    "mask": "data/raw/testdata/20160329_104133_mask.png",
+    "id": "Full_20160329_104133",
+    "group": "CRACK500_20160329_104133",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 89516,
+    "sha256": "3c4050b2cb10690e9753d56f1bbd3e809c1a52e30ded54ee1912bb671e5b91cd"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104152.jpg",
+    "mask": "data/raw/testdata/20160329_104152_mask.png",
+    "id": "Full_20160329_104152",
+    "group": "CRACK500_20160329_104152",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 118768,
+    "sha256": "50a4427c5be62965be139ca2d2d18c2c3cb6a0b6ad07881410cca9384bad4273"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104201.jpg",
+    "mask": "data/raw/testdata/20160329_104201_mask.png",
+    "id": "Full_20160329_104201",
+    "group": "CRACK500_20160329_104201",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 76931,
+    "sha256": "8451872bbf7c4ff320b6b43dd76e6cac87ac0dd7153b6755952f44a423a85aa2"
+  },
+  {
+    "img": "data/raw/testdata/20160329_104205.jpg",
+    "mask": "data/raw/testdata/20160329_104205_mask.png",
+    "id": "Full_20160329_104205",
+    "group": "CRACK500_20160329_104205",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 88748,
+    "sha256": "c5e05faa88ad68e7f9f4630f70538d8841bd48ec61f833c194b65a4352d866de"
+  },
+  {
+    "img": "data/raw/testdata/20160329_111111.jpg",
+    "mask": "data/raw/testdata/20160329_111111_mask.png",
+    "id": "Full_20160329_111111",
+    "group": "CRACK500_20160329_111111",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 53090,
+    "sha256": "0b55f60982cb7d37c1c31cb6d7a7698f68d0aa0491b6d635090a430d3d7d78de"
+  },
+  {
+    "img": "data/raw/testdata/20160329_115529.jpg",
+    "mask": "data/raw/testdata/20160329_115529_mask.png",
+    "id": "Full_20160329_115529",
+    "group": "CRACK500_20160329_115529",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 232423,
+    "sha256": "aef32866a2a16218f578af5beb7b0ae45b93b7c77db047e8cd5663e961a4ef2f"
+  },
+  {
+    "img": "data/raw/testdata/20160329_115531.jpg",
+    "mask": "data/raw/testdata/20160329_115531_mask.png",
+    "id": "Full_20160329_115531",
+    "group": "CRACK500_20160329_115531",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 178633,
+    "sha256": "307372eb217afe5019c6a2255e02769c98cc3a7a7d9c725e6c0929b6ff41b65f"
+  },
+  {
+    "img": "data/raw/testdata/20160330_160938.jpg",
+    "mask": "data/raw/testdata/20160330_160938_mask.png",
+    "id": "Full_20160330_160938",
+    "group": "CRACK500_20160330_160938",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 49376,
+    "sha256": "fb330306ad3b15e5db71ce73f03697631dd114d66bb3c9a199254f5530607d73"
+  },
+  {
+    "img": "data/raw/testdata/20160330_160957.jpg",
+    "mask": "data/raw/testdata/20160330_160957_mask.png",
+    "id": "Full_20160330_160957",
+    "group": "CRACK500_20160330_160957",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 169386,
+    "sha256": "578cdf68aab4320bf6bfcb235b977049354738ea56eb1aee2fd44c90a49d89e4"
+  },
+  {
+    "img": "data/raw/testdata/20160330_163725.jpg",
+    "mask": "data/raw/testdata/20160330_163725_mask.png",
+    "id": "Full_20160330_163725",
+    "group": "CRACK500_20160330_163725",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 65499,
+    "sha256": "6daa7204ce6a34162cebb9eb0939ca7bd1ac9b7d462bd3140316b857db4716cc"
+  },
+  {
+    "img": "data/raw/testdata/20160330_163855.jpg",
+    "mask": "data/raw/testdata/20160330_163855_mask.png",
+    "id": "Full_20160330_163855",
+    "group": "CRACK500_20160330_163855",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 66014,
+    "sha256": "c06f557f365c0469b674439a0fde550290d5f87731b2433f6b75f32084274081"
+  },
+  {
+    "img": "data/raw/testdata/20160330_163941.jpg",
+    "mask": "data/raw/testdata/20160330_163941_mask.png",
+    "id": "Full_20160330_163941",
+    "group": "CRACK500_20160330_163941",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 47941,
+    "sha256": "c88d1fbd9d9626703dcf2135b424fa55693c83caebcd89a6853d5111ab90ced4"
+  },
+  {
+    "img": "data/raw/testdata/20160330_163946.jpg",
+    "mask": "data/raw/testdata/20160330_163946_mask.png",
+    "id": "Full_20160330_163946",
+    "group": "CRACK500_20160330_163946",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 50550,
+    "sha256": "9bb9505ef7123fea24c4e4a406b64c8ef4ac3ec7c6857f6f56a6ee44434577cc"
+  },
+  {
+    "img": "data/raw/testdata/20160330_164743.jpg",
+    "mask": "data/raw/testdata/20160330_164743_mask.png",
+    "id": "Full_20160330_164743",
+    "group": "CRACK500_20160330_164743",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 129809,
+    "sha256": "105a8a069ec6d0d94dfc7ac4dd68963abc58fc8f256f2bedaab4fbc7a5895849"
+  },
+  {
+    "img": "data/raw/testdata/20160330_164935.jpg",
+    "mask": "data/raw/testdata/20160330_164935_mask.png",
+    "id": "Full_20160330_164935",
+    "group": "CRACK500_20160330_164935",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 75746,
+    "sha256": "a93b9cb1ed1e0058fe209bcd91184dd746cfc4d5dea9897e7141928b258cffa8"
+  },
+  {
+    "img": "data/raw/testdata/20160413_113422.jpg",
+    "mask": "data/raw/testdata/20160413_113422_mask.png",
+    "id": "Full_20160413_113422",
+    "group": "CRACK500_20160413_113422",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 45218,
+    "sha256": "5bdd569495747560713ffef839313c3e6cf9c5bc9df0f5346952bc8edf10e924"
+  },
+  {
+    "img": "data/raw/testdata/20160415_191330.jpg",
+    "mask": "data/raw/testdata/20160415_191330_mask.png",
+    "id": "Full_20160415_191330",
+    "group": "CRACK500_20160415_191330",
+    "height": 1440,
+    "width": 2560,
+    "pixels": 100997,
+    "sha256": "ed127692ba4fdafd6a77bd1703586f87e10500d749c8d43c89ed654353b13cc3"
+  },
+  {
+    "img": "data/raw/testdata/IMG_1725.JPG",
+    "mask": "data/raw/testdata/IMG_1725_mask.png",
+    "id": "Full_IMG_1725",
+    "group": "CRACK500_IMG_1725",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 74578,
+    "sha256": "df161f4c3075f5525649d5e90a67d4fae32d9ba32728d1633af026f2c9fb2ded"
+  },
+  {
+    "img": "data/raw/testdata/IMG_1729.JPG",
+    "mask": "data/raw/testdata/IMG_1729_mask.png",
+    "id": "Full_IMG_1729",
+    "group": "CRACK500_IMG_1729",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 298191,
+    "sha256": "b3442a84fb5eab562177cc8fb31c8e234b729953c147731fa51704c35dc8a860"
+  },
+  {
+    "img": "data/raw/testdata/IMG_1730.JPG",
+    "mask": "data/raw/testdata/IMG_1730_mask.png",
+    "id": "Full_IMG_1730",
+    "group": "CRACK500_IMG_1730",
+    "height": 3180,
+    "width": 2448,
+    "pixels": 134533,
+    "sha256": "63049219d8813c68d579110120ccd84ba466166325b7d1e5814eb07340b99790"
+  },
+  {
+    "img": "data/raw/testdata/IMG_1731.JPG",
+    "mask": "data/raw/testdata/IMG_1731_mask.png",
+    "id": "Full_IMG_1731",
+    "group": "CRACK500_IMG_1731",
+    "height": 3168,
+    "width": 2448,
+    "pixels": 96305,
+    "sha256": "07f28db197ab0414d10c95e749385c5637ade095b03c2c7b815321caec5fc773"
+  },
+  {
+    "img": "data/raw/testdata/IMG_1732.JPG",
+    "mask": "data/raw/testdata/IMG_1732_mask.png",
+    "id": "Full_IMG_1732",
+    "group": "CRACK500_IMG_1732",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 188053,
+    "sha256": "455292e9c79dc555eae5ac633274128f0a6c1b2a7ada762409554e8d1dabdae9"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2740.JPG",
+    "mask": "data/raw/testdata/IMG_2740_mask.png",
+    "id": "Full_IMG_2740",
+    "group": "CRACK500_IMG_2740",
+    "height": 1904,
+    "width": 2592,
+    "pixels": 107414,
+    "sha256": "a47a203800b2c23ba0e3c3b7c5bd056159163d5293c9f6c369678915073ff773"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2906.JPG",
+    "mask": "data/raw/testdata/IMG_2906_mask.png",
+    "id": "Full_IMG_2906",
+    "group": "CRACK500_IMG_2906",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 83750,
+    "sha256": "8d498ac6a8436c88f4b3d6c917b3e89407487f5f349cf5ef408161a056d83457"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2907.JPG",
+    "mask": "data/raw/testdata/IMG_2907_mask.png",
+    "id": "Full_IMG_2907",
+    "group": "CRACK500_IMG_2907",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 85032,
+    "sha256": "ac38ad84436b7bcbe29a9f030b4191479ebdc4eb98ea87e0518c1aa9ca22c5e2"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2908.JPG",
+    "mask": "data/raw/testdata/IMG_2908_mask.png",
+    "id": "Full_IMG_2908",
+    "group": "CRACK500_IMG_2908",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 91521,
+    "sha256": "03be376c002bf41a36077eb8799e63d0a37a0b6639359a21b4ccb9026eeba6b4"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2909.JPG",
+    "mask": "data/raw/testdata/IMG_2909_mask.png",
+    "id": "Full_IMG_2909",
+    "group": "CRACK500_IMG_2909",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 153601,
+    "sha256": "1a44fef3117d3af2cdafde774783e0582e717d598c346116f2ce63dd844197d5"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2910.JPG",
+    "mask": "data/raw/testdata/IMG_2910_mask.png",
+    "id": "Full_IMG_2910",
+    "group": "CRACK500_IMG_2910",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 59004,
+    "sha256": "20d58f9ee1036dce195c04463dde5352b6b8806aae51bfae84376324e82bf5b0"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2911.JPG",
+    "mask": "data/raw/testdata/IMG_2911_mask.png",
+    "id": "Full_IMG_2911",
+    "group": "CRACK500_IMG_2911",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 64997,
+    "sha256": "b2124a5b99b1cdbf160a5dad20d707b56bc5ee55253455e46d49668b0bb38a98"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2912.JPG",
+    "mask": "data/raw/testdata/IMG_2912_mask.png",
+    "id": "Full_IMG_2912",
+    "group": "CRACK500_IMG_2912",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 84274,
+    "sha256": "02379167916efddde9072fbafa3a67e3f3600aa54430a4f1402f7618b47c29ac"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2913.JPG",
+    "mask": "data/raw/testdata/IMG_2913_mask.png",
+    "id": "Full_IMG_2913",
+    "group": "CRACK500_IMG_2913",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 131448,
+    "sha256": "fd02d99013c26a196af0b130ba5473b07b4fbc8f11010e2eab745d742913f8f3"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2915.JPG",
+    "mask": "data/raw/testdata/IMG_2915_mask.png",
+    "id": "Full_IMG_2915",
+    "group": "CRACK500_IMG_2915",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 119067,
+    "sha256": "ef36e0f9c2f92dc52b2f06ba3d0046757975ad637533d97d00468c91033e6d81"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2927.JPG",
+    "mask": "data/raw/testdata/IMG_2927_mask.png",
+    "id": "Full_IMG_2927",
+    "group": "CRACK500_IMG_2927",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 30982,
+    "sha256": "98bd329c09f1da186b7e8f5cfd402d45e2c55b02e34f1eb39a2a5340913cc86c"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2928.JPG",
+    "mask": "data/raw/testdata/IMG_2928_mask.png",
+    "id": "Full_IMG_2928",
+    "group": "CRACK500_IMG_2928",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 84153,
+    "sha256": "1579c1f5a92e4fedfa77b1754f24e5007ec3d1529e3de3481bcf1b8a3a13883d"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2939.JPG",
+    "mask": "data/raw/testdata/IMG_2939_mask.png",
+    "id": "Full_IMG_2939",
+    "group": "CRACK500_IMG_2939",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 84803,
+    "sha256": "70d5a90c2b58d5e11132f672377058fec653514abc547b0cd93d2ba46e111a91"
+  },
+  {
+    "img": "data/raw/testdata/IMG_2944.JPG",
+    "mask": "data/raw/testdata/IMG_2944_mask.png",
+    "id": "Full_IMG_2944",
+    "group": "CRACK500_IMG_2944",
+    "height": 1936,
+    "width": 2592,
+    "pixels": 240288,
+    "sha256": "86e78cb69b335315b7f3c198f1ccfa6cdebc9b938875846650b8c678b1a52f63"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5746.JPG",
+    "mask": "data/raw/testdata/IMG_5746_mask.png",
+    "id": "Full_IMG_5746",
+    "group": "CRACK500_IMG_5746",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 93255,
+    "sha256": "9f5174bb1f3198e0ff4dc9a0e9585e27c71ed5bf9e13287a274a866e436a7f08"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5747.JPG",
+    "mask": "data/raw/testdata/IMG_5747_mask.png",
+    "id": "Full_IMG_5747",
+    "group": "CRACK500_IMG_5747",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 66438,
+    "sha256": "f35398b6bf48a951c3eb3a272b7bd0f2cb9cf22df1af61396121fb6c7e043226"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5749.JPG",
+    "mask": "data/raw/testdata/IMG_5749_mask.png",
+    "id": "Full_IMG_5749",
+    "group": "CRACK500_IMG_5749",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 184962,
+    "sha256": "d97d7e47dadaec50dc3e57ee229c3d1bf6ca92a3d79c108ceb4abf97522acee1"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5751.JPG",
+    "mask": "data/raw/testdata/IMG_5751_mask.png",
+    "id": "Full_IMG_5751",
+    "group": "CRACK500_IMG_5751",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 288084,
+    "sha256": "62fc6004fccf72810c826321c82253ef83c647f7477835ec32615de21fafdaf0"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5752.JPG",
+    "mask": "data/raw/testdata/IMG_5752_mask.png",
+    "id": "Full_IMG_5752",
+    "group": "CRACK500_IMG_5752",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 41285,
+    "sha256": "338ea758fd130427b25f913fd9975070a758aabe368b9553b1bf014157a8348f"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5758.JPG",
+    "mask": "data/raw/testdata/IMG_5758_mask.png",
+    "id": "Full_IMG_5758",
+    "group": "CRACK500_IMG_5758",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 81980,
+    "sha256": "92b605afb1ea23f600e4528b979e90e0fa2f826e8ce047cac213e890a07a1529"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5759.JPG",
+    "mask": "data/raw/testdata/IMG_5759_mask.png",
+    "id": "Full_IMG_5759",
+    "group": "CRACK500_IMG_5759",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 65142,
+    "sha256": "643a1fd318deeea69e73137d32faacf9580c40e222fb06091866b06c47e44523"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5763.JPG",
+    "mask": "data/raw/testdata/IMG_5763_mask.png",
+    "id": "Full_IMG_5763",
+    "group": "CRACK500_IMG_5763",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 75838,
+    "sha256": "b8fed17e12ad896c5b202b8ad67e66830bfb3f4981e8132241298e8d90d3f9f2"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5764.JPG",
+    "mask": "data/raw/testdata/IMG_5764_mask.png",
+    "id": "Full_IMG_5764",
+    "group": "CRACK500_IMG_5764",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 356134,
+    "sha256": "483f9ebd3277a42909b11ea08afcfd20d7e2dc714d6474b0d93f496b175972f3"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5765.JPG",
+    "mask": "data/raw/testdata/IMG_5765_mask.png",
+    "id": "Full_IMG_5765",
+    "group": "CRACK500_IMG_5765",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 183515,
+    "sha256": "1661cff107415865a2ab159d269684d2ebb3785cbd93a912ad75b589ab29654e"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5766.JPG",
+    "mask": "data/raw/testdata/IMG_5766_mask.png",
+    "id": "Full_IMG_5766",
+    "group": "CRACK500_IMG_5766",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 250475,
+    "sha256": "524bae56cf298263a0909fd827404f78bc198107507b2e987fccc800382ecd4e"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5767.JPG",
+    "mask": "data/raw/testdata/IMG_5767_mask.png",
+    "id": "Full_IMG_5767",
+    "group": "CRACK500_IMG_5767",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 238322,
+    "sha256": "8a53946ea28d4c377ccdc7ac926fcda9217225c376478f940ea8a03795dded4c"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5774.JPG",
+    "mask": "data/raw/testdata/IMG_5774_mask.png",
+    "id": "Full_IMG_5774",
+    "group": "CRACK500_IMG_5774",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 70888,
+    "sha256": "5caf3acbcf60d24b883744cb0aec735f147c4f2dd9cd1fbd1ffaa80a54257230"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5775.JPG",
+    "mask": "data/raw/testdata/IMG_5775_mask.png",
+    "id": "Full_IMG_5775",
+    "group": "CRACK500_IMG_5775",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 119777,
+    "sha256": "6f1658f56d580670e9ac9d986fcb40da67f335278756682882302effd9cf9350"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5776.JPG",
+    "mask": "data/raw/testdata/IMG_5776_mask.png",
+    "id": "Full_IMG_5776",
+    "group": "CRACK500_IMG_5776",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 196443,
+    "sha256": "2652d2e455b7afabf72492e067839ece8ca1dc71195f72fcb3f7e6db56b43551"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5777.JPG",
+    "mask": "data/raw/testdata/IMG_5777_mask.png",
+    "id": "Full_IMG_5777",
+    "group": "CRACK500_IMG_5777",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 296268,
+    "sha256": "62d74556af33ce9f9e8a28b5a92a565f7073d927660641ee5dbabf0198ff8f2c"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5778.JPG",
+    "mask": "data/raw/testdata/IMG_5778_mask.png",
+    "id": "Full_IMG_5778",
+    "group": "CRACK500_IMG_5778",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 149801,
+    "sha256": "eff18e2b5ba6a6322edbc025413263bb5a159ab6ff6eb29d5d34607518b87a44"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5779.JPG",
+    "mask": "data/raw/testdata/IMG_5779_mask.png",
+    "id": "Full_IMG_5779",
+    "group": "CRACK500_IMG_5779",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 257176,
+    "sha256": "fd22c1f748a6331d626aaa6b0291d8e7fc2eea858dbbb05ac3e5fa5fc2979bad"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5780.JPG",
+    "mask": "data/raw/testdata/IMG_5780_mask.png",
+    "id": "Full_IMG_5780",
+    "group": "CRACK500_IMG_5780",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 100011,
+    "sha256": "118d586149901b00dbedb443dbaea4bb6a5500db19ec58d4abdf198f76fae224"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5781.JPG",
+    "mask": "data/raw/testdata/IMG_5781_mask.png",
+    "id": "Full_IMG_5781",
+    "group": "CRACK500_IMG_5781",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 266698,
+    "sha256": "755dd31d935c4ab1fd0e05949a701d57e111f52a8655c89b31bff88a50094679"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5782.JPG",
+    "mask": "data/raw/testdata/IMG_5782_mask.png",
+    "id": "Full_IMG_5782",
+    "group": "CRACK500_IMG_5782",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 216922,
+    "sha256": "06f3a5ce25bf218293c9ae5bd34e67d9e74f8ea29aa9fc42d004f9fd44770a29"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5787.JPG",
+    "mask": "data/raw/testdata/IMG_5787_mask.png",
+    "id": "Full_IMG_5787",
+    "group": "CRACK500_IMG_5787",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 106163,
+    "sha256": "287a2b3f6afdff974ce0c13b87399169f9248fb67933b2e00b22909880585bb9"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5788.JPG",
+    "mask": "data/raw/testdata/IMG_5788_mask.png",
+    "id": "Full_IMG_5788",
+    "group": "CRACK500_IMG_5788",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 120609,
+    "sha256": "dcccd1441230b249ad4668217a9dbcb9c4009994da52e774515c64ea8160967a"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5789.JPG",
+    "mask": "data/raw/testdata/IMG_5789_mask.png",
+    "id": "Full_IMG_5789",
+    "group": "CRACK500_IMG_5789",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 375117,
+    "sha256": "d883957754b57a64ac2b5d13e31fcb09646bc1487ae6e7d9f5411ae6e7c34822"
+  },
+  {
+    "img": "data/raw/testdata/IMG_5791.JPG",
+    "mask": "data/raw/testdata/IMG_5791_mask.png",
+    "id": "Full_IMG_5791",
+    "group": "CRACK500_IMG_5791",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 120444,
+    "sha256": "eb4862c2856f3ae7a089494e4277ad808aa623f559827a85220733769e30f77b"
+  },
+  {
+    "img": "data/raw/testdata/IMG_6179.JPG",
+    "mask": "data/raw/testdata/IMG_6179_mask.png",
+    "id": "Full_IMG_6179",
+    "group": "CRACK500_IMG_6179",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 129950,
+    "sha256": "8142d3e1c85aa4b5cebe7bfc7e9280844e4159d2824a4c8da48d1575427626a5"
+  },
+  {
+    "img": "data/raw/testdata/IMG_6180.JPG",
+    "mask": "data/raw/testdata/IMG_6180_mask.png",
+    "id": "Full_IMG_6180",
+    "group": "CRACK500_IMG_6180",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 139277,
+    "sha256": "32618863fd4e9b3f6e792f73e58e4138976272cacf1d0f9b0828fb251d2ff446"
+  },
+  {
+    "img": "data/raw/testdata/IMG_6181.JPG",
+    "mask": "data/raw/testdata/IMG_6181_mask.png",
+    "id": "Full_IMG_6181",
+    "group": "CRACK500_IMG_6181",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 151562,
+    "sha256": "6f36603f13a7dbbc807f285dd7171642ff6618fa5fb48a99517d5430893a4a3b"
+  },
+  {
+    "img": "data/raw/testdata/IMG_6182.JPG",
+    "mask": "data/raw/testdata/IMG_6182_mask.png",
+    "id": "Full_IMG_6182",
+    "group": "CRACK500_IMG_6182",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 118243,
+    "sha256": "d7ae7b75c23b100a958accf43fabd069b0b9b346065b5ba4a39a1575616d1021"
+  },
+  {
+    "img": "data/raw/testdata/IMG_6183.JPG",
+    "mask": "data/raw/testdata/IMG_6183_mask.png",
+    "id": "Full_IMG_6183",
+    "group": "CRACK500_IMG_6183",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 134599,
+    "sha256": "8f8ec8f3ee9a130ed9b908d5d6e3651dbbee39c337eef6aa81c6146d0d34c812"
+  },
+  {
+    "img": "data/raw/testdata/IMG_6184.JPG",
+    "mask": "data/raw/testdata/IMG_6184_mask.png",
+    "id": "Full_IMG_6184",
+    "group": "CRACK500_IMG_6184",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 160117,
+    "sha256": "8f7d15315e6db5266d65f6df9d209c2a92302e8f84d2be068840df4b13faeedb"
+  },
+  {
+    "img": "data/raw/testdata/IMG_6186.JPG",
+    "mask": "data/raw/testdata/IMG_6186_mask.png",
+    "id": "Full_IMG_6186",
+    "group": "CRACK500_IMG_6186",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 77278,
+    "sha256": "8d4db5ef150cd1ea78c895469d96da538b09a0c23958b07fdc564a113793fd50"
+  },
+  {
+    "img": "data/raw/testdata/IMG_6187.JPG",
+    "mask": "data/raw/testdata/IMG_6187_mask.png",
+    "id": "Full_IMG_6187",
+    "group": "CRACK500_IMG_6187",
+    "height": 2448,
+    "width": 3264,
+    "pixels": 97386,
+    "sha256": "116a6c93481123fb24e7ac3939b82e3cb1b610fa7c56c045807f37fca3ef1a8a"
+  }
+]

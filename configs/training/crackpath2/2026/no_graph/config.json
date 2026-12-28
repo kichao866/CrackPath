@@ -1,0 +1,28 @@
+{
+  "protocol": 2,
+  "variant": "no_graph",
+  "seed": 2026,
+  "stages": [
+    "graph",
+    "budget",
+    "joint"
+  ],
+  "epochs": [
+    18,
+    12,
+    6
+  ],
+  "batch_size": 4,
+  "accumulation": 4,
+  "optimizer": "AdamW",
+  "lr": [
+    0.0006,
+    0.0006,
+    0.00015
+  ],
+  "precision": "AMP-bfloat16",
+  "n": 2431,
+  "val": 408,
+  "parameters": 260972,
+  "policy_parameters": 30585
+}

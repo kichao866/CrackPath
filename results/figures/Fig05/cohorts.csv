@@ -1,0 +1,14 @@
+ds,split,images,groups,with_cracks
+CFD,dev,118,106,118
+CRACK500,test,1124,127,1124
+CRACK500,train,1629,175,1629
+CRACK500,val,329,46,329
+DeepCrack,test,237,60,237
+DeepCrack,train,279,93,279
+PaveCrack1300,external,1299,246,1299
+S2DS,test,93,79,27
+S2DS,train,523,454,161
+S2DS,val,79,77,24
+SZCrack,external,1407,1115,1407
+SegCODEBRIM,external,441,55,441
+UAV-CrackX,external,1200,100,1200

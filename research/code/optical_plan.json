@@ -1,0 +1,28 @@
+{
+  "status": "Post-screening, post-primary diagnostic. Added after examining the overlap metadata, nominal heights, initial-view scale ratios and overall source mask fractions. Neither scores on this source nor paired annotations in overlapping fields were used to set these choices. Separate from whole-frame and standardized acquisition tests.",
+  "question": "For the same region seen at two measured sampling densities, what does the original policy achieve on raw coarse pixels? How sensitive is the result to using the other view as reference? These are different photographs with possible temporal and annotation differences.",
+  "candidates": "All non-reflected, registered overlaps from LSU test in the fixed screen, both heights numeric and distinct. Recover native sample density from the 560-long-side similarity matrices with pixel-centre convention, invert when needed. Nominal height is not a scale calibration. Require a measured ratio of at least 1.25. Validate each qualifying raw overlap using image intensities only.",
+  "alignment": "Fixed 128x128 coarse tiles with stride 128, leaving 64 or more pixels around the input. For each tile use four external 48x48 templates centered at offsets (+/-90,+/-90) from the tile centre and four internal 48x48 checks at (+/-32,+/-32). In the dense view rectified to the coarse grid with light prefiltering, maximize normalized cross-correlation within +/-24 pixels, reject boundary maxima and correlations below 0.40, use a parabolic offset. Fit a local similarity correction from the four outer matches alone. Require operator distance to identity <=0.045, largest outer residual <=1.5 coarse pixels and all four held-out inner residuals <=1.25. No use of labels, learned features or mask predictions in matching.",
+  "sampling": "Require a valid context in both frames. Among qualified overlaps, choose maximum-cardinality disjoint frame pairs by maximum-weight matching, preferring more eligible tiles up to 32 and stronger photometric agreement. Each frame used once. Within a pair keep up to 32 verified non-overlapping tiles using farthest-first coverage from the highest minimum inner correlation. Report every candidate and selection count. Include blank windows. On zero eligible pairs report no estimate.",
+  "input": "Use actual 128x128 coarse RGB tiles directly without extra degradation. All masks on a 512 grid corresponding to the coarse crop. Both annotation maps use nearest-neighbour projection. Cubic interpolation on colour. Never refer to the 4x output grid as a measured 4x optical resolution ratio.",
+  "labels": [
+    "denser",
+    "coarser"
+  ],
+  "methods": [
+    "bicubic",
+    "real",
+    "union",
+    "crackpath",
+    "exchange",
+    "denser_input"
+  ],
+  "extra_input": "denser_input is the same shared SegFormer on the aligned RGB of the other frame. It has extra information and is a diagnostic only.",
+  "endpoints": "Report pooled pixel IoU and paired changes in mean positive-route connectivity and false linkage. Include per-pair and per-verified-group results, all windows and positives, annotation agreement, stricter registration (maximum internal residual <=0.50) and one-coarse-pixel label shifts left/right/up/down on the common interior. For the paper focus on fixed CrackPath versus bicubic and union. Secondary exchange comparisons also reported. No test-image thresholds, ranking selection or training. Do not pool these windows with original tests.",
+  "dependence": "A frame pair is not necessarily a distinct scene or site. Evaluate seed changes as fixed-sample descriptive effects. Small-group sign randomization and omit-one-group diagnostics on the 473-frame original acquisition checks are reported separately. No independence or physical safety claim.",
+  "seeds": [
+    42,
+    3407,
+    2026
+  ]
+}

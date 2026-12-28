@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "id": "SZCrack_external_1325",
+      "ds": "SZCrack",
+      "seed": 42,
+      "route": 24,
+      "negative_id": 0,
+      "xy": [
+        [
+          459,
+          133
+        ],
+        [
+          467,
+          140
+        ]
+      ],
+      "old": [
+        1,
+        2
+      ],
+      "new": [
+        1,
+        1
+      ],
+      "truth": [
+        1,
+        3
+      ],
+      "edit": [
+        14,
+        15,
+        29
+      ],
+      "padded": [
+        14,
+        15,
+        29
+      ],
+      "minimum": [
+        7,
+        14,
+        15,
+        23,
+        29
+      ],
+      "endpoints": [
+        23
+      ],
+      "forced": [
+        14,
+        15,
+        23,
+        29
+      ]
+    },
+    {
+      "id": "SZCrack_external_704",
+      "ds": "SZCrack",
+      "seed": 3407,
+      "route": 17,
+      "negative_id": 1,
+      "xy": [
+        [
+          117,
+          379
+        ],
+        [
+          131,
+          396
+        ]
+      ],
+      "old": [
+        12,
+        15
+      ],
+      "new": [
+        12,
+        12
+      ],
+      "truth": [
+        5,
+        7
+      ],
+      "edit": [
+        33,
+        42,
+        49
+      ],
+      "padded": [
+        33,
+        42,
+        49
+      ],
+      "minimum": [
+        33,
+        41,
+        42,
+        49
+      ],
+      "endpoints": [
+        41,
+        50
+      ],
+      "forced": [
+        33,
+        42,
+        49
+      ]
+    }
+  ],
+  "archive": "08ca0c5be4effaafb4149fb36ad514104a5fa7fa8d5c24c767f95115626f7c95",
+  "program": "cb5cc63fc4725002207900c5c24aca36ffc55b3452096645f857973fff1bfd7f"
+}

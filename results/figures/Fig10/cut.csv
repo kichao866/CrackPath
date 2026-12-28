@@ -1,0 +1,2 @@
+sample,ds,id,seed,group,cuts,feasible,no_iou_loss,post_j,region,axis,threshold,side,region_size,reverted,cut_iou,cut_tp,cut_fp,mask_sha256
+s3407_021,SZCrack,SZCrack_external_1287,3407,SZCrack_1080,254,8,7,0.271908471276,1,1,269,1,107,63,0.275197628458,1114,779,e2b1da46c570bbfb00611499fd83ab887492263a9cdff622c39dee5f1b1e9a42

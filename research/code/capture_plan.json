@@ -1,0 +1,108 @@
+{
+  "question": "Does the fixed path policy improve overlap and preserve separate damage traces on an unseen geographic collection, including image acquisition at several heights?",
+  "status": "Additional out-of-sample challenge selected after previous experiments. Internal prospective mask of choices only. Prior exposure limited to dataset descriptions, metadata, acquisition strata, dimensions, file names, split lists and public checksums. No images or masks from these two sources used to design or fit methods.",
+  "sources": [
+    {
+      "short": "Concrete400",
+      "record": 21193945,
+      "license": "CC BY 4.0",
+      "eligible": "379 full segmentation pairs only, author-recommended validation (image 304-379) is the principal Hanoi stratum. Separately describe the recommended training images 1-303 used exclusively as an additional external stratum. Never fit on either."
+    },
+    {
+      "short": "LSU",
+      "record": 22697998,
+      "license": "CC BY 4.0",
+      "eligible": "Only the 496 records marked test in final_split_all_groups.csv. Preserve original group and acquisition fields. Do not extract train or validation or author model files."
+    }
+  ],
+  "screen": "Read valid author pairs. Use decoded RGB checksums and the earlier candidate/registration code against every earlier source and among new images. Remove duplicates, prioritize validation for exact Hanoi ties, exclude overlap groups with any earlier source. Use acquisition group as a dependence block for LSU and additionally join blocks by verified scene links. Keep zero foreground if present. Disclose all exclusions or missing inputs. Do not add either dataset into the original six.",
+  "eligibility": "Use official release mask support on the original grid and common 512 label resizing. Unknown encodings must be resolved against supplied per-image positives where present. For whole-frame protocol, if dimensions fail the 4x tiling condition use mirrored right/bottom padding only and crop the result to the original grid. Do not subset by model outcomes.",
+  "seeds": [
+    42,
+    3407,
+    2026
+  ],
+  "primary_checks": [
+    "Concrete400_validation",
+    "LSU_test",
+    "LSU_whole"
+  ],
+  "outcomes": "Image-pooled pixel IoU, mean eligible-image positive connectivity and mean eligible-image false link. A directional pass requires strictly greater pooled IoU, non-lower connectivity and non-higher false linkage, using the paired average across all three starts relative to a single comparator and cohort. If an endpoint is not estimable the check is inconclusive. Report the two comparators separately with fixed signs. These descriptive rules are not safety limits or tests of non-inferiority.",
+  "contrasts": {
+    "crackpath": [
+      "bicubic",
+      "union"
+    ]
+  },
+  "standard": {
+    "input": "Same 512-reference -> area 128 -> output 512. No extra noise. Source-only thresholds.",
+    "methods": [
+      "bicubic",
+      "real",
+      "union",
+      "geometry",
+      "independent",
+      "pair",
+      "crackpath",
+      "learned_fusion",
+      "unet",
+      "unetpp",
+      "fpn",
+      "deeplab",
+      "facs",
+      "geo",
+      "cldice",
+      "scnp",
+      "upper_hr",
+      "finetune",
+      "sr_fixed",
+      "sr_joint",
+      "transfer_fixed",
+      "transfer_joint",
+      "union_fixed",
+      "union_joint"
+    ],
+    "secondary": {
+      "crackpath": [
+        "geometry",
+        "independent",
+        "pair",
+        "learned_fusion",
+        "facs",
+        "geo"
+      ],
+      "sr_joint": [
+        "sr_fixed",
+        "crackpath"
+      ],
+      "transfer_joint": [
+        "transfer_fixed",
+        "union_joint",
+        "sr_joint",
+        "crackpath"
+      ]
+    }
+  },
+  "entire": {
+    "input": "LSU original dimensions. Area degradation x4 over full RGB, overlapping LR tiles 128 with stride 112. Shared segmentation weights. Stitch probabilities. Threshold after assembly. Include original 512-window direct reference without artificial reduction. The tested 50% output uses the frozen policy and ceil(n_tiles/2) with full execution to permit paired replay. Do not call this selective runtime.",
+    "methods": [
+      "bicubic",
+      "real",
+      "union",
+      "crackpath50",
+      "crackpath",
+      "direct512"
+    ],
+    "secondary": {
+      "crackpath50": [
+        "bicubic",
+        "crackpath"
+      ],
+      "crackpath": [
+        "direct512"
+      ]
+    }
+  },
+  "strata": "Also report per acquisition group, ground GoPro, ground iPhone, UAV low 3-10 m, medium 15-30 m, high 35-100 m, remaining UAV. Published heights identify observation strata only, not paired or randomized changes in height. Report original dimensions, counts, empty, missed, FP and FN, RR/precision, eligible path denominators and uncertainty given three starts. Do not treat frames as independent sites.",
+  "runtime": "One archive at a time with integrity checks and discarded compressed originals after verified extraction. No score feedback for fitting. Seal all relevant weights and the two scoring programs before scoring these additional sources. Trials use earlier source-validation images only. If a source or a condition fails, report that fact."
+}

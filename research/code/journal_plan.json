@@ -1,0 +1,117 @@
+{
+  "label": "Post-primary engineering checks. Developed after the primary and extension results were known. Prioritization and operating points are recorded before running this addition. This is not independent confirmation.",
+  "inputs": {
+    "x": 4,
+    "degradation": "plain",
+    "size": 512,
+    "architecture": "Real-ESRGAN x4v3 + SegFormer-B0",
+    "start": "Official general restorer and best validation-selected SegFormer for the same seed",
+    "training": "source train only",
+    "tuning": "source validation only",
+    "external_development": "CFD, diagnostics only for this comparison",
+    "test": "Six primary datasets. PaveCrack1300 is supplementary."
+  },
+  "design": {
+    "grid": [
+      "fixed",
+      "joint"
+    ],
+    "seeds": [
+      42,
+      3407,
+      2026
+    ],
+    "epochs": 6,
+    "batch_size": 4,
+    "accumulation": 4,
+    "encoder_lr": 0.00002,
+    "decoder_lr": 0.0002,
+    "restore_lr": 0.00001,
+    "weight_decay": 0.01,
+    "loss": "weighted BCE-Dice plus 0.5 mean Charbonnier reconstruction (epsilon=0.001); constant reconstruction term w.r.t. trainable parameters in fixed arm; separate norm clips 1.",
+    "transform": "Paired 90-degree rotations, flips and brightness/contrast on HR before exact area reduction. Same file order and augmentations at each seed and epoch across both arms.",
+    "precision": "TF32-enabled FP32 restoration, STE through 8-bit rounding after clipping to [0,1], BF16 AMP segmentation. Deterministic per-sample CPU augmentation and sampler. CUDA kernels are not forced to be bitwise deterministic.",
+    "interpretation": "A controlled generic end-to-end SR and segmentation baseline. Does not reproduce the different architectures, degradation supervision, data, weights or update schedule of CSBSR."
+  },
+  "evaluation": {
+    "selection": "Best validation micro IoU for respective t in [13,243]. Fixed score tie picks earliest epoch, then lowest threshold. Source FP point minimizes absolute deviation from original bicubic val FP count and favors the more conservative cut if tied.",
+    "composition": "Unchanged pre branch, exact piecewise probability alignment to its threshold, union and frozen CP2 graph. Secondary source-FP point for each standalone post branch. No refit of the heads.",
+    "groups": "Compare intersection over union, repaired and destroyed routes, false linkage, centerline, utility and FP/FN at identical inputs. Paired differences with three seed t intervals and Holm-adjusted group signed-rank tests. Acquisition domains separately and pooled.",
+    "contrast_families": {
+      "sr_joint": [
+        "sr_fixed",
+        "crackpath",
+        "bicubic",
+        "finetune"
+      ],
+      "fp_joint": [
+        "fp_fixed",
+        "bicubic"
+      ],
+      "transfer_joint": [
+        "transfer_fixed",
+        "crackpath",
+        "union_joint",
+        "sr_joint",
+        "bicubic"
+      ],
+      "transfer_fixed": [
+        "union_fixed",
+        "sr_fixed"
+      ]
+    }
+  },
+  "topology": {
+    "study": "Census of connected components with exact spatial overlaps on every binary mask. No predicted-score tuning. Topological counts and spatial incidence are different quantities.",
+    "methods": [
+      "bicubic",
+      "real",
+      "learned_fusion",
+      "geometry",
+      "union",
+      "independent",
+      "pair",
+      "crackpath"
+    ],
+    "extra_methods": [
+      "sr_fixed",
+      "sr_joint",
+      "transfer_fixed",
+      "union_fixed",
+      "transfer_joint",
+      "union_joint"
+    ],
+    "connectivity": "8-connected foreground and 4-connected background with exterior removed. Count component and hole error separately. One foreground overlap edge per pair with >=1 shared pixel, repeat at >=3 shared pixels for support sensitivity. Keep all objects, including small ones. Count zero, one and multiple neighbours, maximum cardinality matching and unmatched counts in each direction. A merge is an incidence event, not a field diagnosis.",
+    "tests": "Paired component error, hole error, missed, extraneous, split, merged, one-to-one association loss. Group Holm adjustment within each support and scope. The main graph versus all other original arms is analyzed separately from the end-to-end extension."
+  },
+  "decision": {
+    "study": "On the six original test domains only. Resample source groups within each dataset, jointly resample the same three training seeds across domains and methods. With only three starts this remains descriptive. Use equal-domain and eligible-image weights. Report leave-one-dataset-out directions, per-100-image positive transitions minus induced breaks minus relative false-link cost times net new false links, unconditional transitions including images with no routes. No cost is claimed as a field estimate.",
+    "comparators": [
+      "bicubic",
+      "union",
+      "geometry",
+      "independent",
+      "pair",
+      "real",
+      "learned_fusion"
+    ],
+    "seed": 625431,
+    "draws": 10000,
+    "false_costs": [
+      0,
+      0.25,
+      0.5,
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "break_costs": [
+      1,
+      2,
+      4
+    ],
+    "contrast": "crackpath minus comparator. Chart net sampled-route balance and separate chance of simultaneous better IoU, non-lower connectivity and non-higher false linkage. No false-link ratio computed when no eligible images."
+  }
+}

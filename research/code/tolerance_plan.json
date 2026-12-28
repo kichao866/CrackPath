@@ -1,0 +1,26 @@
+{
+  "scope": "Exploratory sensitivity of measurement on fixed 512-grid masks, 5801 images, 16 outputs per image and seed. Never used to train, select, tune or relabel.",
+  "base": {"snap": 4, "wide": 2, "fraction": 0.7, "adjacency": 8, "minsep": 0, "different": false},
+  "settings": {
+    "default": {},
+    "at_anchor": {"snap": 0},
+    "snap2": {"snap": 2},
+    "snap6": {"snap": 6},
+    "thin0": {"wide": 0},
+    "thin1": {"wide": 1},
+    "wide3": {"wide": 3},
+    "cover50": {"fraction": 0.5},
+    "cover90": {"fraction": 0.9},
+    "cover100": {"fraction": 1.0},
+    "four_neighbors": {"adjacency": 4},
+    "two_pixels": {"different": true},
+    "margin8": {"minsep": 8},
+    "margin12": {"minsep": 12},
+    "margin24": {"minsep": 24},
+    "strict": {"snap": 2, "wide": 1, "fraction": 0.9, "minsep": 8, "different": true}
+  },
+  "comments": "minsep is exclusive and applies only to GT negative pairs. different forces the two matched foreground pixels to be distinct. four_neighbors changes only the prediction, retaining the GT route sampling graph.",
+  "comparators": ["bicubic","real","union","geometry","independent","pair","no_state","no_I","matched","learned_fusion"],
+  "endpoints": ["connected","false_link","new_break","recovered","new_false","false_removed"],
+  "gate": "None. Describe robustness. Pair CP2 per image per seed, Pratt paired Wilcoxon after averaging seeds and then original groups. Report subset-stratified Holm plus one global ALL adjustment across all settings, metrics and comparators. No imputation."
+}

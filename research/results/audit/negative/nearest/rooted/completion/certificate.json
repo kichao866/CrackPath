@@ -1,0 +1,39 @@
+{
+  "files": {
+    "results/audit/negative/nearest/rooted/verified.json": "e07b5f25149005b02c79cc251ad85d4a52cb4f3effd27d0098a916ee15e4a17b",
+    "results/audit/negative/nearest/rooted/completion/seal.json": "7756a81eac28ea4071629d54c19fc48cc20a2b26f89398ea79d34347904948c4",
+    "results/audit/negative/nearest/rooted/completion/unit.json": "f0e31257ebb68a4c256c48b4d35ee2595544f3f7182935e9d4b55362b9be35d9",
+    "results/audit/negative/nearest/rooted/completion/original_42.json": "6225e524cd0c75c79d96047c2d016842d7a3baf6c4d8a6b6ef49ff745f029844",
+    "results/audit/negative/nearest/rooted/completion/original_3407.json": "5d0eb12fa6e6a96190a8f1e4436e8dc8e966630819171bc9588d4a045fbe0881",
+    "results/audit/negative/nearest/rooted/completion/original_2026.json": "b013b4f448bd6d87eb8403e22156656d1c3ce0945cf3febf6b73c5909d5982dd",
+    "results/audit/negative/nearest/rooted/completion/extra_42.json": "0ddd00f72823a2853c09d9f4e539fdddcc558bee7d2ae532339ad890b4fad356",
+    "results/audit/negative/nearest/rooted/completion/extra_3407.json": "3b21b33d49e214e580ad4652830cd67afe3f9d298c819c6f23cce04ccf338e03",
+    "results/audit/negative/nearest/rooted/completion/extra_2026.json": "58ae722557c503ea8971e983d2dc39b9c422dc8efa09cbc045178a15d7132e6e",
+    "results/stats/rooted_exact_seeds.csv": "6ca17707b0a56ca624e68523c461e032c4f75e247baafb3d86ee838eb749a49c",
+    "results/stats/rooted_exact_summary.csv": "8c04e1b12b52a74c21f2edba764620f45af098b2569acfdc1863f4155e73f0b1",
+    "code/rooted_certificate.py": "6b173e58a22aced2001c323b01f03f3a76c2ee89f8018547ea746f344dada128"
+  },
+  "counts": {
+    "replayed": 21537,
+    "same_optimum": 21416,
+    "states": 790412,
+    "with_new_split": 120,
+    "limited": 121,
+    "changed": 43,
+    "more_coverage": 0,
+    "extra_sites": 0,
+    "more_pixels": 15,
+    "dominating": 12857,
+    "recovered": 63,
+    "common_recovered": 186,
+    "other_wrong": 96,
+    "six": 15
+  },
+  "path_overlay_rows": 2877,
+  "tests": {
+    "tiny": 4138,
+    "larger": 90,
+    "comparable": 76,
+    "decomposed": 1
+  }
+}

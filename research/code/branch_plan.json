@@ -1,0 +1,42 @@
+{
+  "name": "Secondary paired 2 by 2 study on the restoration branch and joint loss",
+  "phase": "Exploratory after primary freeze. Original endpoints and weights remain unchanged.",
+  "motivation": "Large losses in direct SR on source validation and CFD. Source validation link increase exceeds connection gain for the primary local decisions.",
+  "training": "Source training only. No test annotation input in pair generation or inference. Source validation for checkpoint selection in pre-joint stages. No search on test results.",
+  "cohorts": "Original six domains (primary pool of 4502), supplementary PaveCrack1300 separately; the development cohorts reported separately.",
+  "factors": {
+    "post_segmentation": [
+      "shared",
+      "specialized"
+    ],
+    "joint_loss": [
+      "standard",
+      "guard"
+    ]
+  },
+  "pre_training": "Fixed primary base. Alternative post-branch is the existing 6-epoch FT from its corresponding base. Thresholds aligned linearly on each side of the post threshold. Feature tensors of the specialized prediction replace the second-branch summaries.",
+  "control": "Reuse original pre-joint graph and policy for shared branch. Train the specialized branch graph and policy at 18/12 epochs with identical original losses. Refit both joint conditions for exactly six epochs from identical initial weights and matched minibatch and dropout RNG state. No joint checkpoint selection.",
+  "joint": {
+    "lr": 0.00015,
+    "batch": 4,
+    "accumulation": 4,
+    "epochs": 6,
+    "schedule": "cosine with .12 final multiplier",
+    "precision": "AMP BF16"
+  },
+  "guard": {
+    "extra_false": 0.55,
+    "extra_break": 0.3,
+    "extra_overlap": 0.25,
+    "scale": 0.006,
+    "softness": 1.4,
+    "kl": 0.35,
+    "huber": 0.12,
+    "budget": 0.15,
+    "meaning": "The target is change in original utility minus penalties applied to net increases in false links, net decreases in connected paths or net decreases in IoU. Missing path types give zero change. Match measured candidate distributions to predicted asinh-scaled scores. The pre-branch head also predicts the expected guarded return."
+  },
+  "inference": "Use original selected search and pre-rank parameters without refitting. Main comparisons are at 100% and 50% recovery. Provide all quotas. Empty plan always included.",
+  "cost": "Reuse paired recovery times as a training proxy because the segmentation architecture and SR are identical. In deployment both segmenters must be retained for the specialized branch.",
+  "comparison": "Show four cells and the interaction. Paired, within-image differences, seeds, then scene groups. Contrast against the unchanged primary and simple direct and no-retraining controls. Report overlap, path and false-positive tradeoffs regardless of direction.",
+  "protection": "The selection governing the primary paper tables cannot be modified by this experiment. All 4 cells will be reported. No outer test subset used to select the guard coefficients."
+}

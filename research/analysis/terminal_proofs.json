@@ -1,0 +1,1907 @@
+{
+  "six_s42_006": {
+    "negative": 22,
+    "anchors": [
+      77546,
+      31469
+    ],
+    "proof": [
+      {
+        "s": 77548,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77036,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 78060,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 78572,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77549,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77037,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 78061,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 78573,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77550,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      }
+    ]
+  },
+  "six_s42_015": {
+    "negative": 27,
+    "anchors": [
+      104540,
+      130610
+    ],
+    "proof": [
+      {
+        "s": 103518,
+        "t": 130610,
+        "why": "no path",
+        "positive": 22
+      },
+      {
+        "s": 103004,
+        "t": 130610,
+        "why": "no path",
+        "positive": 22
+      },
+      {
+        "s": 103003,
+        "t": 130610,
+        "why": "no path",
+        "positive": 22
+      },
+      {
+        "s": 103005,
+        "t": 130610,
+        "why": "no path",
+        "positive": 22
+      },
+      {
+        "s": 103002,
+        "t": 130610,
+        "why": "no path",
+        "positive": 22
+      },
+      {
+        "s": 103006,
+        "t": 130610,
+        "why": "no path",
+        "positive": 22
+      },
+      {
+        "s": 103519,
+        "t": 130610,
+        "why": "no path",
+        "positive": 22
+      },
+      {
+        "s": 102492,
+        "t": 130610,
+        "why": "fixed connection"
+      }
+    ]
+  },
+  "six_s42_024": {
+    "negative": 25,
+    "anchors": [
+      80060,
+      73889
+    ],
+    "proof": [
+      {
+        "s": 80060,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79548,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80059,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80061,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80572,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79547,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79549,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80571,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80573,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79036,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80058,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80062,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81084,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79035,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79037,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79546,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79550,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80570,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80574,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81083,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81085,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79034,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79038,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81082,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78524,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80057,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81596,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78523,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78525,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79545,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79551,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80569,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81595,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78522,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78526,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79033,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79039,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81081,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81594,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78012,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80056,
+        "t": 73889,
+        "why": "fixed connection"
+      }
+    ]
+  },
+  "six_s42_028": {
+    "negative": 22,
+    "anchors": [
+      216886,
+      202042
+    ],
+    "proof": [
+      {
+        "s": 216886,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 216374,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 216887,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 217398,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 216375,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 217399,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 215862,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 216888,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 217910,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 215863,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 216376,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 217400,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 217911,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 215864,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 217912,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 215350,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 216889,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 218422,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 215351,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 216377,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 217401,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 218423,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 215352,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 215865,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 217913,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 218424,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 214838,
+        "t": 202042,
+        "why": "no path",
+        "positive": 6
+      },
+      {
+        "s": 216890,
+        "t": 202042,
+        "why": "fixed connection"
+      }
+    ]
+  },
+  "six_s42_048": {
+    "negative": 21,
+    "anchors": [
+      234808,
+      231737
+    ],
+    "proof": [
+      {
+        "s": 234808,
+        "t": 233273,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 234808,
+        "t": 233274,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 234808,
+        "t": 233785,
+        "why": "fixed connection"
+      }
+    ]
+  },
+  "six_s3407_002": {
+    "negative": 22,
+    "anchors": [
+      77546,
+      31469
+    ],
+    "proof": [
+      {
+        "s": 77035,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77548,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77036,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 78060,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 78572,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77549,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77037,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 78061,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 78573,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      },
+      {
+        "s": 77550,
+        "t": 31469,
+        "why": "no path",
+        "positive": 2
+      }
+    ]
+  },
+  "six_s3407_008": {
+    "negative": 24,
+    "anchors": [
+      257437,
+      261033
+    ],
+    "proof": [
+      {
+        "s": 257949,
+        "t": 260518,
+        "why": "no path",
+        "positive": 10
+      },
+      {
+        "s": 257949,
+        "t": 260006,
+        "why": "no path",
+        "positive": 10
+      },
+      {
+        "s": 257949,
+        "t": 261029,
+        "why": "no path",
+        "positive": 10
+      }
+    ]
+  },
+  "six_s2026_003": {
+    "negative": 18,
+    "anchors": [
+      91246,
+      90235
+    ],
+    "proof": [
+      {
+        "s": 91248,
+        "t": 90235,
+        "why": "no path",
+        "positive": 11
+      }
+    ]
+  },
+  "six_s2026_005": {
+    "negative": 16,
+    "anchors": [
+      257117,
+      261743
+    ],
+    "proof": [
+      {
+        "s": 257117,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256605,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257116,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257118,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257629,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256604,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256606,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257628,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257630,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256093,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257115,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257119,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258141,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256092,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256094,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256603,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256607,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257627,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257631,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258140,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258142,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256095,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258139,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258143,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 255581,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257120,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 255580,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 255582,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256608,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257626,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257632,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 255583,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256096,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258138,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258651,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 255069,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257121,
+        "t": 261743,
+        "why": "no path",
+        "positive": 8
+      }
+    ]
+  },
+  "six_s2026_006": {
+    "negative": 17,
+    "anchors": [
+      258462,
+      219556
+    ],
+    "proof": [
+      {
+        "s": 258462,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257950,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258461,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258974,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257949,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 258973,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257438,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257437,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257948,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 259485,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 257436,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256926,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256925,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256927,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256924,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      },
+      {
+        "s": 256414,
+        "t": 218535,
+        "why": "no path",
+        "positive": 8
+      }
+    ]
+  },
+  "six_s2026_011": {
+    "negative": 24,
+    "anchors": [
+      257437,
+      261033
+    ],
+    "proof": [
+      {
+        "s": 257949,
+        "t": 261029,
+        "why": "no path",
+        "positive": 10
+      }
+    ]
+  },
+  "six_s2026_012": {
+    "negative": 29,
+    "anchors": [
+      188742,
+      207682
+    ],
+    "proof": [
+      {
+        "s": 188742,
+        "t": 207682,
+        "why": "no path",
+        "positive": 5
+      }
+    ]
+  },
+  "six_s2026_013": {
+    "negative": 27,
+    "anchors": [
+      104540,
+      130610
+    ],
+    "proof": [
+      {
+        "s": 102492,
+        "t": 130610,
+        "why": "no path",
+        "positive": 22
+      }
+    ]
+  },
+  "six_s2026_015": {
+    "negative": 13,
+    "anchors": [
+      132662,
+      132657
+    ],
+    "proof": [
+      {
+        "s": 133683,
+        "t": 132657,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 133683,
+        "t": 132145,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 133683,
+        "t": 132658,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 133683,
+        "t": 133169,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 133683,
+        "t": 132146,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 133683,
+        "t": 133168,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 133683,
+        "t": 133170,
+        "why": "fixed connection"
+      },
+      {
+        "s": 133683,
+        "t": 131633,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 133683,
+        "t": 133681,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 132657,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 132145,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 132658,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 133169,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 132146,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 133168,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 133170,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 131633,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 134196,
+        "t": 133681,
+        "why": "no path",
+        "positive": 7
+      },
+      {
+        "s": 132658,
+        "t": 132657,
+        "why": "fixed connection"
+      },
+      {
+        "s": 132658,
+        "t": 132145,
+        "why": "fixed connection"
+      },
+      {
+        "s": 132658,
+        "t": 132658,
+        "why": "fixed connection"
+      },
+      {
+        "s": 132658,
+        "t": 133169,
+        "why": "inconsistent"
+      },
+      {
+        "s": 132658,
+        "t": 132146,
+        "why": "inconsistent"
+      },
+      {
+        "s": 132658,
+        "t": 133168,
+        "why": "inconsistent"
+      },
+      {
+        "s": 132658,
+        "t": 133170,
+        "why": "inconsistent"
+      },
+      {
+        "s": 132658,
+        "t": 131633,
+        "why": "inconsistent"
+      },
+      {
+        "s": 132658,
+        "t": 133681,
+        "why": "inconsistent"
+      }
+    ]
+  },
+  "six_s2026_017": {
+    "negative": 24,
+    "anchors": [
+      159041,
+      160576
+    ],
+    "proof": [
+      {
+        "s": 159038,
+        "t": 160575,
+        "why": "fixed connection"
+      },
+      {
+        "s": 159038,
+        "t": 161087,
+        "why": "fixed connection"
+      },
+      {
+        "s": 159038,
+        "t": 160574,
+        "why": "fixed connection"
+      },
+      {
+        "s": 158526,
+        "t": 160575,
+        "why": "no path",
+        "positive": 12
+      },
+      {
+        "s": 158526,
+        "t": 161087,
+        "why": "no path",
+        "positive": 12
+      },
+      {
+        "s": 158526,
+        "t": 160574,
+        "why": "no path",
+        "positive": 12
+      },
+      {
+        "s": 159550,
+        "t": 160575,
+        "why": "fixed connection"
+      },
+      {
+        "s": 159550,
+        "t": 161087,
+        "why": "fixed connection"
+      },
+      {
+        "s": 159550,
+        "t": 160574,
+        "why": "fixed connection"
+      },
+      {
+        "s": 158014,
+        "t": 160575,
+        "why": "no path",
+        "positive": 12
+      },
+      {
+        "s": 158014,
+        "t": 161087,
+        "why": "no path",
+        "positive": 12
+      },
+      {
+        "s": 158014,
+        "t": 160574,
+        "why": "no path",
+        "positive": 12
+      },
+      {
+        "s": 160062,
+        "t": 160575,
+        "why": "fixed connection"
+      },
+      {
+        "s": 160062,
+        "t": 161087,
+        "why": "fixed connection"
+      },
+      {
+        "s": 160062,
+        "t": 160574,
+        "why": "fixed connection"
+      },
+      {
+        "s": 160575,
+        "t": 160575,
+        "why": "fixed connection"
+      },
+      {
+        "s": 160575,
+        "t": 161087,
+        "why": "inconsistent"
+      },
+      {
+        "s": 160575,
+        "t": 160574,
+        "why": "inconsistent"
+      },
+      {
+        "s": 156993,
+        "t": 160575,
+        "why": "inconsistent"
+      },
+      {
+        "s": 156993,
+        "t": 161087,
+        "why": "no path",
+        "positive": 12
+      },
+      {
+        "s": 156993,
+        "t": 160574,
+        "why": "no path",
+        "positive": 12
+      },
+      {
+        "s": 159037,
+        "t": 160575,
+        "why": "inconsistent"
+      },
+      {
+        "s": 159037,
+        "t": 161087,
+        "why": "fixed connection"
+      },
+      {
+        "s": 159037,
+        "t": 160574,
+        "why": "fixed connection"
+      }
+    ]
+  },
+  "six_s2026_019": {
+    "negative": 25,
+    "anchors": [
+      80060,
+      73889
+    ],
+    "proof": [
+      {
+        "s": 80060,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79548,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80059,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80061,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80572,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79547,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79549,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80571,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79036,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80058,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81084,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79035,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79037,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79546,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79550,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80570,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81083,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79034,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79038,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81082,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78524,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80057,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78523,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78525,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79545,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80569,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81595,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78522,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78526,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 79033,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81081,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 81594,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 78012,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      },
+      {
+        "s": 80056,
+        "t": 73889,
+        "why": "no path",
+        "positive": 19
+      }
+    ]
+  },
+  "six_s2026_021": {
+    "negative": 28,
+    "anchors": [
+      189525,
+      205349
+    ],
+    "proof": [
+      {
+        "s": 189525,
+        "t": 205349,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205348,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205861,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205860,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205862,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205347,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206373,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 204835,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205859,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205863,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206372,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206374,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206371,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206375,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205346,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206885,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 204834,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205858,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206884,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206886,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206370,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206883,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 206887,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 205345,
+        "why": "no path",
+        "positive": 9
+      },
+      {
+        "s": 189525,
+        "t": 207397,
+        "why": "no path",
+        "positive": 9
+      }
+    ]
+  },
+  "Pave_s42_001": {
+    "negative": 24,
+    "anchors": [
+      37379,
+      42529
+    ],
+    "proof": [
+      {
+        "s": 37379,
+        "t": 42529,
+        "why": "no path",
+        "positive": 1
+      }
+    ]
+  },
+  "Pave_s42_003": {
+    "negative": 25,
+    "anchors": [
+      61438,
+      88533
+    ],
+    "proof": [
+      {
+        "s": 61438,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 60926,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 61437,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 61439,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 61950,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 60925,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 60927,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 61949,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 61951,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 60414,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 61436,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62462,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 60413,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 60415,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 61948,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62461,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62463,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62460,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62974,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 61947,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62973,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62975,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62459,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      },
+      {
+        "s": 62972,
+        "t": 88533,
+        "why": "no path",
+        "positive": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "repos": {
+    "DeepCrack": [
+      "yhlleo/DeepCrack",
+      "8202a60701068645c883ed68b95fd3f30914d90c"
+    ],
+    "CrackForest-dataset": [
+      "cuilimeng/CrackForest-dataset",
+      "ed57c2d96754e6c7d105805cd29aeeb3a799f267"
+    ],
+    "SZCrack": [
+      "symeng4442/SZCrack",
+      "5e0d8ace8b7bf11f84e6e56519530bff80ea9f6a"
+    ],
+    "s2ds-HEAD": [
+      "ben-z-original/s2ds",
+      "86a7e8af5da9cde00a050056db6e6fe219eed280"
+    ],
+    "FACS": [
+      "SH-Joo/FACS",
+      "35d5f5e3aab841c2070904edddc3720094707f4c"
+    ],
+    "CrackGeoFM": [
+      "Blessing988/CrackGeoFM",
+      "db48aa83c9768f149773f0c19397487cfbf6262a"
+    ],
+    "Real-ESRGAN": [
+      "xinntao/Real-ESRGAN",
+      "a4abfb2979a7bbff3f69f58f58ae324608821e27"
+    ],
+    "SwinIR": [
+      "JingyunLiang/SwinIR",
+      "6545850fbf8df298df73d81f3e8cba638787c8bd"
+    ],
+    "SCNP-SameClassNeighborPenalization": [
+      "jmlipman/SCNP-SameClassNeighborPenalization",
+      "1649403189f51c97db8629dbdf1984c184646270"
+    ],
+    "clDice": [
+      "jocpae/clDice",
+      "47d31a6cc4a8101b1ffe8052994821961e57af9f"
+    ],
+    "dinov2-HEAD": [
+      "facebookresearch/dinov2",
+      "7764ea0f912e53c92e82eb78a2a1631e92725fc8"
+    ],
+    "UAV-CrackX-Datasets": [
+      "SHAN-JH/UAV-CrackX-Datasets",
+      "2d3e060884aeea84f3efe7fa9874eefc510cc28f"
+    ]
+  },
+  "data": {
+    "data/raw/roads.zip": [
+      "https://drive.usercontent.google.com/download?id=13_vDYl54Mrd34dddX9w4ppAEiuWv4MlD&export=download&confirm=t",
+      "2a75847f15a4384ca37fe1b0b0cb70fb50189354638b6590d2331e5284f6b075"
+    ],
+    "data/raw/s2ds.zip": [
+      "https://drive.usercontent.google.com/download?id=1PQ50QKfy2vnDOHSmw5bpBFi33hZsSXuM&export=download&confirm=t",
+      "8b7abe777c181662eeeadbdf39cd662f8c50ccced61d7957b468b13c0df2da64"
+    ],
+    "data/raw/SegCODEBRIM.zip": [
+      "https://zenodo.org/records/10071534/files/SegCODEBRIM.zip?download=1",
+      "96ff98507470c03119443af64ff2e2e14b45739be18a33739a5a8ff58513b618"
+    ],
+    "data/raw/PaveCrack1300/images.zip": [
+      "https://data.mendeley.com/public-files/datasets/8b27pdcxv7/files/04aea321-465d-42cb-8eb9-22208c1bd008/file_downloaded",
+      "71d6c00dab1b411750ad7fb192b8e32e0f62132bbe538575c93e342583b33969"
+    ],
+    "data/raw/PaveCrack1300/masks.zip": [
+      "https://data.mendeley.com/public-files/datasets/8b27pdcxv7/files/4bde850a-bd3f-4a66-a2ff-2c3ed7e3e6ae/file_downloaded",
+      "9e6c4bff7ee8ddacaee62c7b55791c221dc4a90255bfd8d7b67bf177f2acefd8"
+    ],
+    "data/raw/PaveCrack1300/README.txt": [
+      "https://data.mendeley.com/public-files/datasets/8b27pdcxv7/files/4fcccfa3-be68-4aa1-9952-ae0f9298d393/file_downloaded",
+      "73d5acd0998854c3b5c64b2fb7776f81e59224ba41d04551eecc3376d9aed12b"
+    ],
+    "data/raw/PaveCrack1300/sample_metadata.csv": [
+      "https://data.mendeley.com/public-files/datasets/8b27pdcxv7/files/efd8bb96-ec86-416a-96fa-1940bd26fc63/file_downloaded",
+      "0318bc662c740921b4b2d7537c85a18aa509a0b957e046c174cbc125998cb1ed"
+    ]
+  },
+  "weights": {
+    "weights/mit-b0/config.json": [
+      "https://huggingface.co/nvidia/mit-b0/resolve/main/config.json",
+      "e2378ac7c7a6981d6bdd1d9ccf29b611264c382afce89c561f39c9291164ff91"
+    ],
+    "weights/mit-b0/pytorch_model.bin": [
+      "https://huggingface.co/nvidia/mit-b0/resolve/main/pytorch_model.bin",
+      "4af8348c2a802bf76115d34797ff5ce1d9f110bb8593c22d9b66d8bd7fa227fc"
+    ],
+    "weights/realesr-general-x4v3.pth": [
+      "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth",
+      "8dc7edb9ac80ccdc30c3a5dca6616509367f05fbc184ad95b731f05bece96292"
+    ],
+    "weights/SwinIR-S_x4.pth": [
+      "https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/002_lightweightSR_DIV2K_s64w8_SwinIR-S_x4.pth",
+      "09fad24e32ae62722e1a055efde9921328f4137981bab0a42a4a3a806306c58e"
+    ],
+    "cache/torch/hub/checkpoints/resnet34-b627a593.pth": [
+      "https://download.pytorch.org/models/resnet34-b627a593.pth",
+      "b627a593bcbe140c234610266fe4f8ae95ea42fc881d091c9b6052e6b1d0590f"
+    ],
+    "cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth": [
+      "https://download.pytorch.org/models/resnet50-11ad3fa6.pth",
+      "11ad3fa62ca79e40addfd354a8ec4b7c75143b3038b8d2a807fbc68deab379ca"
+    ],
+    "cache/torch/hub/checkpoints/dinov2_vitl14_pretrain.pth": [
+      "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth",
+      "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+    ]
+  }
+}

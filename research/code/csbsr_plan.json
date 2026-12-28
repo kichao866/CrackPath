@@ -1,0 +1,60 @@
+{
+  "stage": "Separate public checkpoint transfer added after screening, before any scoring on Concrete400 and LSU. A comparison of released systems under common input and reference conditions. No refitting and no change to the earlier 24-method plan.",
+  "reference": "Kondo and Ukita, IEEE Transactions on Instrumentation and Measurement 2024. doi:10.1109/TIM.2024.3374293. CSBSR with CrackFormer, beta=0.9. One published checkpoint only. Training corpus, data exposure, update counts and loss functions differ. No claim to reproduce their original benchmark, their strongest configuration or a matched training comparison.",
+  "repo": "https://github.com/Yuki-11/CSBSR",
+  "commit": "81fe3e036d7baeefb030341afcfb24bab81272ce",
+  "suite": "https://drive.google.com/drive/folders/1PpEtTfFc55ZqNXHnBVEnQWtehj003Yys",
+  "available": "Public release at the authors' Google Drive. The README's first PSPNet link resolves to CSSR (DBPN and u-net16 in the attached YAML). In the master folder the two KBPN+PSPNet archives checked were over the connector's 256 MiB per-file limit and returned quota exceeded at the public download. The CrackFormer configuration was selected for its retrievable, identifiable paired config and checkpoint. Its published IoU_max is lower than that of the PSPNet variant. Do not generalize one transfer to a comparison with all variants.",
+  "files": {
+    "model/config/defaults.py": "57a97345776a471b100a31c7bd801484245012cf9505b9daa59548e18ca5fc6f",
+    "model/modeling/kbpn.py": "0335a4454b2e87c913b57909b43e88107bea276244851d245621370c50da08e5",
+    "model/modeling/crackformer.py": "4ab898d1a23f827bbc3d6712fdb6997f788bb6464580f68dc9df274b93e30b3c",
+    "model/modeling/build_model.py": "7fd9a08cfd1cf6875447fa7c4cfbea42faaa7d1fa72734886fd4451cfa88885f",
+    "model/data/transforms/data_preprocess.py": "6b8d4d38f22ae42005423bdf3f1f4aa136f6619994b00464d0c042768ba50a7e",
+    "model/data/samplers/patch_sampler.py": "374d7c74408ab62d972ee1eb9c9a93f9800179a17521babd55587216853043d0",
+    "LICENSE": "e1ecb02b299364567de05ef2648c8cdef12f01b868176b91ae6415fe7365737f",
+    "weights/config.yaml": "3b48f208cda2ce813eb4d385499690f3743463db03eb69a5f215eacdf8584e3b",
+    "weights/latest.pth": "ce343272f1742bd895a3191db9fa557ff09fac936b8f7a39821f09eb0e045a7e"
+  },
+  "public": [
+    {
+      "file": "config.yaml",
+      "bytes": 934,
+      "modified": "2024-04-13T10:14:04.000Z",
+      "view": "https://drive.google.com/file/d/1KYm_4S2rEE5Wkdm2c9s_FerpKOvdj0hY/view?usp=drivesdk",
+      "md5": "9dde63c3e6544c3117620ee4b4b437eb",
+      "sha256": "3b48f208cda2ce813eb4d385499690f3743463db03eb69a5f215eacdf8584e3b"
+    },
+    {
+      "file": "latest.pth",
+      "bytes": 264911617,
+      "modified": "2022-02-25T07:42:48.000Z",
+      "view": "https://drive.google.com/file/d/1nRrrcXZgmabQYE_872ObtafENNToGlzR/view?usp=drivesdk",
+      "md5": "825d932577c6b04df641155ef401aa07",
+      "sha256": "ce343272f1742bd895a3191db9fa557ff09fac936b8f7a39821f09eb0e045a7e"
+    }
+  ],
+  "inference": "Original KBPN x4 with four stages and 7-to-21 kernel, CrackFormer head. Preserve RGB /255, clip, instance normalization, sigmoid. Check that an independent composition equals the original JointModel path on earlier validation only. Disable constructor downloads that are fully overwritten. Require exact keys and shapes after removing a DataParallel prefix and verify no untrusted deserialization. Use FP32, one 128x128 observation per image. Original patch size sensitivity uses the same image with 40-pixel reflect padding on the lower and right sides to 3x3 non-overlapping 56x56 crops. Crop the stitched mask to 512x512. There is no test-time threshold tuning.",
+  "scopes": [
+    "Concrete400_validation",
+    "LSU_test",
+    "Concrete400_train"
+  ],
+  "methods": [
+    "csbsr_128_half",
+    "csbsr_128_source",
+    "csbsr_56_half",
+    "csbsr_56_source"
+  ],
+  "controls": [
+    "bicubic",
+    "real",
+    "union",
+    "crackpath",
+    "sr_fixed",
+    "sr_joint"
+  ],
+  "cut": "Keep the published inference grid's fixed 0.50 cutoff, strict >. Independently choose an 8-bit threshold using pooled IoU on the same 408 source validation images at each input size, inclusive 13..243, first tie. The historical training collection may overlap those sources. Do not reuse source validation as test data.",
+  "primary": "Descriptive tabulation of csbsr_128_source alongside CrackPath and the matched joint arm at 512 on two main strata. Also expose all controls, tiling sensitivities, both cuts and the secondary Hanoi stratum. Never pool sources. Evaluate individual images and eligible routes, with FP, FN, missed images and pooled pixel IoU.",
+  "statistics": "One author checkpoint is not a fourth seed. Report the original raw scores once, and differences from each individual local seed, then the average over exactly those three local seeds. In each stratum, use joint sign flips by scene group for fixed-ensemble image-IoU, connectivity and false-link contrasts versus CrackPath and sr_joint. Two-sided tests on mean of scene means. Exact if <=16 groups, else 99999 paired sign samples plus the observation, seed 45703. Holm across all 4 x 2 x 3 within each stratum. Descriptive only given few sites, dependence and historical corpus differences. All supplementary, no choice based on these outcomes."
+}

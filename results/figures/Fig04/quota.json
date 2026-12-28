@@ -1,0 +1,340 @@
+{
+  "cap": 2,
+  "proposed": 309,
+  "retained": 151,
+  "zones": 6,
+  "selected_zones": [
+    4,
+    5
+  ],
+  "curve": [
+    {
+      "allowed": 0,
+      "required": 0,
+      "pixels": 0
+    },
+    {
+      "allowed": 1,
+      "required": 1,
+      "pixels": 59
+    },
+    {
+      "allowed": 2,
+      "required": 2,
+      "pixels": 151
+    },
+    {
+      "allowed": 3,
+      "required": 3,
+      "pixels": 210
+    },
+    {
+      "allowed": 4,
+      "required": 4,
+      "pixels": 255
+    },
+    {
+      "allowed": 5,
+      "required": 5,
+      "pixels": 286
+    },
+    {
+      "allowed": 6,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 7,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 8,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 9,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 10,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 11,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 12,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 13,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 14,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 15,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 16,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 17,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 18,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 19,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 20,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 21,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 22,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 23,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 24,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 25,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 26,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 27,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 28,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 29,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 30,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 31,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 32,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 33,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 34,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 35,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 36,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 37,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 38,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 39,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 40,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 41,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 42,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 43,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 44,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 45,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 46,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 47,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 48,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 49,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 50,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 51,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 52,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 53,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 54,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 55,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 56,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 57,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 58,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 59,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 60,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 61,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 62,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 63,
+      "required": 6,
+      "pixels": 309
+    },
+    {
+      "allowed": 64,
+      "required": 6,
+      "pixels": 309
+    }
+  ],
+  "shared": 2,
+  "states": 10,
+  "options": 6
+}

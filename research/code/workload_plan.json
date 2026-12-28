@@ -1,0 +1,37 @@
+{
+  "scope": "Post hoc analysis of spatial review demand. The initial six-source, additional-source, and minimum-cover results have already been examined. It does not represent a new independent test. It uses the existing predictions only. Do not compare block area to human minutes. A review flag always refers back to a whole image.",
+  "inputs": "All archived 7179 standard-grid items per start. Report original six separately and as a pooled target, source holdout, development, PaveCrack1300, and three collection splits. Use before and after predictions from the certified comparison. No changes to learned weights, thresholds, masks or route definitions. Earlier experiments remain sealed. Full restoration has already been executed. Abstention affects only which candidate is released. No reduction of model calls is inferred.",
+  "proposals": [
+    "real",
+    "union",
+    "geometry",
+    "independent",
+    "crackpath"
+  ],
+  "targets": [
+    "ALL",
+    "Concrete400_validation",
+    "LSU_test"
+  ],
+  "controls": [
+    "bicubic",
+    "protect_cp",
+    "protect_fill"
+  ],
+  "limits": "Count the minimum blocks required to cover all changes in shared nearest labels and all losses of coverage. Cost is k in 0..64 for an adopted proposed mask. Fallback is always the bicubic mask, zero cost. Report absolute performance at each per-frame cap 0 through 64. Accept all proposals requiring no more than the cap, abstain on the rest. Report filtration controls separately. The cap 0 permits changes with zero cost. For safety interpretation, nonempty review lists indicate cases for human review before using a proposed edit.",
+  "matched": "Two resources, considered one at a time. Limit (a) expected number of flagged blocks or (b) expected number of flagged frames to that of full CrackPath or the competitor, whichever is smaller. Match totals separately for each dataset and model seed. No use of ground truth in the decision. Pool six sums only after allocation by dataset. First compare uniform random admission among positive-cost proposals. Then compare low-block-count-first admission, with random tie breaking at one last count, for matching blocks only. This second rule maximizes the expected number of positive-cost proposals under an expected block limit. Both policies always admit zero-cost cases, and allow fractional inclusion in expectation. They are descriptive counterfactuals and do not provide an operator-utility optimum.",
+  "metrics": [
+    "iou",
+    "utility",
+    "connected",
+    "false_link",
+    "fp",
+    "fn",
+    "p01",
+    "p10",
+    "n01",
+    "n10"
+  ],
+  "summary": "Mean outcomes, paired three-start Student intervals on mean effects for these fixed items, and exact event totals in expectation. No significance claim and no new unadjusted tests. Exposure weights are determined from the same images' costs. Full cost histograms and every expected per-image adoption probability are reproducible from the compact archive. Inspect signs versus both the union and independent controls before considering a benefit claim. All comparisons are descriptive.",
+  "checks": "Validate every cap and equality of paired resource totals, monotonicity of spending, endpoint means and negative/positive event counts against the archived sources. Verify the tied cut-points with a second per-bin formulation. Store and check compact matrices by digest, verify application to the integer quotas with explicit fixtures, and check paired uncertainty. No ground truth dependency in the deployment routine."
+}
